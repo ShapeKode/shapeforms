@@ -1,10 +1,9 @@
 <?php
 /**
- * Plugin Name:       ShapeForms
+ * Plugin Name:       ShapeForms - Drag & Drop Form Builder
  * Description:       Lightweight drag and drop form builder for WordPress.
  * Version:           1.0.0
  * Requires at least: 6.3
- * Tested up to:      7.2
  * Requires PHP:      7.4
  * Author:            Shapekode
  * Author URI:        https://shapekode.com/

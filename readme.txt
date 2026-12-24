@@ -1,4 +1,4 @@
-=== ShapeForms - Drag & Drop Form Builder, Contact Form, Survey & Multi-Step Forms ===
+=== ShapeForms - Drag & Drop Form Builder ===
 Contributors: shapekode
 Tags: contact form, form builder, forms, drag and drop, gutenberg
 Requires at least: 6.3

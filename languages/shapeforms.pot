@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ShapeForms 1.0.0\n"
+"Project-Id-Version: ShapeForms - Drag & Drop Form Builder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shapeforms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,25 +15,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: shapeforms.php
-#: admin/class-shapeforms-lite-admin.php:109
-#: admin/class-shapeforms-lite-admin.php:110
-#: admin/class-shapeforms-lite-admin.php:2156
-#: admin/class-shapeforms-lite-admin.php:2552
-#: admin/class-shapeforms-lite-integrations-page.php:377
-#: includes/class-shapeforms-lite-email-handler.php:161
-#: includes/class-shapeforms-lite-email-handler.php:170
-#: includes/class-shapeforms-lite-email-handler.php:415
-#: public/class-shapeforms-lite-elementor-widget.php:52
-#: public/class-shapeforms-lite-elementor-widget.php:128
-#: assets/js/block-form.js:16
-#: assets/js/block-form.js:95
-msgid "ShapeForms"
-msgstr ""
-
-#. Plugin URI of the plugin
-#. Author URI of the plugin
-#: shapeforms.php
-msgid "https://shapekode.com/"
+msgid "ShapeForms - Drag & Drop Form Builder"
 msgstr ""
 
 #. Description of the plugin
@@ -44,6 +26,11 @@ msgstr ""
 #. Author of the plugin
 #: shapeforms.php
 msgid "Shapekode"
+msgstr ""
+
+#. Author URI of the plugin
+#: shapeforms.php
+msgid "https://shapekode.com/"
 msgstr ""
 
 #: admin/admin-builder.php:13
@@ -121,7 +108,7 @@ msgstr ""
 #: admin/class-shapeforms-lite-admin.php:2807
 #: admin/class-shapeforms-lite-integrations-page.php:324
 #: admin/class-shapeforms-lite-integrations-page.php:367
-#: shapeforms.php:315
+#: shapeforms.php:313
 msgid "Settings"
 msgstr ""
 
@@ -296,7 +283,7 @@ msgstr ""
 
 #: admin/admin-builder.php:380
 #: admin/class-shapeforms-lite-admin.php:2915
-#: shapeforms.php:310
+#: shapeforms.php:308
 msgid "Mobile"
 msgstr ""
 
@@ -546,6 +533,21 @@ msgstr ""
 #: public/class-shapeforms-lite-shortcode.php:1433
 #: public/class-shapeforms-lite-shortcode.php:1480
 msgid "Submit"
+msgstr ""
+
+#: admin/class-shapeforms-lite-admin.php:109
+#: admin/class-shapeforms-lite-admin.php:110
+#: admin/class-shapeforms-lite-admin.php:2156
+#: admin/class-shapeforms-lite-admin.php:2552
+#: admin/class-shapeforms-lite-integrations-page.php:377
+#: includes/class-shapeforms-lite-email-handler.php:161
+#: includes/class-shapeforms-lite-email-handler.php:170
+#: includes/class-shapeforms-lite-email-handler.php:415
+#: public/class-shapeforms-lite-elementor-widget.php:52
+#: public/class-shapeforms-lite-elementor-widget.php:128
+#: assets/js/block-form.js:16
+#: assets/js/block-form.js:95
+msgid "ShapeForms"
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:122
@@ -888,7 +890,7 @@ msgid "SVG"
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:908
-#: shapeforms.php:304
+#: shapeforms.php:302
 msgid "Image"
 msgstr ""
 
@@ -1374,7 +1376,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:1082
 #: public/class-shapeforms-lite-elementor-widget.php:740
-#: shapeforms.php:321
+#: shapeforms.php:319
 msgid "Size"
 msgstr ""
 
@@ -1414,7 +1416,7 @@ msgstr ""
 #: admin/class-shapeforms-lite-admin.php:1087
 #: admin/class-shapeforms-lite-admin.php:6067
 #: admin/migrator/sources/class-shapeforms-lite-source-cf7.php:846
-#: shapeforms.php:318
+#: shapeforms.php:316
 msgid "Text"
 msgstr ""
 
@@ -2426,7 +2428,7 @@ msgstr ""
 #: admin/class-shapeforms-lite-admin.php:3387
 #: admin/class-shapeforms-lite-admin.php:3890
 #: admin/class-shapeforms-lite-integrations-page.php:369
-#: shapeforms.php:314
+#: shapeforms.php:312
 msgid "Tools"
 msgstr ""
 
@@ -2586,7 +2588,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:2760
 #: admin/class-shapeforms-lite-admin.php:2803
-#: shapeforms.php:317
+#: shapeforms.php:315
 msgid "Edit"
 msgstr ""
 
@@ -2749,7 +2751,7 @@ msgid "Select entry"
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:3288
-#: shapeforms.php:273
+#: shapeforms.php:271
 msgid "Star"
 msgstr ""
 
@@ -3295,7 +3297,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:6077
 #: admin/migrator/sources/class-shapeforms-lite-source-cf7.php:847
-#: shapeforms.php:288
+#: shapeforms.php:286
 msgid "Email"
 msgstr ""
 
@@ -3331,7 +3333,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:6122
 #: admin/migrator/sources/class-shapeforms-lite-source-cf7.php:849
-#: shapeforms.php:289
+#: shapeforms.php:287
 msgid "Phone"
 msgstr ""
 
@@ -3767,7 +3769,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-integrations-page.php:718
 #: admin/class-shapeforms-lite-integrations-page.php:952
-#: shapeforms.php:307
+#: shapeforms.php:305
 msgid "Folder"
 msgstr ""
 
@@ -3818,7 +3820,7 @@ msgid "Create leads in Freshsales CRM."
 msgstr ""
 
 #: admin/class-shapeforms-lite-integrations-page.php:804
-#: shapeforms.php:340
+#: shapeforms.php:338
 msgid "View"
 msgstr ""
 
@@ -4472,7 +4474,7 @@ msgid "Checkmark Color"
 msgstr ""
 
 #: public/class-shapeforms-lite-elementor-widget.php:1265
-#: shapeforms.php:343
+#: shapeforms.php:341
 msgid "Link"
 msgstr ""
 
@@ -4702,7 +4704,7 @@ msgid "Search&hellip;"
 msgstr ""
 
 #: public/class-shapeforms-lite-shortcode.php:1828
-#: shapeforms.php:339
+#: shapeforms.php:337
 msgid "Search"
 msgstr ""
 
@@ -5557,239 +5559,239 @@ msgstr ""
 msgid "Zimbabwe"
 msgstr ""
 
-#: shapeforms.php:267
+#: shapeforms.php:265
 msgid "Check"
 msgstr ""
 
-#: shapeforms.php:268
+#: shapeforms.php:266
 msgid "Cross"
 msgstr ""
 
-#: shapeforms.php:269
+#: shapeforms.php:267
 msgid "Plus"
 msgstr ""
 
-#: shapeforms.php:270
+#: shapeforms.php:268
 msgid "Minus"
 msgstr ""
 
-#: shapeforms.php:271
+#: shapeforms.php:269
 msgid "Circle"
 msgstr ""
 
-#: shapeforms.php:272
+#: shapeforms.php:270
 msgid "Square"
 msgstr ""
 
-#: shapeforms.php:274
+#: shapeforms.php:272
 msgid "Heart"
 msgstr ""
 
-#: shapeforms.php:275
+#: shapeforms.php:273
 msgid "Thumbs up"
 msgstr ""
 
-#: shapeforms.php:276
+#: shapeforms.php:274
 msgid "Smile"
 msgstr ""
 
-#: shapeforms.php:277
+#: shapeforms.php:275
 msgid "Award"
 msgstr ""
 
-#: shapeforms.php:278
+#: shapeforms.php:276
 msgid "Flag"
 msgstr ""
 
-#: shapeforms.php:279
+#: shapeforms.php:277
 msgid "Bookmark"
 msgstr ""
 
-#: shapeforms.php:280
+#: shapeforms.php:278
 msgid "Bell"
 msgstr ""
 
-#: shapeforms.php:281
+#: shapeforms.php:279
 msgid "Info"
 msgstr ""
 
-#: shapeforms.php:282
+#: shapeforms.php:280
 msgid "Question"
 msgstr ""
 
-#: shapeforms.php:283
+#: shapeforms.php:281
 msgid "Warning"
 msgstr ""
 
-#: shapeforms.php:286
+#: shapeforms.php:284
 msgid "Person"
 msgstr ""
 
-#: shapeforms.php:287
+#: shapeforms.php:285
 msgid "People"
 msgstr ""
 
-#: shapeforms.php:290
+#: shapeforms.php:288
 msgid "Location"
 msgstr ""
 
-#: shapeforms.php:291
+#: shapeforms.php:289
 msgid "Globe"
 msgstr ""
 
-#: shapeforms.php:292
+#: shapeforms.php:290
 msgid "Home"
 msgstr ""
 
-#: shapeforms.php:293
+#: shapeforms.php:291
 msgid "Business"
 msgstr ""
 
-#: shapeforms.php:296
+#: shapeforms.php:294
 msgid "Cart"
 msgstr ""
 
-#: shapeforms.php:297
+#: shapeforms.php:295
 msgid "Tag"
 msgstr ""
 
-#: shapeforms.php:298
+#: shapeforms.php:296
 msgid "Card"
 msgstr ""
 
-#: shapeforms.php:299
+#: shapeforms.php:297
 msgid "Gift"
 msgstr ""
 
-#: shapeforms.php:300
+#: shapeforms.php:298
 msgid "Package"
 msgstr ""
 
-#: shapeforms.php:301
+#: shapeforms.php:299
 msgid "Delivery"
 msgstr ""
 
-#: shapeforms.php:305
+#: shapeforms.php:303
 msgid "Camera"
 msgstr ""
 
-#: shapeforms.php:306
+#: shapeforms.php:304
 msgid "Document"
 msgstr ""
 
-#: shapeforms.php:308
+#: shapeforms.php:306
 msgid "Print"
 msgstr ""
 
-#: shapeforms.php:309
+#: shapeforms.php:307
 msgid "Screen"
 msgstr ""
 
-#: shapeforms.php:311
+#: shapeforms.php:309
 msgid "Wireless"
 msgstr ""
 
-#: shapeforms.php:316
+#: shapeforms.php:314
 msgid "Cut"
 msgstr ""
 
-#: shapeforms.php:319
+#: shapeforms.php:317
 msgid "Layers"
 msgstr ""
 
-#: shapeforms.php:320
+#: shapeforms.php:318
 msgid "Grid"
 msgstr ""
 
-#: shapeforms.php:324
+#: shapeforms.php:322
 msgid "Calendar"
 msgstr ""
 
-#: shapeforms.php:325
+#: shapeforms.php:323
 msgid "Clock"
 msgstr ""
 
-#: shapeforms.php:326
+#: shapeforms.php:324
 msgid "Sun"
 msgstr ""
 
-#: shapeforms.php:327
+#: shapeforms.php:325
 msgid "Moon"
 msgstr ""
 
-#: shapeforms.php:328
+#: shapeforms.php:326
 msgid "Cloud"
 msgstr ""
 
-#: shapeforms.php:329
+#: shapeforms.php:327
 msgid "Water"
 msgstr ""
 
-#: shapeforms.php:330
+#: shapeforms.php:328
 msgid "Weather"
 msgstr ""
 
-#: shapeforms.php:331
+#: shapeforms.php:329
 msgid "Power"
 msgstr ""
 
-#: shapeforms.php:332
+#: shapeforms.php:330
 msgid "Anchor"
 msgstr ""
 
-#: shapeforms.php:333
+#: shapeforms.php:331
 msgid "Compass"
 msgstr ""
 
-#: shapeforms.php:336
+#: shapeforms.php:334
 msgid "Chart"
 msgstr ""
 
-#: shapeforms.php:337
+#: shapeforms.php:335
 msgid "Growth"
 msgstr ""
 
-#: shapeforms.php:338
+#: shapeforms.php:336
 msgid "Target"
 msgstr ""
 
-#: shapeforms.php:341
+#: shapeforms.php:339
 msgid "Lock"
 msgstr ""
 
-#: shapeforms.php:342
+#: shapeforms.php:340
 msgid "Shield"
 msgstr ""
 
-#: shapeforms.php:344
+#: shapeforms.php:342
 msgid "Send"
 msgstr ""
 
-#: shapeforms.php:345
+#: shapeforms.php:343
 msgid "Download"
 msgstr ""
 
-#: shapeforms.php:346
+#: shapeforms.php:344
 msgid "Upload"
 msgstr ""
 
-#: shapeforms.php:347
+#: shapeforms.php:345
 msgid "Refresh"
 msgstr ""
 
-#: shapeforms.php:348
+#: shapeforms.php:346
 msgid "Arrow"
 msgstr ""
 
-#: shapeforms.php:349
+#: shapeforms.php:347
 msgid "Navigation"
 msgstr ""
 
-#: shapeforms.php:350
+#: shapeforms.php:348
 msgid "Book"
 msgstr ""
 
-#: shapeforms.php:351
+#: shapeforms.php:349
 msgid "Food & drink"
 msgstr ""
 
