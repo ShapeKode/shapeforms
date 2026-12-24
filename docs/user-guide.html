@@ -5,164 +5,164 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShapeForms &mdash; User Guide</title>
 <style>
-:root{--bf-primary:#0f766e;--bf-dark:#0f172a;--bf-text:#334155;--bf-muted:#64748b;--bf-border:#e2e8f0;--bf-bg:#f8fafc;--bf-code-bg:#f1f5f9;--bf-link:#2563eb;--bf-sidebar-w:260px}
+:root{--sf-primary:#0f766e;--sf-dark:#0f172a;--sf-text:#334155;--sf-muted:#64748b;--sf-border:#e2e8f0;--sf-bg:#f8fafc;--sf-code-bg:#f1f5f9;--sf-link:#2563eb;--sf-sidebar-w:260px}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--bf-text);line-height:1.7;background:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--sf-text);line-height:1.7;background:#fff}
 /* Smooth-scroll for in-page hash links; offset targets from the top edge */
 html{scroll-behavior:smooth}
 :where(h1,h2,h3,h4,[id]){scroll-margin-top:24px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-a{color:var(--bf-link);text-decoration:none}
+a{color:var(--sf-link);text-decoration:none}
 a:hover{text-decoration:underline}
 
 /* Layout */
-.bf-docs{display:flex;min-height:100vh}
-.bf-sidebar{position:fixed;top:0;left:0;width:var(--bf-sidebar-w);height:100vh;overflow-y:auto;background:var(--bf-dark);color:#fff;padding:24px 0;z-index:10}
-.bf-sidebar::-webkit-scrollbar{width:5px}
-.bf-sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
-.bf-main{margin-left:var(--bf-sidebar-w);flex:1;max-width:860px;padding:40px 48px 80px}
+.sf-docs{display:flex;min-height:100vh}
+.sf-sidebar{position:fixed;top:0;left:0;width:var(--sf-sidebar-w);height:100vh;overflow-y:auto;background:var(--sf-dark);color:#fff;padding:24px 0;z-index:10}
+.sf-sidebar::-webkit-scrollbar{width:5px}
+.sf-sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+.sf-main{margin-left:var(--sf-sidebar-w);flex:1;max-width:860px;padding:40px 48px 80px}
 
 /* Sidebar */
-.bf-sidebar__brand{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px;font-size:17px;font-weight:700;letter-spacing:-.02em}
-.bf-sidebar__brand span{color:var(--bf-primary);font-weight:400}
-.bf-sidebar__nav{}
-.bf-sidebar__group{padding:8px 20px 4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:8px}
-.bf-sidebar__link{display:block;padding:6px 20px 6px 28px;font-size:13px;color:rgba(255,255,255,.7);transition:all .12s}
-.bf-sidebar__link:hover,.bf-sidebar__link.is-active{background:rgba(255,255,255,.06);color:#fff;text-decoration:none}
-.bf-sidebar__link.is-active{border-left:3px solid var(--bf-primary);padding-left:25px}
+.sf-sidebar__brand{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.sf-sidebar__brand span{color:var(--sf-primary);font-weight:400}
+.sf-sidebar__nav{}
+.sf-sidebar__group{padding:8px 20px 4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:8px}
+.sf-sidebar__link{display:block;padding:6px 20px 6px 28px;font-size:13px;color:rgba(255,255,255,.7);transition:all .12s}
+.sf-sidebar__link:hover,.sf-sidebar__link.is-active{background:rgba(255,255,255,.06);color:#fff;text-decoration:none}
+.sf-sidebar__link.is-active{border-left:3px solid var(--sf-primary);padding-left:25px}
 
 /* Content */
-h1{font-size:28px;font-weight:800;color:var(--bf-dark);margin-bottom:8px;letter-spacing:-.03em}
-h2{font-size:22px;font-weight:700;color:var(--bf-dark);margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--bf-border)}
-h3{font-size:17px;font-weight:700;color:var(--bf-dark);margin:32px 0 10px}
-h4{font-size:14px;font-weight:700;color:var(--bf-dark);margin:20px 0 8px}
+h1{font-size:28px;font-weight:800;color:var(--sf-dark);margin-bottom:8px;letter-spacing:-.03em}
+h2{font-size:22px;font-weight:700;color:var(--sf-dark);margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--sf-border)}
+h3{font-size:17px;font-weight:700;color:var(--sf-dark);margin:32px 0 10px}
+h4{font-size:14px;font-weight:700;color:var(--sf-dark);margin:20px 0 8px}
 p{margin-bottom:14px}
-.bf-subtitle{font-size:15px;color:var(--bf-muted);margin-bottom:32px}
+.sf-subtitle{font-size:15px;color:var(--sf-muted);margin-bottom:32px}
 ul,ol{margin:0 0 16px 24px}
 li{margin-bottom:6px}
 li ul{margin-top:6px}
 
 /* Tables */
 table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:13px}
-th,td{padding:10px 14px;text-align:left;border:1px solid var(--bf-border)}
-th{background:var(--bf-bg);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--bf-muted)}
-tr:nth-child(even) td{background:var(--bf-bg)}
+th,td{padding:10px 14px;text-align:left;border:1px solid var(--sf-border)}
+th{background:var(--sf-bg);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sf-muted)}
+tr:nth-child(even) td{background:var(--sf-bg)}
 
 /* Code */
-code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;background:var(--bf-code-bg);padding:2px 6px;border-radius:4px;color:#0f172a}
-pre{background:var(--bf-dark);color:#e2e8f0;padding:18px 20px;border-radius:8px;overflow-x:auto;margin:12px 0 20px;font-size:13px;line-height:1.6}
+code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;background:var(--sf-code-bg);padding:2px 6px;border-radius:4px;color:#0f172a}
+pre{background:var(--sf-dark);color:#e2e8f0;padding:18px 20px;border-radius:8px;overflow-x:auto;margin:12px 0 20px;font-size:13px;line-height:1.6}
 pre code{background:none;padding:0;color:inherit}
 
 /* Callouts */
-.bf-tip,.bf-note,.bf-warn{padding:14px 18px;border-radius:8px;margin:16px 0 20px;font-size:13px;line-height:1.6}
-.bf-tip{background:#f0fdfa;border-left:4px solid #0f766e;color:#134e4a}
-.bf-note{background:#eff6ff;border-left:4px solid #3b82f6;color:#1e3a5f}
-.bf-warn{background:#fef3c7;border-left:4px solid #f59e0b;color:#78350f}
+.sf-tip,.sf-note,.sf-warn{padding:14px 18px;border-radius:8px;margin:16px 0 20px;font-size:13px;line-height:1.6}
+.sf-tip{background:#f0fdfa;border-left:4px solid #0f766e;color:#134e4a}
+.sf-note{background:#eff6ff;border-left:4px solid #3b82f6;color:#1e3a5f}
+.sf-warn{background:#fef3c7;border-left:4px solid #f59e0b;color:#78350f}
 
 /* Images */
-.bf-img{max-width:100%;border-radius:8px;border:1px solid var(--bf-border);margin:12px 0 20px}
+.sf-img{max-width:100%;border-radius:8px;border:1px solid var(--sf-border);margin:12px 0 20px}
 
 /* Figures (screenshots) */
-.bf-fig{margin:14px 0 24px}
-.bf-fig .bf-img{display:block;margin:0 0 8px;position:relative;min-height:128px;object-fit:contain}
-.bf-fig figcaption{font-size:12px;color:var(--bf-muted);line-height:1.5}
-.bf-fig figcaption strong{color:var(--bf-text)}
+.sf-fig{margin:14px 0 24px}
+.sf-fig .sf-img{display:block;margin:0 0 8px;position:relative;min-height:128px;object-fit:contain}
+.sf-fig figcaption{font-size:12px;color:var(--sf-muted);line-height:1.5}
+.sf-fig figcaption strong{color:var(--sf-text)}
 /* Missing/broken screenshot -> tidy placeholder. Pure CSS: pseudo-elements on an
    <img> render ONLY when the image fails to load, so loaded shots are untouched. */
-.bf-fig .bf-img::before{content:"";position:absolute;inset:-1px;background:var(--bf-bg);border:1px dashed #cbd5e1;border-radius:8px}
-.bf-fig .bf-img::after{content:"\1F5BC\00A0\00A0Screenshot coming soon";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 14px;color:#94a3b8;font-weight:600;font-size:13px}
-.bf-shots{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0 24px}
-.bf-shots .bf-fig{flex:1 1 280px;min-width:0;margin:0}
+.sf-fig .sf-img::before{content:"";position:absolute;inset:-1px;background:var(--sf-bg);border:1px dashed #cbd5e1;border-radius:8px}
+.sf-fig .sf-img::after{content:"\1F5BC\00A0\00A0Screenshot coming soon";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 14px;color:#94a3b8;font-weight:600;font-size:13px}
+.sf-shots{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0 24px}
+.sf-shots .sf-fig{flex:1 1 280px;min-width:0;margin:0}
 
 /* Badge */
-.bf-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.bf-badge--free{background:#ecfdf5;color:#065f46}
-.bf-badge--pro{background:#fef3c7;color:#92400e}
+.sf-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.sf-badge--free{background:#ecfdf5;color:#065f46}
+.sf-badge--pro{background:#fef3c7;color:#92400e}
 
 /* Responsive */
 @media(max-width:900px){
-  .bf-sidebar{position:relative;width:100%;height:auto;max-height:none}
-  .bf-main{margin-left:0;padding:24px 20px 60px}
-  .bf-docs{flex-direction:column}
+  .sf-sidebar{position:relative;width:100%;height:auto;max-height:none}
+  .sf-main{margin-left:0;padding:24px 20px 60px}
+  .sf-docs{flex-direction:column}
 }
 </style>
 </head>
 <body>
 
-<div class="bf-docs">
+<div class="sf-docs">
 
 <!-- ─── Sidebar ─────────────────────────────────────────────────────── -->
-<nav class="bf-sidebar">
-  <div class="bf-sidebar__brand">ShapeForms <span>Lite</span></div>
-  <div class="bf-sidebar__nav">
-    <div class="bf-sidebar__group">Getting Started</div>
-    <a href="#introduction" class="bf-sidebar__link">Introduction</a>
-    <a href="#installation" class="bf-sidebar__link">Installation</a>
-    <a href="#your-first-form" class="bf-sidebar__link">Your First Form</a>
+<nav class="sf-sidebar">
+  <div class="sf-sidebar__brand">ShapeForms <span>Lite</span></div>
+  <div class="sf-sidebar__nav">
+    <div class="sf-sidebar__group">Getting Started</div>
+    <a href="#introduction" class="sf-sidebar__link">Introduction</a>
+    <a href="#installation" class="sf-sidebar__link">Installation</a>
+    <a href="#your-first-form" class="sf-sidebar__link">Your First Form</a>
 
-    <div class="bf-sidebar__group">Form Builder</div>
-    <a href="#builder-overview" class="bf-sidebar__link">Builder Overview</a>
-    <a href="#field-types" class="bf-sidebar__link">Field Types</a>
-    <a href="#rows-columns" class="bf-sidebar__link">Rows &amp; Columns</a>
-    <a href="#field-settings" class="bf-sidebar__link">Field Settings</a>
-    <a href="#conditional-logic" class="bf-sidebar__link">Conditional Logic</a>
-    <a href="#conversational" class="bf-sidebar__link">Conversational Forms</a>
-    <a href="#templates" class="bf-sidebar__link">Templates</a>
+    <div class="sf-sidebar__group">Form Builder</div>
+    <a href="#builder-overview" class="sf-sidebar__link">Builder Overview</a>
+    <a href="#field-types" class="sf-sidebar__link">Field Types</a>
+    <a href="#rows-columns" class="sf-sidebar__link">Rows &amp; Columns</a>
+    <a href="#field-settings" class="sf-sidebar__link">Field Settings</a>
+    <a href="#conditional-logic" class="sf-sidebar__link">Conditional Logic</a>
+    <a href="#conversational" class="sf-sidebar__link">Conversational Forms</a>
+    <a href="#templates" class="sf-sidebar__link">Templates</a>
 
-    <div class="bf-sidebar__group">Form Settings</div>
-    <a href="#submission-settings" class="bf-sidebar__link">Form Settings Overview</a>
-    <a href="#email-notifications" class="bf-sidebar__link">Email Notifications</a>
-    <a href="#duplicate-prevention" class="bf-sidebar__link">Duplicate Prevention</a>
-    <a href="#button-customization" class="bf-sidebar__link">Button Customization</a>
+    <div class="sf-sidebar__group">Form Settings</div>
+    <a href="#submission-settings" class="sf-sidebar__link">Form Settings Overview</a>
+    <a href="#email-notifications" class="sf-sidebar__link">Email Notifications</a>
+    <a href="#duplicate-prevention" class="sf-sidebar__link">Duplicate Prevention</a>
+    <a href="#button-customization" class="sf-sidebar__link">Button Customization</a>
 
-    <div class="bf-sidebar__group">Styling</div>
-    <a href="#style-tab" class="bf-sidebar__link">Style Tab</a>
+    <div class="sf-sidebar__group">Styling</div>
+    <a href="#style-tab" class="sf-sidebar__link">Style Tab</a>
 
-    <div class="bf-sidebar__group">Security &amp; Compliance</div>
-    <a href="#spam-protection" class="bf-sidebar__link">Spam Protection</a>
-    <a href="#privacy-gdpr" class="bf-sidebar__link">Privacy &amp; GDPR</a>
-    <a href="#accessibility" class="bf-sidebar__link">Accessibility</a>
+    <div class="sf-sidebar__group">Security &amp; Compliance</div>
+    <a href="#spam-protection" class="sf-sidebar__link">Spam Protection</a>
+    <a href="#privacy-gdpr" class="sf-sidebar__link">Privacy &amp; GDPR</a>
+    <a href="#accessibility" class="sf-sidebar__link">Accessibility</a>
 
-    <div class="bf-sidebar__group">Pro Features</div>
-    <a href="#pro-features" class="bf-sidebar__link">Pro Overview</a>
-    <a href="#license-activation" class="bf-sidebar__link">License Activation</a>
+    <div class="sf-sidebar__group">Pro Features</div>
+    <a href="#pro-features" class="sf-sidebar__link">Pro Overview</a>
+    <a href="#license-activation" class="sf-sidebar__link">License Activation</a>
 
-    <div class="bf-sidebar__group">Display &amp; Embed</div>
-    <a href="#shortcode" class="bf-sidebar__link">Shortcode</a>
-    <a href="#gutenberg-block" class="bf-sidebar__link">Gutenberg Block</a>
-    <a href="#elementor-widget" class="bf-sidebar__link">Elementor Widget</a>
-    <a href="#help-support" class="bf-sidebar__link">Help &amp; Support</a>
+    <div class="sf-sidebar__group">Display &amp; Embed</div>
+    <a href="#shortcode" class="sf-sidebar__link">Shortcode</a>
+    <a href="#gutenberg-block" class="sf-sidebar__link">Gutenberg Block</a>
+    <a href="#elementor-widget" class="sf-sidebar__link">Elementor Widget</a>
+    <a href="#help-support" class="sf-sidebar__link">Help &amp; Support</a>
 
-    <div class="bf-sidebar__group">Entries &amp; Data</div>
-    <a href="#managing-forms" class="bf-sidebar__link">Managing Forms</a>
-    <a href="#managing-entries" class="bf-sidebar__link">Managing Entries</a>
-    <a href="#reports" class="bf-sidebar__link">Reports &amp; Analytics</a>
-    <a href="#export-import" class="bf-sidebar__link">Export &amp; Import</a>
-    <a href="#migrator" class="bf-sidebar__link">Migrator (Import from CF7)</a>
+    <div class="sf-sidebar__group">Entries &amp; Data</div>
+    <a href="#managing-forms" class="sf-sidebar__link">Managing Forms</a>
+    <a href="#managing-entries" class="sf-sidebar__link">Managing Entries</a>
+    <a href="#reports" class="sf-sidebar__link">Reports &amp; Analytics</a>
+    <a href="#export-import" class="sf-sidebar__link">Export &amp; Import</a>
+    <a href="#migrator" class="sf-sidebar__link">Migrator (Import from CF7)</a>
 
-    <div class="bf-sidebar__group">Settings</div>
-    <a href="#global-settings" class="bf-sidebar__link">Global Settings</a>
-    <a href="#captcha" class="bf-sidebar__link">Captcha Setup</a>
-    <a href="#smtp" class="bf-sidebar__link">SMTP Configuration</a>
-    <a href="#integrations" class="bf-sidebar__link">Integrations</a>
-    <a href="#integrations-pro-reference" class="bf-sidebar__link">Pro Integration Reference</a>
+    <div class="sf-sidebar__group">Settings</div>
+    <a href="#global-settings" class="sf-sidebar__link">Global Settings</a>
+    <a href="#captcha" class="sf-sidebar__link">Captcha Setup</a>
+    <a href="#smtp" class="sf-sidebar__link">SMTP Configuration</a>
+    <a href="#integrations" class="sf-sidebar__link">Integrations</a>
+    <a href="#integrations-pro-reference" class="sf-sidebar__link">Pro Integration Reference</a>
 
-    <div class="bf-sidebar__group">Advanced</div>
-    <a href="#troubleshooting" class="bf-sidebar__link">Troubleshooting</a>
-    <a href="#multisite" class="bf-sidebar__link">Multisite Support</a>
+    <div class="sf-sidebar__group">Advanced</div>
+    <a href="#troubleshooting" class="sf-sidebar__link">Troubleshooting</a>
+    <a href="#multisite" class="sf-sidebar__link">Multisite Support</a>
 
-    <div class="bf-sidebar__group">Reference</div>
-    <a href="#faq" class="bf-sidebar__link">FAQ</a>
+    <div class="sf-sidebar__group">Reference</div>
+    <a href="#faq" class="sf-sidebar__link">FAQ</a>
   </div>
 </nav>
 
 <!-- ─── Main Content ───────────────────────────────────────────────── -->
-<main class="bf-main">
+<main class="sf-main">
 
 <!-- Introduction -->
 <h1 id="introduction">ShapeForms &mdash; User Guide</h1>
-<p class="bf-subtitle">A complete guide to building, styling, and managing forms with ShapeForms for WordPress.</p>
-<p style="font-size:12px;color:var(--bf-muted);margin-bottom:24px">Applies to Lite v1.1.8 · Pro v1.1.6 · Updated 2026-09-16</p>
+<p class="sf-subtitle">A complete guide to building, styling, and managing forms with ShapeForms for WordPress.</p>
+<p style="font-size:12px;color:var(--sf-muted);margin-bottom:24px">Applies to Lite v1.1.8 · Pro v1.1.6 · Updated 2026-09-16</p>
 
 <p>ShapeForms is a lightweight, drag-and-drop form builder for WordPress. Build contact forms, feedback forms, registration forms, surveys, and more &mdash; with no coding required.</p>
 
@@ -216,7 +216,7 @@ pre code{background:none;padding:0;color:inherit}
   <li>Copy the <strong>shortcode</strong> shown at the top (e.g. <code>[shapeforms id="1"]</code>) and paste it into any page or post</li>
 </ol>
 
-<div class="bf-tip"><strong>Tip:</strong> You can also embed forms using the Gutenberg block or Elementor widget &mdash; no shortcode needed.</div>
+<div class="sf-tip"><strong>Tip:</strong> You can also embed forms using the Gutenberg block or Elementor widget &mdash; no shortcode needed.</div>
 
 <!-- Builder Overview -->
 <h2 id="builder-overview">Builder Overview</h2>
@@ -292,7 +292,7 @@ pre code{background:none;padding:0;color:inherit}
   </tbody>
 </table>
 
-<h3>Pro Fields <span class="bf-badge bf-badge--pro">Pro</span></h3>
+<h3>Pro Fields <span class="sf-badge sf-badge--pro">Pro</span></h3>
 <p>Advanced field types available with ShapeForms Pro:</p>
 
 <h4>Layout &amp; Structure</h4>
@@ -384,7 +384,7 @@ pre code{background:none;padding:0;color:inherit}
   </tbody>
 </table>
 
-<p class="bf-note">The settings panel has two groups: a <strong>Settings</strong> accordion (Label, Label Placement,
+<p class="sf-note">The settings panel has two groups: a <strong>Settings</strong> accordion (Label, Label Placement,
 Placeholder/Default, and any field-specific controls) and an <strong>Advanced</strong> accordion (Required,
 Custom Error, Auto Populate Key, CSS Class, and Conditional Logic). Required, CSS Class, Auto Populate Key,
 and Conditional Logic are available on <strong>every</strong> field type; Placeholder and Default Value appear
@@ -427,7 +427,7 @@ the extra settings each field type exposes when selected on the canvas.</p>
   </tbody>
 </table>
 
-<h4>Pro Fields <span class="bf-badge bf-badge--pro">Pro</span></h4>
+<h4>Pro Fields <span class="sf-badge sf-badge--pro">Pro</span></h4>
 <table>
   <thead><tr><th>Field</th><th>Additional settings</th></tr></thead>
   <tbody>
@@ -487,7 +487,7 @@ the extra settings each field type exposes when selected on the canvas.</p>
 
 <p>Conversational mode shows your form <strong>one question at a time</strong>, like a conversation, instead of as a single page of fields. It is a presentation setting: your fields, layout, conditional logic, notifications and entries all stay exactly as they are.</p>
 
-<div class="bf-callout bf-callout--info">
+<div class="sf-callout sf-callout--info">
   <strong>You can change your mind at any time.</strong> Turning conversational mode on never rewrites your form, and turning it off puts it straight back to normal. Your conversational settings are kept, so switching back on restores the design you had.
 </div>
 
@@ -591,7 +591,7 @@ the extra settings each field type exposes when selected on the canvas.</p>
 
 <p>You always set it from the question you are looking at &mdash; there is no separate place to go. When several questions sit side by side they share one screen, so they share one image; the panel says so, and changing it from any of them changes it for that screen.</p>
 
-<div class="bf-callout bf-callout--tip">
+<div class="sf-callout sf-callout--tip">
   <strong>Image, not background.</strong> Only <em>Behind</em> puts the image behind the question. The <strong>Background</strong> in the colours above it is a different setting &mdash; the screen&rsquo;s background <em>colour</em>.
 </div>
 
@@ -612,11 +612,11 @@ the extra settings each field type exposes when selected on the canvas.</p>
 
 <p>Arrow keys are left alone whenever you are in a control that uses them itself, such as a dropdown, a number field or a set of radio buttons.</p>
 
-<div class="bf-callout bf-callout--info">
+<div class="sf-callout sf-callout--info">
   <strong>Multi-step and conversational are mutually exclusive.</strong> If your form uses Page Break fields, conversational mode takes over and each page break simply becomes another screen boundary.
 </div>
 
-<div class="bf-callout bf-callout--info">
+<div class="sf-callout sf-callout--info">
   <strong>Visitors without JavaScript</strong> see the ordinary single-page form &mdash; complete, and fully submittable. They just do not see it one question at a time.
 </div>
 
@@ -642,7 +642,7 @@ the extra settings each field type exposes when selected on the canvas.</p>
 
 <p>To use a template: click <strong>Choose Template</strong> on the new form screen, preview it, then click <strong>Import Template</strong>.</p>
 
-<p><span class="bf-badge bf-badge--pro">Pro</span> The library also lists every template available with an
+<p><span class="sf-badge sf-badge--pro">Pro</span> The library also lists every template available with an
 upgrade &mdash; 28 in total, spanning Health &amp; Medical, Education &amp; Nonprofit, Payment &amp; Calculation
 and Multi-Step categories on top of the four above. Templates you don't yet have access to show a padlock;
 selecting one explains what the form is for, and a template that relies on a Pro module you've turned off says
@@ -661,11 +661,11 @@ rules, and email notifications for the form. Settings are organized into tabs do
     <tr><td><strong>Email Notification</strong></td><td>Admin &amp; user confirmation emails</td></tr>
     <tr><td><strong>Security</strong></td><td>Duplicate-submission prevention</td></tr>
     <tr><td><strong>Integrations</strong></td><td>Assign a Mailchimp/Brevo connection to this form and map its fields</td></tr>
-    <tr><td><strong>Scheduling</strong> <span class="bf-badge bf-badge--pro">Pro</span></td><td>Automatically open/close the form by date</td></tr>
-    <tr><td><strong>Webhooks</strong> <span class="bf-badge bf-badge--pro">Pro</span></td><td>Send form data to external URLs after each submission</td></tr>
+    <tr><td><strong>Scheduling</strong> <span class="sf-badge sf-badge--pro">Pro</span></td><td>Automatically open/close the form by date</td></tr>
+    <tr><td><strong>Webhooks</strong> <span class="sf-badge sf-badge--pro">Pro</span></td><td>Send form data to external URLs after each submission</td></tr>
   </tbody>
 </table>
-<p class="bf-note">Confirmation, Email Notification, Security, and Integrations are part of ShapeForms.
+<p class="sf-note">Confirmation, Email Notification, Security, and Integrations are part of ShapeForms.
 The <strong>Scheduling</strong> and <strong>Webhooks</strong> tabs appear in this panel only when
 ShapeForms Pro is installed.</p>
 
@@ -699,7 +699,7 @@ thank-you message does not apply.)</p>
   <li>Requires the form to have an <strong>Email</strong> field</li>
 </ul>
 
-<div class="bf-note"><strong>Note:</strong> For reliable email delivery, configure SMTP in <strong>ShapeForms &rarr; Settings &rarr; SMTP</strong>. Without SMTP, emails are sent using WordPress's default <code>wp_mail()</code> function which may not be reliable on all hosts.</div>
+<div class="sf-note"><strong>Note:</strong> For reliable email delivery, configure SMTP in <strong>ShapeForms &rarr; Settings &rarr; SMTP</strong>. Without SMTP, emails are sent using WordPress's default <code>wp_mail()</code> function which may not be reliable on all hosts.</div>
 
 <!-- Duplicate Prevention -->
 <h2 id="duplicate-prevention">Duplicate Prevention</h2>
@@ -769,7 +769,7 @@ Every section has a reset control to revert it to defaults:</p>
     <tr><td><strong>Success Message</strong></td><td>The post-submit success message &mdash; background, text color, border, spacing</td></tr>
   </tbody>
 </table>
-<p class="bf-note">The subsections below explain the individual sections in more detail, plus the cross-cutting
+<p class="sf-note">The subsections below explain the individual sections in more detail, plus the cross-cutting
 concepts (interaction states, gradients, and responsive breakpoints) that apply within many of them.</p>
 
 <h3 id="design-themes">Design Theme</h3>
@@ -919,7 +919,7 @@ you believe is spam:</p>
 
 <h3>Privacy Policy Language</h3>
 <p>Include the following in your site's privacy policy:</p>
-<blockquote style="background:var(--bf-bg);padding:12px 16px;border-left:4px solid var(--bf-primary);font-size:13px;line-height:1.6;margin:16px 0 20px">
+<blockquote style="background:var(--sf-bg);padding:12px 16px;border-left:4px solid var(--sf-primary);font-size:13px;line-height:1.6;margin:16px 0 20px">
   "Forms on this site collect user submissions including name, email, and message content. This data is stored securely and retained for [your retention period]. Users can request data export or deletion via the privacy tools at [your admin URL]/wp-admin/tools.php?page=export_personal_data."
 </blockquote>
 
@@ -940,7 +940,7 @@ you believe is spam:</p>
 </ul>
 
 <!-- Pro Features Overview -->
-<h2 id="pro-features">Pro Features Overview <span class="bf-badge bf-badge--pro">Pro</span></h2>
+<h2 id="pro-features">Pro Features Overview <span class="sf-badge sf-badge--pro">Pro</span></h2>
 
 <p>ShapeForms Pro extends Lite with advanced features for complex forms, payments, and automation:</p>
 
@@ -1072,7 +1072,7 @@ form's builder, go to <strong>Form Settings &rarr; Email Notification</strong>, 
   automatically switches to a &ldquo;contains&rdquo; match, so &ldquo;Department is Sales&rdquo; still routes a
   visitor who picked Sales <em>and</em> Support.</li>
 </ul>
-<div class="bf-note"><strong>Safe by design:</strong> a rule whose field was later deleted is ignored rather than
+<div class="sf-note"><strong>Safe by design:</strong> a rule whose field was later deleted is ignored rather than
 matching everything, and if no rule matches — or anything goes wrong — the notification still goes to the address the
 form would have used anyway. Nothing changes for a form you don't switch it on for.</div>
 
@@ -1092,7 +1092,7 @@ carry the document:</p>
   <li><strong>Optional password</strong> — for a confidential submission, set a password and the PDF cannot be opened
   without it.</li>
 </ul>
-<div class="bf-note"><strong>Notes:</strong> sending the PDF to the <em>visitor</em> mails it to the address they
+<div class="sf-note"><strong>Notes:</strong> sending the PDF to the <em>visitor</em> mails it to the address they
 typed, so ShapeForms shows a reminder beside that checkbox. If a PDF can't be produced for any reason, the email still
 sends without it. This feature needs <strong>ShapeForms 1.1.5 or newer</strong>; on an older Lite it simply doesn't
 appear. The bundled PDF font covers Latin, Latin Extended, Cyrillic, Greek, Arabic and common symbols — Chinese,
@@ -1111,7 +1111,7 @@ as before. (<code>{admin_email}</code>, <code>{admin_link}</code> and <code>{ip}
 here, since the confirmation is shown to the public rather than to your team.)</p>
 
 <!-- Shortcode -->
-<h2 id="license-activation">License Activation <span class="bf-badge bf-badge--pro">Pro</span></h2>
+<h2 id="license-activation">License Activation <span class="sf-badge sf-badge--pro">Pro</span></h2>
 
 <p>ShapeForms Pro is a separate plugin that adds the features above to the builder you already use. Installing it is not enough on its own &mdash; the Pro features stay locked until you activate your license once on this site.</p>
 
@@ -1163,7 +1163,7 @@ design you set on its <a href="#style-tab">Style tab</a>. The block inspector (r
   <li><strong>Hide Labels</strong> &mdash; render the form without field labels</li>
   <li><strong>Hide Placeholders</strong> &mdash; render the form without placeholder text</li>
 </ul>
-<p class="bf-note">To change colors, spacing, borders, or button styling for a block-embedded form, edit the
+<p class="sf-note">To change colors, spacing, borders, or button styling for a block-embedded form, edit the
 form's <a href="#style-tab">Style tab</a> in the builder. For per-placement visual overrides directly in the
 page editor, use the <a href="#elementor-widget">Elementor widget</a> instead, which exposes the full set of
 style controls.</p>
@@ -1251,11 +1251,11 @@ style controls.</p>
 <ul>
   <li>Mark <strong>Read</strong>, <strong>Unread</strong>, <strong>Starred</strong>, or <strong>Spam</strong></li>
   <li><strong>Move to Trash</strong></li>
-  <li><strong>Export Selected</strong> &mdash; a single dropdown to export the checked entries (CSV; Excel &amp; PDF with <span class="bf-badge bf-badge--pro">Pro</span>)</li>
+  <li><strong>Export Selected</strong> &mdash; a single dropdown to export the checked entries (CSV; Excel &amp; PDF with <span class="sf-badge sf-badge--pro">Pro</span>)</li>
 </ul>
 
 <h3>Trash &amp; Restore</h3>
-<p><span class="bf-badge" style="background:var(--bf-accent,#2563eb);color:#fff">New in 1.1.3</span>
+<p><span class="sf-badge" style="background:var(--sf-accent,#2563eb);color:#fff">New in 1.1.3</span>
 Deleting an entry no longer removes it immediately &mdash; it moves to the <strong>Trash</strong> first, exactly like
 WordPress posts, so an accidental bulk delete is recoverable. Trashed entries collect under the <strong>Trash</strong>
 tab and are excluded from every other view and from exports. From the Trash tab you can:</p>
@@ -1297,7 +1297,7 @@ For CSV export of individual entries, see <strong>CSV Entry Export</strong> belo
 <h3>CSV Entry Export</h3>
 <ul>
   <li>From the <strong>Entries</strong> list page, click <strong>Export CSV</strong> to download all currently filtered entries as a spreadsheet</li>
-  <li>To export only specific submissions, tick their checkboxes and use the <strong>Export Selected</strong> dropdown (CSV; Excel &amp; PDF with <span class="bf-badge bf-badge--pro">Pro</span>)</li>
+  <li>To export only specific submissions, tick their checkboxes and use the <strong>Export Selected</strong> dropdown (CSV; Excel &amp; PDF with <span class="sf-badge sf-badge--pro">Pro</span>)</li>
   <li>Exported CSV includes all fields and entry metadata</li>
   <li>Trashed entries are excluded from exports</li>
   <li>Useful for data analysis, reporting, or importing into external tools</li>
@@ -1371,7 +1371,7 @@ top-level menu item, not a Settings tab &mdash; see <a href="#integrations">Inte
   <li><strong>Simple Math</strong> (default) &mdash; a built-in arithmetic challenge (e.g. &ldquo;3 + 4 = ?&rdquo;). Works out of the box with <em>no</em> API keys and no third-party requests.</li>
   <li><strong>Google reCAPTCHA v2</strong> &mdash; the &ldquo;I'm not a robot&rdquo; checkbox. Requires a Site Key and Secret Key.</li>
   <li><strong>hCaptcha</strong> &mdash; a privacy-focused reCAPTCHA alternative. Requires a Site Key and Secret Key.</li>
-  <li><strong>Cloudflare Turnstile</strong> <span class="bf-badge" style="background:var(--bf-accent,#2563eb);color:#fff">New in 1.1.3</span> &mdash; a modern, privacy-friendly, <em>no-puzzle</em> alternative. Most visitors are verified invisibly with no click. Requires a Site Key and Secret Key.</li>
+  <li><strong>Cloudflare Turnstile</strong> <span class="sf-badge" style="background:var(--sf-accent,#2563eb);color:#fff">New in 1.1.3</span> &mdash; a modern, privacy-friendly, <em>no-puzzle</em> alternative. Most visitors are verified invisibly with no click. Requires a Site Key and Secret Key.</li>
 </ul>
 
 <p>To set up a key-based provider:</p>
@@ -1385,9 +1385,9 @@ top-level menu item, not a Settings tab &mdash; see <a href="#integrations">Inte
 <p>For <strong>Simple Math</strong> there are no keys to enter &mdash; just add a <strong>Captcha</strong>
 field to your form. In every case the response is verified server-side before the entry is accepted.</p>
 
-<div class="bf-tip"><strong>Tip:</strong> Get reCAPTCHA keys at <a href="https://www.google.com/recaptcha/admin" target="_blank">google.com/recaptcha</a>, hCaptcha keys at <a href="https://dashboard.hcaptcha.com" target="_blank">dashboard.hcaptcha.com</a>, and Turnstile keys at <a href="https://dash.cloudflare.com/?to=/:account/turnstile" target="_blank">dash.cloudflare.com &rarr; Turnstile</a>.</div>
+<div class="sf-tip"><strong>Tip:</strong> Get reCAPTCHA keys at <a href="https://www.google.com/recaptcha/admin" target="_blank">google.com/recaptcha</a>, hCaptcha keys at <a href="https://dashboard.hcaptcha.com" target="_blank">dashboard.hcaptcha.com</a>, and Turnstile keys at <a href="https://dash.cloudflare.com/?to=/:account/turnstile" target="_blank">dash.cloudflare.com &rarr; Turnstile</a>.</div>
 
-<div class="bf-note"><strong>Which should I choose?</strong> <strong>Simple Math</strong> is the most private (no third-party calls). <strong>Turnstile</strong> gives the smoothest visitor experience (usually no puzzle at all) and is a great modern default. reCAPTCHA and hCaptcha remain fully supported if you already use them.</div>
+<div class="sf-note"><strong>Which should I choose?</strong> <strong>Simple Math</strong> is the most private (no third-party calls). <strong>Turnstile</strong> gives the smoothest visitor experience (usually no puzzle at all) and is a great modern default. reCAPTCHA and hCaptcha remain fully supported if you already use them.</div>
 
 <!-- SMTP -->
 <h2 id="smtp">SMTP Configuration</h2>
@@ -1420,7 +1420,7 @@ even when SMTP is turned off. The remaining settings apply only when SMTP is ena
 <p>On the <strong>Mail Test</strong> sub-tab, fill in the To / Subject / Message fields and click
 <strong>Send Test Mail</strong> to verify your configuration.</p>
 
-<div class="bf-warn"><strong>Important:</strong> If your From Email domain doesn't match your site domain, DMARC policies may cause emails to be rejected. In this case, ShapeForms automatically sets the custom email as a Reply-To address instead.</div>
+<div class="sf-warn"><strong>Important:</strong> If your From Email domain doesn't match your site domain, DMARC policies may cause emails to be rejected. In this case, ShapeForms automatically sets the custom email as a Reply-To address instead.</div>
 
 <h3>Sending through Gmail (App Password)</h3>
 <p>Gmail is a popular, free SMTP option. Gmail <strong>requires authentication</strong>, and you must use a
@@ -1450,7 +1450,7 @@ rejected. To create one:</p>
 </table>
 <p>Save, then use the <strong>Mail Test</strong> tab to confirm delivery.</p>
 
-<div class="bf-tip"><strong>Avoid the spam folder:</strong> set the <strong>From Email</strong> to the same Gmail
+<div class="sf-tip"><strong>Avoid the spam folder:</strong> set the <strong>From Email</strong> to the same Gmail
 address you authenticate with. Sending &ldquo;from&rdquo; a different address than the login account can cause Gmail
 to file the message in Spam. Also, when the From Email and the recipient are the <em>same</em> Gmail account, Gmail
 files the copy under <strong>All Mail / Sent</strong> and skips the Inbox &mdash; test with a different recipient
@@ -1477,16 +1477,16 @@ spreadsheets, chat apps, and automation platforms. Each service appears as a car
 <strong>Messaging</strong>, and <strong>Storage</strong>.</p>
 
 <p>In <strong>ShapeForms</strong>, <strong>Mailchimp</strong> and <strong>Brevo</strong> are fully functional.
-Every other service requires <strong>ShapeForms Pro</strong> <span class="bf-badge bf-badge--pro">Pro</span>. The
+Every other service requires <strong>ShapeForms Pro</strong> <span class="sf-badge sf-badge--pro">Pro</span>. The
 connection flow is the same for all of them: open the service card's <strong>Settings</strong> (gear) icon, paste
 the values that service needs, click <strong>Test Connection</strong>, choose a list (if asked), and click
 <strong>Save</strong>. The card turns <strong>On</strong> automatically once a valid configuration is saved. The
 steps below show exactly where to find each required value inside that provider's account.</p>
 
-<div class="bf-tip"><strong>Tip:</strong> A connection is global &mdash; set it up once, then assign it to any
+<div class="sf-tip"><strong>Tip:</strong> A connection is global &mdash; set it up once, then assign it to any
 number of forms. See <a href="#integrations-per-form">Assigning a Connection to a Form</a> below.</div>
 
-<h3 id="integrations-mailchimp">Mailchimp <span class="bf-badge bf-badge--free">Free</span></h3>
+<h3 id="integrations-mailchimp">Mailchimp <span class="sf-badge sf-badge--free">Free</span></h3>
 <p><strong>You need:</strong> an API Key.</p>
 <ol>
   <li>Log in to Mailchimp and go to <strong>Account &amp; billing &rarr; Extras &rarr; API keys</strong>.</li>
@@ -1496,18 +1496,18 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Optionally add <strong>Tags</strong> (comma-separated) and enable <strong>Double opt-in</strong>.</li>
   <li>Click <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/mailchimp-key.png" alt="Mailchimp -> Account & billing -> Extras -> API keys - copy your API key" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/mailchimp-key.png" alt="Mailchimp -> Account & billing -> Extras -> API keys - copy your API key" loading="lazy" />
   <figcaption>Mailchimp &rarr; Account &amp; billing &rarr; Extras &rarr; API keys &mdash; copy your API key</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/mailchimp-success.png" alt="ShapeForms - Mailchimp connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/mailchimp-success.png" alt="ShapeForms - Mailchimp connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Mailchimp</strong> connection successful</figcaption>
 </figure>
 </div>
 
-<h3 id="integrations-brevo">Brevo (formerly Sendinblue) <span class="bf-badge bf-badge--free">Free</span></h3>
+<h3 id="integrations-brevo">Brevo (formerly Sendinblue) <span class="sf-badge sf-badge--free">Free</span></h3>
 <p><strong>You need:</strong> an API Key.</p>
 <ol>
   <li>Log in to Brevo and open the <strong>profile menu (top-right) &rarr; SMTP &amp; API &rarr; API Keys</strong>.</li>
@@ -1516,18 +1516,18 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Click <strong>Test Connection</strong>, then select a <strong>Contact List</strong>.</li>
   <li>Click <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/brevo-key.png" alt="Brevo -> SMTP & API -> API Keys - copy your xkeysib- key" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/brevo-key.png" alt="Brevo -> SMTP & API -> API Keys - copy your xkeysib- key" loading="lazy" />
   <figcaption>Brevo &rarr; SMTP &amp; API &rarr; API Keys &mdash; copy your <code>xkeysib-</code> key</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/brevo-success.png" alt="ShapeForms - Brevo connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/brevo-success.png" alt="ShapeForms - Brevo connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Brevo</strong> connection successful</figcaption>
 </figure>
 </div>
 
-<h2 id="integrations-pro-reference">Pro Integrations <span class="bf-badge bf-badge--pro">Pro</span></h2>
+<h2 id="integrations-pro-reference">Pro Integrations <span class="sf-badge sf-badge--pro">Pro</span></h2>
 <p>The services below require <strong>ShapeForms Pro</strong>. Each follows the same connect flow as above
 (card &rarr; <strong>Settings</strong> gear &rarr; paste values &rarr; <strong>Test Connection</strong> &rarr;
 <strong>Save</strong>); the steps focus on where to get each required value from the provider.</p>
@@ -1541,13 +1541,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste both into the ActiveCampaign settings.</li>
   <li>Click <strong>Test Connection</strong>, optionally choose a <strong>List</strong> and add <strong>Tags</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/activecampaign-api.png" alt="ActiveCampaign -> Settings -> Developer - copy the API URL & Key" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/activecampaign-api.png" alt="ActiveCampaign -> Settings -> Developer - copy the API URL & Key" loading="lazy" />
   <figcaption>ActiveCampaign &rarr; Settings &rarr; Developer &mdash; copy the API URL &amp; Key</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/activecampaign-modal.png" alt="ShapeForms - ActiveCampaign connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/activecampaign-modal.png" alt="ShapeForms - ActiveCampaign connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>ActiveCampaign</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1560,13 +1560,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Key (and Secret, optional).</li>
   <li>Click <strong>Test Connection</strong>, select a <strong>Form</strong>, optionally add <strong>Tags</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/convertkit-api.png" alt="Kit -> Settings -> Developer -> V3 Key (Legacy) - copy the API Key & Secret" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/convertkit-api.png" alt="Kit -> Settings -> Developer -> V3 Key (Legacy) - copy the API Key & Secret" loading="lazy" />
   <figcaption>Kit &rarr; Settings &rarr; Developer &rarr; V3 Key (Legacy) &mdash; copy the API Key &amp; Secret</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/convertkit-modal.png" alt="ShapeForms - Kit (ConvertKit) connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/convertkit-modal.png" alt="ShapeForms - Kit (ConvertKit) connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Kit (ConvertKit)</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1579,13 +1579,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste it as the <strong>API Key</strong>.</li>
   <li>Click <strong>Test Connection</strong>, select a <strong>List</strong>, optionally add <strong>Tags</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/aweber-key.png" alt="AWeber developer / OAuth area - copy your access token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/aweber-key.png" alt="AWeber developer / OAuth area - copy your access token" loading="lazy" />
   <figcaption>AWeber developer / OAuth area &mdash; copy your access token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/aweber-success.png" alt="ShapeForms - AWeber connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/aweber-success.png" alt="ShapeForms - AWeber connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>AWeber</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1598,17 +1598,17 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Key.</li>
   <li>Click <strong>Test Connection</strong>, select a <strong>Campaign</strong>, optionally add <strong>Tags</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/getresponse-api.png" alt="GetResponse -> Integrations & API -> API" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/getresponse-api.png" alt="GetResponse -> Integrations & API -> API" loading="lazy" />
   <figcaption>GetResponse &rarr; Integrations &amp; API &rarr; API</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/getresponse-api2.png" alt="Generate & copy the API key" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/getresponse-api2.png" alt="Generate & copy the API key" loading="lazy" />
   <figcaption>Generate &amp; copy the API key</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/getresponse-modal.png" alt="ShapeForms - GetResponse connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/getresponse-modal.png" alt="ShapeForms - GetResponse connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>GetResponse</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1621,17 +1621,17 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Key.</li>
   <li>Click <strong>Test Connection</strong>, select a <strong>Group</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/mailerlite-api.png" alt="MailerLite -> Integrations -> API" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/mailerlite-api.png" alt="MailerLite -> Integrations -> API" loading="lazy" />
   <figcaption>MailerLite &rarr; Integrations &rarr; API</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/dashboard-api.png" alt="Create a new API token & copy it" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/dashboard-api.png" alt="Create a new API token & copy it" loading="lazy" />
   <figcaption>Create a new API token &amp; copy it</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/mailerlite-modal.png" alt="ShapeForms - MailerLite connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/mailerlite-modal.png" alt="ShapeForms - MailerLite connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>MailerLite</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1644,13 +1644,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste it as the <strong>Access Token</strong>.</li>
   <li>Click <strong>Test Connection</strong>, select a <strong>List</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/constantcontact-key.png" alt="Constant Contact developer portal - copy the OAuth access token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/constantcontact-key.png" alt="Constant Contact developer portal - copy the OAuth access token" loading="lazy" />
   <figcaption>Constant Contact developer portal &mdash; copy the OAuth access token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/constantcontact-success.png" alt="ShapeForms - Constant Contact connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/constantcontact-success.png" alt="ShapeForms - Constant Contact connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Constant Contact</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1663,17 +1663,17 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Token and Account ID.</li>
   <li>Click <strong>Test Connection</strong>, optionally add <strong>Tags</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/drip-api.png" alt="Drip -> User Settings - copy the API Token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/drip-api.png" alt="Drip -> User Settings - copy the API Token" loading="lazy" />
   <figcaption>Drip &rarr; User Settings &mdash; copy the API Token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/drip-account-id.png" alt="Drip -> Settings -> General - your numeric Account ID" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/drip-account-id.png" alt="Drip -> Settings -> General - your numeric Account ID" loading="lazy" />
   <figcaption>Drip &rarr; Settings &rarr; General &mdash; your numeric Account ID</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/drip-modal.png" alt="ShapeForms - Drip connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/drip-modal.png" alt="ShapeForms - Drip connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Drip</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1686,13 +1686,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Key.</li>
   <li>Click <strong>Test Connection</strong>, select a <strong>Mailing List</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/moosend-api.png" alt="Moosend -> Settings -> API Key - copy your API key" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/moosend-api.png" alt="Moosend -> Settings -> API Key - copy your API key" loading="lazy" />
   <figcaption>Moosend &rarr; Settings &rarr; API Key &mdash; copy your API key</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/moosend-modal.png" alt="ShapeForms - Moosend connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/moosend-modal.png" alt="ShapeForms - Moosend connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Moosend</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1706,13 +1706,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Copy the token (it starts with <code>pat-</code>).</li>
   <li>In ShapeForms, paste it as the <strong>Private App Token</strong>, click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/hubspot-api.png" alt="HubSpot -> Settings -> Integrations -> Private Apps - copy the pat- token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/hubspot-api.png" alt="HubSpot -> Settings -> Integrations -> Private Apps - copy the pat- token" loading="lazy" />
   <figcaption>HubSpot &rarr; Settings &rarr; Integrations &rarr; Private Apps &mdash; copy the <code>pat-</code> token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/hubspot-modal.png" alt="ShapeForms - HubSpot connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/hubspot-modal.png" alt="ShapeForms - HubSpot connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>HubSpot</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1725,13 +1725,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the OAuth Token and set the Data Center.</li>
   <li>Click <strong>Test Connection</strong>, optionally choose a <strong>Module</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/zoho-api.png" alt="Zoho API Console - generate the OAuth token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/zoho-api.png" alt="Zoho API Console - generate the OAuth token" loading="lazy" />
   <figcaption>Zoho API Console &mdash; generate the OAuth token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/zoho-modal.png" alt="ShapeForms - Zoho CRM connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/zoho-modal.png" alt="ShapeForms - Zoho CRM connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Zoho CRM</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1744,13 +1744,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Key.</li>
   <li>Click <strong>Test Connection</strong>, select a <strong>Mailbox</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/helpscout-key.png" alt="Help Scout -> Your Profile -> API Keys - copy your API key" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/helpscout-key.png" alt="Help Scout -> Your Profile -> API Keys - copy your API key" loading="lazy" />
   <figcaption>Help Scout &rarr; Your Profile &rarr; API Keys &mdash; copy your API key</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/helpscout-success.png" alt="ShapeForms - Help Scout connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/helpscout-success.png" alt="ShapeForms - Help Scout connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Help Scout</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1762,13 +1762,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, open the FluentCRM settings &mdash; your lists load automatically.</li>
   <li>Select a <strong>List</strong>, optionally add <strong>Tags</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/fluentcrm-api.png" alt="FluentCRM runs on this site - no API key; just pick a list" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/fluentcrm-api.png" alt="FluentCRM runs on this site - no API key; just pick a list" loading="lazy" />
   <figcaption>FluentCRM runs on this site &mdash; no API key; just pick a list</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/fluentcrm-modal.png" alt="ShapeForms - FluentCRM connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/fluentcrm-modal.png" alt="ShapeForms - FluentCRM connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>FluentCRM</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1781,13 +1781,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the Instance URL and Access Token.</li>
   <li>Click <strong>Test Connection</strong>, optionally choose an <strong>Object</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/salesforce-key.png" alt="Salesforce Connected App - copy the Instance URL & access token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/salesforce-key.png" alt="Salesforce Connected App - copy the Instance URL & access token" loading="lazy" />
   <figcaption>Salesforce Connected App &mdash; copy the Instance URL &amp; access token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/salesforce-success.png" alt="ShapeForms - Salesforce connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/salesforce-success.png" alt="ShapeForms - Salesforce connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Salesforce</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1800,13 +1800,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Token and Company Domain.</li>
   <li>Click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/pipedrive-api.png" alt="Pipedrive -> Settings -> Personal preferences -> API - copy your API token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/pipedrive-api.png" alt="Pipedrive -> Settings -> Personal preferences -> API - copy your API token" loading="lazy" />
   <figcaption>Pipedrive &rarr; Settings &rarr; Personal preferences &rarr; API &mdash; copy your API token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/pipedrive-modal.png" alt="ShapeForms - Pipedrive connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/pipedrive-modal.png" alt="ShapeForms - Pipedrive connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Pipedrive</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1819,13 +1819,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Key and Domain.</li>
   <li>Click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/freshsales-api.png" alt="Freshsales -> Settings -> API Settings - copy your API key" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/freshsales-api.png" alt="Freshsales -> Settings -> API Settings - copy your API key" loading="lazy" />
   <figcaption>Freshsales &rarr; Settings &rarr; API Settings &mdash; copy your API key</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/feshsale-modal.png" alt="ShapeForms - Freshsales connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/feshsale-modal.png" alt="ShapeForms - Freshsales connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Freshsales</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1838,17 +1838,17 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste the API Token and Board ID (optionally a <strong>Group ID</strong> like <code>new_group</code>).</li>
   <li>Click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/monday.com-api.png" alt="Monday -> Developers -> My Access Tokens - copy a token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/monday.com-api.png" alt="Monday -> Developers -> My Access Tokens - copy a token" loading="lazy" />
   <figcaption>Monday &rarr; Developers &rarr; My Access Tokens &mdash; copy a token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/monday.com-board.png" alt="Open your board - the Board ID is in the URL" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/monday.com-board.png" alt="Open your board - the Board ID is in the URL" loading="lazy" />
   <figcaption>Open your board &mdash; the Board ID is in the URL</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/monday.com-modal.png" alt="ShapeForms - Monday.com connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/monday.com-modal.png" alt="ShapeForms - Monday.com connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Monday.com</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1862,17 +1862,17 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li><strong>Important:</strong> in the database, click <strong>&hellip; &rarr; Connections</strong> and add your integration, or writes will fail.</li>
   <li>In ShapeForms, paste the Integration Token and Database ID, click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/notion-api.png" alt="notion.so/my-integrations - copy the Internal Integration Secret" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/notion-api.png" alt="notion.so/my-integrations - copy the Internal Integration Secret" loading="lazy" />
   <figcaption>notion.so/my-integrations &mdash; copy the Internal Integration Secret</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/notion-database.png" alt="Open the database - the Database ID is in the URL (share the DB with your integration)" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/notion-database.png" alt="Open the database - the Database ID is in the URL (share the DB with your integration)" loading="lazy" />
   <figcaption>Open the database &mdash; the Database ID is in the URL (share the DB with your integration)</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/notion-modal.png" alt="ShapeForms - Notion connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/notion-modal.png" alt="ShapeForms - Notion connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Notion</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1885,13 +1885,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Note the exact <strong>Table Name</strong> (the tab name, e.g. <code>Form Submissions</code>).</li>
   <li>In ShapeForms, paste the token, Base ID, and Table Name, click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/airtable-api.png" alt="airtable.com/create/tokens - create a token with data.records:write & copy it (+ Base ID & Table Name)" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/airtable-api.png" alt="airtable.com/create/tokens - create a token with data.records:write & copy it (+ Base ID & Table Name)" loading="lazy" />
   <figcaption>airtable.com/create/tokens &mdash; create a token with data.records:write &amp; copy it (+ Base ID &amp; Table Name)</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/airtable-modal.png" alt="ShapeForms - Airtable connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/airtable-modal.png" alt="ShapeForms - Airtable connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Airtable</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1904,13 +1904,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Find the <strong>List ID</strong>: open your board and append <code>.json</code> to its URL, then locate the list's <code>id</code>.</li>
   <li>In ShapeForms, paste all three, click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/trello-api.png" alt="trello.com/app-key - copy the API Key and generate a Token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/trello-api.png" alt="trello.com/app-key - copy the API Key and generate a Token" loading="lazy" />
   <figcaption>trello.com/app-key &mdash; copy the API Key and generate a Token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/trello-modal.png" alt="ShapeForms - Trello connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/trello-modal.png" alt="ShapeForms - Trello connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Trello</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1922,13 +1922,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Open your project &mdash; the <strong>Project ID</strong> is the number in its URL.</li>
   <li>In ShapeForms, paste the token and Project ID, click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/asana-token.png" alt="Asana -> Settings -> Apps -> Personal access tokens - copy a token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/asana-token.png" alt="Asana -> Settings -> Apps -> Personal access tokens - copy a token" loading="lazy" />
   <figcaption>Asana &rarr; Settings &rarr; Apps &rarr; Personal access tokens &mdash; copy a token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/asana-modal.png" alt="ShapeForms - Asana connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/asana-modal.png" alt="ShapeForms - Asana connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Asana</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1942,13 +1942,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>In ShapeForms, paste it as the <strong>Webhook URL</strong> and click <strong>Save</strong>.</li>
   <li>Submit a test entry, then finish mapping the fields inside Zapier.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/zapier-webhook.png" alt="Zapier -> Catch Hook trigger - copy the webhook URL" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/zapier-webhook.png" alt="Zapier -> Catch Hook trigger - copy the webhook URL" loading="lazy" />
   <figcaption>Zapier &rarr; Catch Hook trigger &mdash; copy the webhook URL</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/zapier-modal.png" alt="ShapeForms - Zapier connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/zapier-modal.png" alt="ShapeForms - Zapier connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Zapier</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1960,13 +1960,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Click <strong>Add</strong>, then copy the generated address (<code>https://hook.eu1.make.com/&hellip;</code>).</li>
   <li>In ShapeForms, paste it as the <strong>Webhook URL</strong> and click <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/make-webhook.png" alt="Make -> Custom Webhook module - copy the webhook address" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/make-webhook.png" alt="Make -> Custom Webhook module - copy the webhook address" loading="lazy" />
   <figcaption>Make &rarr; Custom Webhook module &mdash; copy the webhook address</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/make-modal.png" alt="ShapeForms - Make connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/make-modal.png" alt="ShapeForms - Make connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Make</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1978,13 +1978,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Copy the webhook URL (<code>https://connect.pabbly.com/workflow/&hellip;</code>).</li>
   <li>In ShapeForms, paste it as the <strong>Webhook URL</strong> and click <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/pabbly-webhook.png" alt="Pabbly Connect -> Webhook trigger - copy the webhook URL" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/pabbly-webhook.png" alt="Pabbly Connect -> Webhook trigger - copy the webhook URL" loading="lazy" />
   <figcaption>Pabbly Connect &rarr; Webhook trigger &mdash; copy the webhook URL</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/pabbly-modal.png" alt="ShapeForms - Pabbly Connect connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/pabbly-modal.png" alt="ShapeForms - Pabbly Connect connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Pabbly Connect</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -1998,13 +1998,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Copy the webhook URL (<code>https://hooks.slack.com/services/&hellip;</code>).</li>
   <li>In ShapeForms, paste it as the <strong>Webhook URL</strong>, optionally edit the <strong>Message Template</strong> (use merge tags like <code>{{email}}</code>), then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/slack-api.png" alt="Slack app -> Incoming Webhooks - copy the webhook URL" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/slack-api.png" alt="Slack app -> Incoming Webhooks - copy the webhook URL" loading="lazy" />
   <figcaption>Slack app &rarr; Incoming Webhooks &mdash; copy the webhook URL</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/slack-modal.png" alt="ShapeForms - Slack connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/slack-modal.png" alt="ShapeForms - Slack connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Slack</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -2016,13 +2016,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Click <strong>New Webhook</strong>, then <strong>Copy Webhook URL</strong>.</li>
   <li>In ShapeForms, paste it as the <strong>Webhook URL</strong>, optionally edit the <strong>Message Template</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/discord-webhook.png" alt="Discord channel -> Integrations -> Webhooks - copy the webhook URL" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/discord-webhook.png" alt="Discord channel -> Integrations -> Webhooks - copy the webhook URL" loading="lazy" />
   <figcaption>Discord channel &rarr; Integrations &rarr; Webhooks &mdash; copy the webhook URL</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/disord-modal.png" alt="ShapeForms - Discord connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/disord-modal.png" alt="ShapeForms - Discord connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Discord</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -2034,13 +2034,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Get the <strong>Chat ID</strong>: message <strong>@userinfobot</strong> (for a personal chat), or add your bot to a group and read the <code>chat.id</code> from its <code>getUpdates</code> response.</li>
   <li>In ShapeForms, paste the Bot Token and Chat ID, optionally edit the <strong>Message Template</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/shapeforms_userid.png" alt="@BotFather bot token, verified via the getMe URL (+ chat ID from @userinfobot)" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/shapeforms_userid.png" alt="@BotFather bot token, verified via the getMe URL (+ chat ID from @userinfobot)" loading="lazy" />
   <figcaption>@BotFather bot token, verified via the <code>getMe</code> URL (+ chat ID from @userinfobot)</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/telegram-modal.png" alt="ShapeForms - Telegram connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/telegram-modal.png" alt="ShapeForms - Telegram connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Telegram</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -2052,13 +2052,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Name it and copy the generated URL.</li>
   <li>In ShapeForms, paste it as the <strong>Webhook URL</strong>, optionally edit the <strong>Message Template</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/msteams-key.png" alt="Teams channel -> Connectors -> Incoming Webhook - copy the URL" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/msteams-key.png" alt="Teams channel -> Connectors -> Incoming Webhook - copy the URL" loading="lazy" />
   <figcaption>Teams channel &rarr; Connectors &rarr; Incoming Webhook &mdash; copy the URL</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/msteams-success.png" alt="ShapeForms - Microsoft Teams connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/msteams-success.png" alt="ShapeForms - Microsoft Teams connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Microsoft Teams</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -2073,13 +2073,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Copy the <strong>Spreadsheet ID</strong> from the sheet URL (between <code>/d/</code> and <code>/edit</code>).</li>
   <li>In ShapeForms, paste the full JSON and the Spreadsheet ID, optionally set a <strong>Sheet/Tab Name</strong>, click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/google-sheet-api.png" alt="Google Cloud - service account JSON key (+ Spreadsheet ID, shared with client_email)" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/google-sheet-api.png" alt="Google Cloud - service account JSON key (+ Spreadsheet ID, shared with client_email)" loading="lazy" />
   <figcaption>Google Cloud &mdash; service account JSON key (+ Spreadsheet ID, shared with client_email)</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/google-sheet-modal.png" alt="ShapeForms - Google Sheets connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/google-sheet-modal.png" alt="ShapeForms - Google Sheets connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Google Sheets</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -2091,13 +2091,13 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>On the app's <strong>Settings</strong> tab, click <strong>Generate</strong> under <em>Generated access token</em> and copy it.</li>
   <li>In ShapeForms, paste it as the <strong>Access Token</strong>, optionally set an <strong>Upload Folder</strong> (e.g. <code>/ShapeForms/Submissions</code>), click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/dropbox-api.png" alt="dropbox.com/developers/apps -> Settings - generate & copy the access token" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/dropbox-api.png" alt="dropbox.com/developers/apps -> Settings - generate & copy the access token" loading="lazy" />
   <figcaption>dropbox.com/developers/apps &rarr; Settings &mdash; generate &amp; copy the access token</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/dropbox-modal.png" alt="ShapeForms - Dropbox connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/dropbox-modal.png" alt="ShapeForms - Dropbox connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Dropbox</strong> connection successful</figcaption>
 </figure>
 </div>
@@ -2111,22 +2111,22 @@ number of forms. See <a href="#integrations-per-form">Assigning a Connection to 
   <li>Copy the <strong>Folder ID</strong> from the folder URL (after <code>/folders/</code>).</li>
   <li>In ShapeForms, paste the full JSON and Folder ID, click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
 </ol>
-<div class="bf-shots">
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/google-drive-key.png" alt="Google Cloud - service account JSON key (shared with client_email)" loading="lazy" />
+<div class="sf-shots">
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/google-drive-key.png" alt="Google Cloud - service account JSON key (shared with client_email)" loading="lazy" />
   <figcaption>Google Cloud &mdash; service account JSON key (shared with client_email)</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/google-drive-folderid.png" alt="Open the Drive folder - the Folder ID is in the URL" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/google-drive-folderid.png" alt="Open the Drive folder - the Folder ID is in the URL" loading="lazy" />
   <figcaption>Open the Drive folder &mdash; the Folder ID is in the URL</figcaption>
 </figure>
-<figure class="bf-fig">
-  <img class="bf-img" src="images/integrations/google-drive-modal.png" alt="ShapeForms - Google Drive connection successful" loading="lazy" />
+<figure class="sf-fig">
+  <img class="sf-img" src="images/integrations/google-drive-modal.png" alt="ShapeForms - Google Drive connection successful" loading="lazy" />
   <figcaption>ShapeForms &mdash; <strong>Google Drive</strong> connection successful</figcaption>
 </figure>
 </div>
 
-<div class="bf-note"><strong>Note:</strong> Google Sheets and Google Drive both require their API to be
+<div class="sf-note"><strong>Note:</strong> Google Sheets and Google Drive both require their API to be
 <em>enabled</em> in the Google Cloud project <strong>and</strong> the target sheet/folder <em>shared</em> with the
 service account's email address. If a connection tests successfully but nothing is written, the share step is
 almost always the missing piece.</div>
@@ -2141,7 +2141,7 @@ almost always the missing piece.</div>
   <li>Save the form. From now on, every submission is sent to that service in the background, immediately after
   the entry is stored.</li>
 </ol>
-<div class="bf-tip"><strong>Tip:</strong> An integration only receives the fields you map &mdash; unmapped form
+<div class="sf-tip"><strong>Tip:</strong> An integration only receives the fields you map &mdash; unmapped form
 fields are never sent. This lets you share just an email and name with a newsletter, while keeping the rest of
 the submission private. See <a href="#privacy-gdpr">Privacy &amp; GDPR</a> for details.</div>
 
@@ -2281,8 +2281,8 @@ the submission private. See <a href="#privacy-gdpr">Privacy &amp; GDPR</a> for d
 <h3>Can I customize validation error messages?</h3>
 <p>Yes. Go to <strong>Settings &rarr; General</strong> to set default error messages for each field type. In the form builder, you can also set custom error messages for individual fields under <strong>Field Settings</strong>.</p>
 
-<hr style="margin:48px 0 24px;border:none;border-top:1px solid var(--bf-border)">
-<p style="font-size:13px;color:var(--bf-muted)">ShapeForms v1.1.8 &mdash; User Guide &mdash; &copy; Shapekode</p>
+<hr style="margin:48px 0 24px;border:none;border-top:1px solid var(--sf-border)">
+<p style="font-size:13px;color:var(--sf-muted)">ShapeForms v1.1.8 &mdash; User Guide &mdash; &copy; Shapekode</p>
 
 </main>
 </div>
@@ -2290,7 +2290,7 @@ the submission private. See <a href="#privacy-gdpr">Privacy &amp; GDPR</a> for d
 <script>
 // Highlight active sidebar link on scroll
 (function(){
-  var links=document.querySelectorAll('.bf-sidebar__link');
+  var links=document.querySelectorAll('.sf-sidebar__link');
   var sections=[];
   links.forEach(function(l){var h=l.getAttribute('href');if(h&&h.charAt(0)==='#'){var el=document.getElementById(h.slice(1));if(el)sections.push({link:l,el:el})}});
   function update(){var st=window.scrollY+80;sections.forEach(function(s){s.link.classList.remove('is-active')});for(var i=sections.length-1;i>=0;i--){if(sections[i].el.offsetTop<=st){sections[i].link.classList.add('is-active');break}}}

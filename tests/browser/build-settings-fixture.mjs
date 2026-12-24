@@ -20,7 +20,7 @@ const body = readFileSync( DIR + '/.settings-ai.html', 'utf8' );
 // so it is lifted straight out of the PHP that emits it — no second copy to
 // drift from the original.
 const admin = readFileSync( LITE + '/admin/class-shapeforms-lite-admin.php', 'utf8' );
-const start = admin.indexOf( 'var aiProvider=document.querySelector("[data-bf-ai-provider]");' );
+const start = admin.indexOf( 'var aiProvider=document.querySelector("[data-sf-ai-provider]");' );
 const end = admin.indexOf( "\t\t\t\t\t})();'", start );
 if ( start === -1 || end === -1 ) {
 	throw new Error( 'Could not find the AI provider-switch script in the admin class — did it move or get renamed?' );

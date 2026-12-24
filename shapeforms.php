@@ -5,7 +5,7 @@
  * Description:       Lightweight drag and drop form builder for WordPress.
  * Version:           1.0.0
  * Requires at least: 6.3
- * Tested up to:      7.1
+ * Tested up to:      7.2
  * Requires PHP:      7.4
  * Author:            Shapekode
  * Author URI:        https://shapekode.com/
@@ -87,7 +87,6 @@ add_action( 'admin_init', 'shapeforms_lite_migrate_settings_autoload' );
 
 // Multisite: create tables for each new subsite when the plugin is network-active.
 add_action( 'wp_initialize_site', array( 'ShapeForms_Lite_Activator', 'on_new_site' ) ); // WP 5.1+
-add_action( 'wpmu_new_blog',      array( 'ShapeForms_Lite_Activator', 'on_new_site' ) ); // legacy fallback
 
 /**
  * Starts the plugin.
@@ -150,7 +149,7 @@ function shapeforms_lite_field_choice_style( $field, $form_style ) {
 /**
  * Every CSS custom property a single Checkbox & Radio field may override.
  *
- * Mirrors bfChoiceAllVars() plus the typography family in assets/js/builder.js.
+ * Mirrors sfChoiceAllVars() plus the typography family in assets/js/builder.js.
  * A field stores finished property values keyed by property name — the same shape
  * the form-level Style tab stores — which is what lets one set of controls edit
  * either scope. A property missing from this list is dropped on save, so the
@@ -163,20 +162,20 @@ function shapeforms_lite_field_choice_style( $field, $form_style ) {
 function shapeforms_lite_choice_style_vars() {
 	return array(
 		// Label.
-		'--bf-choice-color',
-		'--bf-choice-ff', '--bf-choice-fs', '--bf-choice-fw',
-		'--bf-choice-lh', '--bf-choice-ls', '--bf-choice-tt',
+		'--sf-choice-color',
+		'--sf-choice-ff', '--sf-choice-fs', '--sf-choice-fw',
+		'--sf-choice-lh', '--sf-choice-ls', '--sf-choice-tt',
 		// Default (box) treatment.
-		'--bf-choice-size', '--bf-choice-gap',
-		'--bf-choice-border', '--bf-choice-bg',
-		'--bf-choice-hover-border', '--bf-choice-hover-bg',
-		'--bf-choice-accent', '--bf-choice-icon',
+		'--sf-choice-size', '--sf-choice-gap',
+		'--sf-choice-border', '--sf-choice-bg',
+		'--sf-choice-hover-border', '--sf-choice-hover-bg',
+		'--sf-choice-accent', '--sf-choice-icon',
 		// Button (pill) treatment.
-		'--bf-choice-btn-padding', '--bf-choice-btn-radius', '--bf-choice-btn-gap',
-		'--bf-choice-btn-border-width', '--bf-choice-btn-border-style', '--bf-choice-btn-border-color',
-		'--bf-choice-btn-bg', '--bf-choice-btn-text',
-		'--bf-choice-btn-hover-bg', '--bf-choice-btn-hover-text', '--bf-choice-btn-hover-border',
-		'--bf-choice-btn-active-bg', '--bf-choice-btn-active-text', '--bf-choice-btn-active-border',
+		'--sf-choice-btn-padding', '--sf-choice-btn-radius', '--sf-choice-btn-gap',
+		'--sf-choice-btn-border-width', '--sf-choice-btn-border-style', '--sf-choice-btn-border-color',
+		'--sf-choice-btn-bg', '--sf-choice-btn-text',
+		'--sf-choice-btn-hover-bg', '--sf-choice-btn-hover-text', '--sf-choice-btn-hover-border',
+		'--sf-choice-btn-active-bg', '--sf-choice-btn-active-text', '--sf-choice-btn-active-border',
 	);
 }
 
@@ -609,7 +608,7 @@ function shapeforms_lite_appsero() {
 		require_once $sdk;
 	}
 
-	$client = new Appsero\Client( $hash, 'ShapeForms – Drag &amp; Drop Form Builder', SHAPEFORMS_LITE_FILE );
+	$client = new Appsero\Client( $hash, 'ShapeForms', SHAPEFORMS_LITE_FILE );
 
 	// Opt-in usage telemetry only — Appsero shows the consent notice and collects
 	// nothing until the administrator allows it.

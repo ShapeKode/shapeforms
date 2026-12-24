@@ -2,6 +2,10 @@
 
 namespace Appsero;
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 /**
  * Appsero Client
  *
@@ -231,7 +235,7 @@ class Client {
      */
     // phpcs:ignore
     public function _etrans( $text ) {
-        call_user_func( '_e', $text, $this->textdomain );
+        echo esc_html( call_user_func( '__', $text, $this->textdomain ) );
     }
 
     /**

@@ -7,7 +7,7 @@
  * embeds the form. Full-page cache plugins (LiteSpeed, WP Rocket, W3TC, WP Super
  * Cache) and Elementor's generated CSS files therefore have no way of knowing the
  * embedding page changed, so they keep serving a stale snapshot — including the
- * old inline `--bf-*` style variables — until the cache is purged by hand.
+ * old inline `--sf-*` style variables — until the cache is purged by hand.
  *
  * This service closes that gap: whenever a form is saved it asks the active cache
  * layers to purge, so the front end reflects the edit immediately. Every purge

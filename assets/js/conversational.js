@@ -46,7 +46,7 @@
 			}
 		}
 		// Lite's custom select widget moves through options with the arrows.
-		return !! el.closest( '.bf-select' );
+		return !! el.closest( '.sf-select' );
 	}
 
 	/**
@@ -135,7 +135,7 @@
 			screen.classList.remove( name );
 		} );
 
-		( figure.getAttribute( 'data-bf-media-class' ) || '' ).split( /\s+/ ).forEach( function ( name ) {
+		( figure.getAttribute( 'data-sf-media-class' ) || '' ).split( /\s+/ ).forEach( function ( name ) {
 			if ( name ) {
 				screen.classList.add( name );
 			}
@@ -143,7 +143,7 @@
 
 		// setProperty, not a cssText append: these are custom properties, and
 		// the screen may already carry the row's values for them.
-		( figure.getAttribute( 'data-bf-media-style' ) || '' ).split( ';' ).forEach( function ( decl ) {
+		( figure.getAttribute( 'data-sf-media-style' ) || '' ).split( ';' ).forEach( function ( decl ) {
 			var at = decl.indexOf( ':' );
 			if ( at > 0 ) {
 				screen.style.setProperty( decl.slice( 0, at ).trim(), decl.slice( at + 1 ).trim() );
@@ -152,7 +152,7 @@
 
 		figure.removeAttribute( 'hidden' );
 		figure.classList.remove( 'shapeforms-lite-form__row-media--field' );
-		figure.removeAttribute( 'data-bf-media-for' );
+		figure.removeAttribute( 'data-sf-media-for' );
 		screen.insertBefore( figure, screen.firstChild );
 	}
 
@@ -173,7 +173,7 @@
 			return;
 		}
 
-		var style = field.getAttribute( 'data-bf-screen-style' );
+		var style = field.getAttribute( 'data-sf-screen-style' );
 
 		if ( ! style ) {
 			return;
@@ -219,7 +219,7 @@
 		var figures  = childrenMatching( row, MEDIA );
 
 		for ( var m = 0; m < figures.length; m++ ) {
-			var owner = figures[ m ].getAttribute( 'data-bf-media-for' );
+			var owner = figures[ m ].getAttribute( 'data-sf-media-for' );
 
 			if ( owner ) {
 				byField[ owner ] = figures[ m ];
@@ -232,10 +232,10 @@
 		// Flagged even when nothing is split: one field in a single-column row
 		// is still THAT FIELD's screen, and the flag is what records whose
 		// image wins. A multi-column row returned above without it.
-		row.setAttribute( 'data-bf-field-screen', '1' );
+		row.setAttribute( 'data-sf-field-screen', '1' );
 
 		if ( fields.length < 2 ) {
-			adoptFieldMedia( row, byField[ fields[ 0 ].getAttribute( 'data-bf-field-id' ) ] );
+			adoptFieldMedia( row, byField[ fields[ 0 ].getAttribute( 'data-sf-field-id' ) ] );
 			adoptFieldColours( row, fields[ 0 ] );
 
 			return [ row ];
@@ -263,7 +263,7 @@
 			next.appendChild( column );
 			ref.parentNode.insertBefore( next, ref.nextSibling );
 
-			adoptFieldMedia( next, byField[ fields[ i ].getAttribute( 'data-bf-field-id' ) ] );
+			adoptFieldMedia( next, byField[ fields[ i ].getAttribute( 'data-sf-field-id' ) ] );
 			adoptFieldColours( next, fields[ i ] );
 
 			out.push( next );
@@ -273,7 +273,7 @@
 		// The first field kept the original row, so it is served last — after
 		// the loop above has finished reading that row's classes and style to
 		// clone from.
-		adoptFieldMedia( row, byField[ fields[ 0 ].getAttribute( 'data-bf-field-id' ) ] );
+		adoptFieldMedia( row, byField[ fields[ 0 ].getAttribute( 'data-sf-field-id' ) ] );
 		adoptFieldColours( row, fields[ 0 ] );
 
 		// The original row keeps only its first column, now also full width; the
@@ -686,7 +686,7 @@
 		//
 		// The hint next to the button promises Enter advances, and on a dropdown
 		// screen it did nothing at all: onKeydown() below stands aside for
-		// anything inside .bf-select, and the widget's own trigger handler
+		// anything inside .sf-select, and the widget's own trigger handler
 		// treats Enter-while-closed as "open the list". So an author picked an
 		// option, pressed Enter, and the list they had just finished with opened
 		// again — every time, with no way forward but the mouse.
@@ -767,7 +767,7 @@
 	 *                      means what the hint says it means.
 	 *
 	 * The answered test reads the trigger's own content rather than the <select>
-	 * behind it: that element is a SIBLING of .bf-select, not a child, so there
+	 * behind it: that element is a SIBLING of .sf-select, not a child, so there
 	 * is no reliable way down to it from here — and the trigger is what the
 	 * visitor is reading anyway.
 	 */
@@ -776,16 +776,16 @@
 			return;
 		}
 
-		var wrap = e.target.closest( '.bf-select' );
+		var wrap = e.target.closest( '.sf-select' );
 
 		if ( ! wrap || wrap.classList.contains( 'is-open' ) ) {
 			return;
 		}
 
-		// A single select shows .bf-select__value once chosen and a
-		// .bf-select__placeholder until then; a multiple shows one tag per
+		// A single select shows .sf-select__value once chosen and a
+		// .sf-select__placeholder until then; a multiple shows one tag per
 		// choice. Either counts as answered.
-		if ( ! wrap.querySelector( '.bf-select__value, .bf-select__tag' ) ) {
+		if ( ! wrap.querySelector( '.sf-select__value, .sf-select__tag' ) ) {
 			return;
 		}
 
@@ -813,7 +813,7 @@
 			}
 
 			// Let buttons and the custom select do their own thing.
-			if ( 'button' === tag || target.closest( '.bf-select' ) ) {
+			if ( 'button' === tag || target.closest( '.sf-select' ) ) {
 				return;
 			}
 
@@ -967,7 +967,7 @@
 		var trigger      = field.querySelector( '[aria-required="true"]' );
 
 		if ( nativeSelect && trigger && ! nativeSelect.value ) {
-			return field.querySelector( '.bf-select__trigger' ) || nativeSelect;
+			return field.querySelector( '.sf-select__trigger' ) || nativeSelect;
 		}
 
 		var controls = field.querySelectorAll( 'input, select, textarea' );
@@ -1072,7 +1072,7 @@
 
 				// Mirrors Lite's markup so its clear-on-edit handler, which reads
 				// the id back off the wrapper, can undo this exactly.
-				field.setAttribute( 'data-bf-error-id', id );
+				field.setAttribute( 'data-sf-error-id', id );
 				control.setAttribute( 'aria-invalid', 'true' );
 
 				var described = control.getAttribute( 'aria-describedby' );
@@ -1113,7 +1113,7 @@
 		var flagged = this.chrome.querySelectorAll( '.shapeforms-cv-field--invalid, ' + FIELD + '.is-invalid' );
 		for ( var j = 0; j < flagged.length; j++ ) {
 			flagged[ j ].classList.remove( 'shapeforms-cv-field--invalid', 'is-invalid' );
-			flagged[ j ].removeAttribute( 'data-bf-error-id' );
+			flagged[ j ].removeAttribute( 'data-sf-error-id' );
 		}
 
 		// Swept separately: Lite's clear-on-edit handler picks the control it
@@ -1173,7 +1173,7 @@
 			// The native select behind the custom widget is display:none; focus
 			// the widget the visitor can actually see.
 			if ( 'select' === ( control.tagName || '' ).toLowerCase() && control.hasAttribute( 'data-shapeforms-select' ) ) {
-				var widget = screen.querySelector( '.bf-select__trigger' );
+				var widget = screen.querySelector( '.sf-select__trigger' );
 				if ( widget ) {
 					widget.focus();
 					return;

@@ -25,22 +25,22 @@ const page = await browser.newPage( { viewport: { width: 1280, height: 1000 }, d
 await page.goto( PAGE );
 await page.waitForTimeout( 200 );
 
-const visibleKeys = () => page.$$eval( '[data-bf-ai-key-for]', els =>
-	els.filter( e => e.offsetParent !== null ).map( e => e.getAttribute( 'data-bf-ai-key-for' ) ) );
-const visibleModels = () => page.$$eval( '[data-bf-ai-model-for]', els =>
-	els.filter( e => e.offsetParent !== null ).map( e => e.getAttribute( 'data-bf-ai-model-for' ) ) );
+const visibleKeys = () => page.$$eval( '[data-sf-ai-key-for]', els =>
+	els.filter( e => e.offsetParent !== null ).map( e => e.getAttribute( 'data-sf-ai-key-for' ) ) );
+const visibleModels = () => page.$$eval( '[data-sf-ai-model-for]', els =>
+	els.filter( e => e.offsetParent !== null ).map( e => e.getAttribute( 'data-sf-ai-model-for' ) ) );
 
-const selected = () => page.$eval( '[data-bf-ai-provider]', s => s.value );
+const selected = () => page.$eval( '[data-sf-ai-provider]', s => s.value );
 
 /* ── The bug: all four key fields on screen at once ── */
-chk( 'four key fields exist in the markup', ( await page.$$( '[data-bf-ai-key-for]' ) ).length === 4 );
+chk( 'four key fields exist in the markup', ( await page.$$( '[data-sf-ai-key-for]' ) ).length === 4 );
 let vis = await visibleKeys();
 chk( 'exactly ONE key field is visible', vis.length === 1, JSON.stringify( vis ) );
 chk( 'the visible one belongs to the selected provider', vis[ 0 ] === ( await selected() ), vis[ 0 ] + ' vs ' + ( await selected() ) );
 
 /* ── Switching provider swaps the field, for every provider ── */
 for ( const slug of [ 'anthropic', 'openai', 'gemini', 'openrouter' ] ) {
-	await page.selectOption( '[data-bf-ai-provider]', slug );
+	await page.selectOption( '[data-sf-ai-provider]', slug );
 	await page.waitForTimeout( 120 );
 	const k = await visibleKeys();
 	chk( `${ slug }: exactly one key field visible`, k.length === 1 && k[ 0 ] === slug, JSON.stringify( k ) );
@@ -53,10 +53,10 @@ for ( const slug of [ 'anthropic', 'openai', 'gemini', 'openrouter' ] ) {
 }
 
 /* ── A hidden row must occupy no space, not merely be transparent ── */
-await page.selectOption( '[data-bf-ai-provider]', 'openai' );
+await page.selectOption( '[data-sf-ai-provider]', 'openai' );
 await page.waitForTimeout( 120 );
-const boxes = await page.$$eval( '[data-bf-ai-key-for]', els => els.map( e => ( {
-	slug: e.getAttribute( 'data-bf-ai-key-for' ),
+const boxes = await page.$$eval( '[data-sf-ai-key-for]', els => els.map( e => ( {
+	slug: e.getAttribute( 'data-sf-ai-key-for' ),
 	h: Math.round( e.getBoundingClientRect().height ),
 	display: getComputedStyle( e ).display,
 } ) ) );

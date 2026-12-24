@@ -187,9 +187,9 @@ jQuery(
 	 * what the rest still inherit, which is why removing it was never an
 	 * option — it would mean styling a twenty-screen form twenty times.
 	 *
-	 * These settings are stored as cv_* hex strings, not as --bf-* custom
+	 * These settings are stored as cv_* hex strings, not as --sf-* custom
 	 * properties like the rest of the Style tab, so the section is hand-built
-	 * rather than declared in bfStyleSchema(). Changing their storage to match
+	 * rather than declared in sfStyleSchema(). Changing their storage to match
 	 * would be a migration, and the render layer already reads them as they are.
 	 */
 	function cvStyleSection() {
@@ -367,7 +367,7 @@ jQuery(
 	}
 
 		function generateId() {
-			return 'bf_' + Date.now() + '_' + Math.floor( Math.random() * 100000 );
+			return 'sf_' + Date.now() + '_' + Math.floor( Math.random() * 100000 );
 		}
 
 		// Announce builder mutations to assistive tech (drag/add/delete have no visible
@@ -422,13 +422,13 @@ jQuery(
 		// declaration beats the form's without a single !important.
 		// A field may follow the form or pin itself to one treatment. 'inherit' is the
 		// default, and is what every form saved before the option existed does.
-		function bfFieldChoiceMode( field ) {
+		function sfFieldChoiceMode( field ) {
 			var own = field && field.choice_style;
 			return ( 'default' === own || 'button' === own ) ? own
 				: ( 'button' === state.formSettings.choice_style ? 'button' : 'default' );
 		}
 
-		function bfChoiceStyles( field ) {
+		function sfChoiceStyles( field ) {
 			var v = field && field.choice_styles;
 			return ( v && 'object' === typeof v && ! Array.isArray( v ) ) ? v : {};
 		}
@@ -438,27 +438,27 @@ jQuery(
 		// the localize payload rather than restated here: the picker can then only
 		// offer keys the sanitizer accepts, and the glyph it draws is the glyph the
 		// front end will render. An absent registry simply means no picker.
-		function bfChoiceIconSet() {
+		function sfChoiceIconSet() {
 			var set = shapeformsLiteBuilder.choiceIcons;
 			return ( set && 'object' === typeof set && ! Array.isArray( set ) ) ? set : {};
 		}
 
 		// Positional: entry N is option N's icon. Absent and '' both mean "none",
 		// which is what nearly every option is.
-		function bfOptionIcons( holder ) {
+		function sfOptionIcons( holder ) {
 			return ( holder && Array.isArray( holder.option_icons ) ) ? holder.option_icons : [];
 		}
 
 		// One option's icon, in the shape it is stored in: a built-in glyph's KEY, an
 		// { type: 'image', id, url } descriptor for a media-library file, or '' for
 		// none. Mirrors shapeforms_lite_sanitize_option_icon().
-		function bfOptionIcon( holder, index ) {
-			return bfNormalizeIcon( bfOptionIcons( holder )[ index ] );
+		function sfOptionIcon( holder, index ) {
+			return sfNormalizeIcon( sfOptionIcons( holder )[ index ] );
 		}
 
-		function bfNormalizeIcon( raw ) {
+		function sfNormalizeIcon( raw ) {
 			if ( 'string' === typeof raw ) {
-				return bfChoiceIconSet()[ raw ] ? raw : '';
+				return sfChoiceIconSet()[ raw ] ? raw : '';
 			}
 			if ( raw && 'object' === typeof raw && 'image' === raw.type && raw.url ) {
 				return { type: 'image', id: Number( raw.id ) || 0, url: String( raw.url ) };
@@ -466,25 +466,25 @@ jQuery(
 			return '';
 		}
 
-		function bfIconIsImage( icon ) {
+		function sfIconIsImage( icon ) {
 			return !! ( icon && 'object' === typeof icon && 'image' === icon.type );
 		}
 
 		// The value a trigger is currently carrying. Held as JSON on the element
 		// because the option rows ARE the model — both editors read their options
 		// back out of the DOM — and an uploaded file is more than a key.
-		function bfTriggerIcon( $btn ) {
+		function sfTriggerIcon( $btn ) {
 			var raw = $btn.attr( 'data-icon' );
 			if ( ! raw ) { return ''; }
-			try { return bfNormalizeIcon( JSON.parse( raw ) ); } catch ( e ) { return ''; }
+			try { return sfNormalizeIcon( JSON.parse( raw ) ); } catch ( e ) { return ''; }
 		}
 
 		// Pads up to the index being written, so option 3 keeps entry 3 even when the
 		// three options before it have no icon, then drops trailing empties so a field
 		// that has been cleared stores nothing at all.
-		function bfSetOptionIcon( holder, index, icon ) {
+		function sfSetOptionIcon( holder, index, icon ) {
 			if ( ! holder ) { return; }
-			var icons = bfOptionIcons( holder ).slice();
+			var icons = sfOptionIcons( holder ).slice();
 			while ( icons.length <= index ) { icons.push( '' ); }
 			icons[ index ] = icon || '';
 			while ( icons.length && '' === icons[ icons.length - 1 ] ) { icons.pop(); }
@@ -493,8 +493,8 @@ jQuery(
 
 		// Mirrors shapeforms_lite_choice_icon_svg(). The path data comes from the server
 		// registry, so it is written through as-is; only keys and labels are escaped.
-		function bfChoiceIconSvg( key, size ) {
-			var icon = bfChoiceIconSet()[ key ];
+		function sfChoiceIconSvg( key, size ) {
+			var icon = sfChoiceIconSet()[ key ];
 			if ( ! icon || ! icon.svg ) { return ''; }
 			size = size || 16;
 			return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" ' +
@@ -503,32 +503,32 @@ jQuery(
 
 		// The glyph or the file, at a given size. One definition, so the canvas, the
 		// trigger and the picker all draw an icon the same way.
-		function bfIconMarkup( icon, size ) {
-			if ( bfIconIsImage( icon ) ) {
+		function sfIconMarkup( icon, size ) {
+			if ( sfIconIsImage( icon ) ) {
 				return '<img src="' + escapeHtml( icon.url ) + '" alt="" width="' + ( size || 16 ) + '" height="' + ( size || 16 ) + '">';
 			}
-			return bfChoiceIconSvg( icon, size );
+			return sfChoiceIconSvg( icon, size );
 		}
 
 		// Mirrors shapeforms_lite_choice_icon_html(): emitted whatever the treatment,
 		// hidden by CSS outside the Button one. The canvas draws what the page draws.
-		function bfChoiceIconHtml( holder, index ) {
-			var markup = bfIconMarkup( bfOptionIcon( holder, index ) );
+		function sfChoiceIconHtml( holder, index ) {
+			var markup = sfIconMarkup( sfOptionIcon( holder, index ) );
 			return markup ? '<span class="shapeforms-lite-form__choice-icon" aria-hidden="true">' + markup + '</span>' : '';
 		}
 
 		// Only a checkbox or radio ever becomes a row of pills; a select's options
 		// stay list rows whatever the Style says, so there is nowhere to put an icon
 		// and the trigger is not offered.
-		function bfIconableChoice( holder ) {
+		function sfIconableChoice( holder ) {
 			var type = holder && holder.type;
-			return ( 'checkbox' === type || 'radio' === type ) && 'button' === bfFieldChoiceMode( holder );
+			return ( 'checkbox' === type || 'radio' === type ) && 'button' === sfFieldChoiceMode( holder );
 		}
 
-		function bfIconName( icon ) {
+		function sfIconName( icon ) {
 			var l = shapeformsLiteBuilder.labels || {};
-			if ( bfIconIsImage( icon ) ) { return l.customImage || 'Custom image'; }
-			var def = bfChoiceIconSet()[ icon ];
+			if ( sfIconIsImage( icon ) ) { return l.customImage || 'Custom image'; }
+			var def = sfChoiceIconSet()[ icon ];
 			return def ? ( def.label || icon ) : '';
 		}
 
@@ -538,33 +538,33 @@ jQuery(
 		// `inert` renders it present but unusable: the top-level rows keep the trigger
 		// in the DOM whatever the treatment, because the options are collected FROM
 		// the DOM and a trigger that came and went would take the icons with it.
-		function bfOpticonBtn( holder, index, optionText, inert ) {
+		function sfOpticonBtn( holder, index, optionText, inert ) {
 			var l    = shapeformsLiteBuilder.labels || {};
-			var icon = bfOptionIcon( holder, index );
+			var icon = sfOptionIcon( holder, index );
 			var pick = l.chooseIcon || 'Choose an icon';
 
 			return '<button type="button" class="shapeforms-opticon' + ( icon ? ' is-set' : '' ) +
-				( bfIconIsImage( icon ) ? ' is-image' : '' ) + '"' +
-				' data-bf-opticon="1" data-opt-index="' + index + '"' +
+				( sfIconIsImage( icon ) ? ' is-image' : '' ) + '"' +
+				' data-sf-opticon="1" data-opt-index="' + index + '"' +
 				' data-icon="' + escapeHtml( JSON.stringify( icon || '' ) ) + '"' +
 				( inert ? ' hidden tabindex="-1"' : '' ) +
-				' title="' + escapeHtml( icon ? pick + ' \u2014 ' + bfIconName( icon ) : pick ) + '"' +
+				' title="' + escapeHtml( icon ? pick + ' \u2014 ' + sfIconName( icon ) : pick ) + '"' +
 				' aria-label="' + escapeHtml( optionText ? pick + ': ' + optionText : pick ) + '">' +
-				( icon ? bfIconMarkup( icon, 16 ) : '<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>' ) +
+				( icon ? sfIconMarkup( icon, 16 ) : '<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>' ) +
 			'</button>';
 		}
 
 		// Repaints one trigger in place. The settings panel is where the user is
 		// working, so choosing an icon must not rebuild it and scroll them away from
 		// the option they were looking at.
-		function bfPaintOpticon( $btn, icon ) {
+		function sfPaintOpticon( $btn, icon ) {
 			var pick = ( shapeformsLiteBuilder.labels || {} ).chooseIcon || 'Choose an icon';
-			icon = bfNormalizeIcon( icon );
+			icon = sfNormalizeIcon( icon );
 			$btn.attr( 'data-icon', JSON.stringify( icon || '' ) )
-				.attr( 'title', icon ? pick + ' \u2014 ' + bfIconName( icon ) : pick )
+				.attr( 'title', icon ? pick + ' \u2014 ' + sfIconName( icon ) : pick )
 				.toggleClass( 'is-set', !! icon )
-				.toggleClass( 'is-image', bfIconIsImage( icon ) )
-				.html( icon ? bfIconMarkup( icon, 16 ) : '<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>' );
+				.toggleClass( 'is-image', sfIconIsImage( icon ) )
+				.html( icon ? sfIconMarkup( icon, 16 ) : '<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>' );
 		}
 
 		// A choice sub-field edits its options as rows, the way a top-level choice
@@ -582,7 +582,7 @@ jQuery(
 		// A radio or a select can only hold one, so the list is capped on the way out
 		// as well as on the way in — switching a checkbox with three defaults to a
 		// radio must not render three checked radios.
-		function bfSubDefaults( holder ) {
+		function sfSubDefaults( holder ) {
 			var raw = holder && holder.default_value;
 
 			if ( 'string' === typeof raw ) { raw = '' === raw ? [] : [ raw ]; }
@@ -601,15 +601,15 @@ jQuery(
 			return 'checkbox' === ( holder && holder.type ) ? out : out.slice( 0, 1 );
 		}
 
-		function bfSubOptionsMarkup( holder ) {
+		function sfSubOptionsMarkup( holder ) {
 			var l     = shapeformsLiteBuilder.labels || {};
 			var opts  = ( holder && Array.isArray( holder.options ) ) ? holder.options : [];
-			var inert = ! bfIconableChoice( holder );
-			var picked = bfSubDefaults( holder );
+			var inert = ! sfIconableChoice( holder );
+			var picked = sfSubDefaults( holder );
 			var multi  = 'checkbox' === ( holder && holder.type );
 			// Radios have to be a group, and the group is this sub-field — otherwise
 			// choosing a default in one sub-field would clear it in the next.
-			var group  = 'bf-rep-opt-default-' + ( ( holder && holder.id ) || 'x' );
+			var group  = 'sf-rep-opt-default-' + ( ( holder && holder.id ) || 'x' );
 			var rows   = '';
 
 			opts.forEach( function ( opt, i ) {
@@ -623,7 +623,7 @@ jQuery(
 						'<span class="shapeforms-rep-opt__mark' + ( multi ? ' is-box' : '' ) + '"></span>' +
 					'</label>' +
 					'<span class="shapeforms-rep-opt__drag dashicons dashicons-menu" draggable="true" title="' + escapeHtml( 'Drag to reorder' ) + '"></span>' +
-					bfOpticonBtn( holder, i, $.trim( text ), inert ) +
+					sfOpticonBtn( holder, i, $.trim( text ), inert ) +
 					'<input type="text" class="shapeforms-rep-opt__value" value="' + escapeHtml( text ) + '" placeholder="' + escapeHtml( l.optionPlaceholder || 'Option value' ) + '">' +
 					'<button type="button" class="shapeforms-rep-opt__remove" title="' + escapeHtml( ( shapeformsLiteBuilder.actions || {} ).delete || 'Remove' ) + '"><span class="dashicons dashicons-no-alt"></span></button>' +
 				'</div>';
@@ -654,7 +654,7 @@ jQuery(
 				var value = ( $row.find( '.shapeforms-rep-opt__value' ).val() || '' ).toString();
 
 				options.push( value );
-				icons.push( bfTriggerIcon( $row.find( '[data-bf-opticon]' ) ) );
+				icons.push( sfTriggerIcon( $row.find( '[data-sf-opticon]' ) ) );
 
 				// Stored by VALUE, not by index, so a reorder needs no remapping and a
 				// blank row simply cannot be the default.
@@ -672,9 +672,9 @@ jQuery(
 
 		// Inline declarations for the canvas, so the preview shows what will render.
 		// Mirrors shapeforms_lite_choice_style_declarations() in shapeforms.php.
-		function bfChoiceStyleAttr( field ) {
-			var styles = bfChoiceStyles( field );
-			var allow  = bfChoiceAllVars().concat( bfChoiceTypographyVars() );
+		function sfChoiceStyleAttr( field ) {
+			var styles = sfChoiceStyles( field );
+			var allow  = sfChoiceAllVars().concat( sfChoiceTypographyVars() );
 			var parts  = [];
 
 			allow.forEach( function ( cssVar ) {
@@ -685,10 +685,10 @@ jQuery(
 		}
 
 		// The typography control writes a family of derived properties off one base
-		// name, so they are not in bfChoiceAllVars() and have to be spelled out.
-		function bfChoiceTypographyVars() {
-			return [ '--bf-choice-color' ].concat(
-				[ '-ff', '-fs', '-fw', '-lh', '-ls', '-tt' ].map( function ( sfx ) { return '--bf-choice' + sfx; } )
+		// name, so they are not in sfChoiceAllVars() and have to be spelled out.
+		function sfChoiceTypographyVars() {
+			return [ '--sf-choice-color' ].concat(
+				[ '-ff', '-fs', '-fw', '-lh', '-ls', '-tt' ].map( function ( sfx ) { return '--sf-choice' + sfx; } )
 			);
 		}
 
@@ -696,20 +696,20 @@ jQuery(
 		// this field. Rendered inline rather than behind a disclosure, because the
 		// settings panel is rebuilt on every change and a collapsed section would
 		// reopen itself on each edit.
-		function bfChoiceStyleMarkup( field ) {
+		function sfChoiceStyleMarkup( field ) {
 			var l = shapeformsLiteBuilder.labels || {};
 
 			// Read-only scope for the render pass; writes arrive later through
 			// recomputeAdvField(), which resolves its own scope from the DOM.
-			var prev = bfStyleScope;
-			bfStyleScope = bfFieldStyleScope( { field: field, commit: function () {} } );
+			var prev = sfStyleScope;
+			sfStyleScope = sfFieldStyleScope( { field: field, commit: function () {} } );
 
-			var mode = bfFieldChoiceMode( field );
+			var mode = sfFieldChoiceMode( field );
 			var body;
 			try {
-				body = bfOrderControls( bfChoiceControls( false, mode ) ).map( advControl ).join( '' );
+				body = sfOrderControls( sfChoiceControls( false, mode ) ).map( advControl ).join( '' );
 			} finally {
-				bfStyleScope = prev;
+				sfStyleScope = prev;
 			}
 
 			// The treatment this field renders in. Three options, not two: a field has
@@ -727,13 +727,13 @@ jQuery(
 				'</div>' +
 			'</div>';
 
-			var count = Object.keys( bfChoiceStyles( field ) ).length;
-			var open  = !! bfChoiceOpen[ field && field.id ];
+			var count = Object.keys( sfChoiceStyles( field ) ).length;
+			var open  = !! sfChoiceOpen[ field && field.id ];
 
 			// Collapsed by default: this is a long section and most fields never
 			// override anything, so it should not push the controls a user actually
 			// came for off the bottom of the panel.
-			return '<div class="shapeforms-choice-style' + ( open ? ' is-open' : '' ) + '" data-bf-choice-scope="1">' +
+			return '<div class="shapeforms-choice-style' + ( open ? ' is-open' : '' ) + '" data-sf-choice-scope="1">' +
 				'<div class="shapeforms-choice-style__head">' +
 					'<button type="button" class="shapeforms-choice-style__toggle" aria-expanded="' + ( open ? 'true' : 'false' ) + '">' +
 						'<span class="shapeforms-choice-style__caret" aria-hidden="true"></span>' +
@@ -757,14 +757,14 @@ jQuery(
 		// Open/closed per field id, not per element: the settings panel is rebuilt on
 		// every edit, so without this the section would slam shut mid-change — the
 		// same "feels like it refreshed" problem the Style tab had.
-		var bfChoiceOpen = {};
+		var sfChoiceOpen = {};
 
 		// Only this block's Reset — the Style tab's section resets are refreshed by
-		// bfRefreshResetStates(), which reads the form map and must not see a field.
-		function bfRefreshChoiceReset() {
+		// sfRefreshResetStates(), which reads the form map and must not see a field.
+		function sfRefreshChoiceReset() {
 			$( '.shapeforms-choice-style' ).each( function () {
-				var t = bfChoiceStyleTarget( $( this ) );
-				var n = ( t && t.field ) ? Object.keys( bfChoiceStyles( t.field ) ).length : 0;
+				var t = sfChoiceStyleTarget( $( this ) );
+				var n = ( t && t.field ) ? Object.keys( sfChoiceStyles( t.field ) ).length : 0;
 				$( this ).find( '.shapeforms-choice-style__reset' ).prop( 'disabled', ! n );
 
 				// Keep the collapsed-state count honest without re-rendering.
@@ -896,7 +896,7 @@ jQuery(
 				// swaps which element carries the visual treatment — so it lives here
 				// as a form setting, not in the per-device style layer: "buttons on
 				// desktop, boxes on mobile" is not a thing anyone wants, and a class
-				// cannot be media-queried anyway. The --bf-choice-btn-* vars that
+				// cannot be media-queried anyway. The --sf-choice-btn-* vars that
 				// dress the button ARE in the style layer and stay per-device.
 				choice_style: settings && 'button' === settings.choice_style ? 'button' : 'default',
 				dup_enabled:  settings && settings.dup_enabled  ? true : false,
@@ -940,7 +940,7 @@ jQuery(
 		}
 
 		// Advanced per-device style vars written by the Style tab. Shape:
-		// { desktop: { '--bf-*': value }, tablet: {…}, mobile: {…} }. Mirrors the
+		// { desktop: { '--sf-*': value }, tablet: {…}, mobile: {…} }. Mirrors the
 		// PHP normalize_style_settings(); only ShapeForms-namespaced string vars survive.
 		function normalizeStyleSettings( style ) {
 			var out = { desktop: {}, tablet: {}, mobile: {} };
@@ -950,7 +950,7 @@ jQuery(
 			[ 'desktop', 'tablet', 'mobile' ].forEach( function ( device ) {
 				if ( style[ device ] && typeof style[ device ] === 'object' ) {
 					Object.keys( style[ device ] ).forEach( function ( key ) {
-						if ( /^--bf-[a-z0-9-]+$/.test( key ) && typeof style[ device ][ key ] === 'string' ) {
+						if ( /^--sf-[a-z0-9-]+$/.test( key ) && typeof style[ device ][ key ] === 'string' ) {
 							out[ device ][ key ] = style[ device ][ key ];
 						}
 					} );
@@ -1794,7 +1794,7 @@ jQuery(
 		// labels — chips are purely a builder-display layer.
 
 		// Resolve a field's current label from its id (empty string if not found).
-		function bfCalcLabelById( id ) {
+		function sfCalcLabelById( id ) {
 			var label = '';
 			getAllFields().forEach( function ( f ) {
 				if ( f.id === id ) {
@@ -1805,8 +1805,8 @@ jQuery(
 		}
 
 		// Build a single token-chip element for a field id.
-		function bfCalcMakeChip( id ) {
-			var label   = bfCalcLabelById( id );
+		function sfCalcMakeChip( id ) {
+			var label   = sfCalcLabelById( id );
 			var missing = '' === label;
 			var chip    = document.createElement( 'span' );
 			chip.className = 'bfcp-token' + ( missing ? ' bfcp-token--missing' : '' );
@@ -1818,7 +1818,7 @@ jQuery(
 		}
 
 		// Render a stored "{id} * {id2}" formula into chip + text HTML for the editor.
-		function bfCalcFormulaToChips( formula ) {
+		function sfCalcFormulaToChips( formula ) {
 			formula = String( formula || '' );
 			var html = '';
 			var re   = /\{([^}]+)\}/g;
@@ -1828,7 +1828,7 @@ jQuery(
 				if ( m.index > last ) {
 					html += escapeHtml( formula.slice( last, m.index ) );
 				}
-				html += bfCalcMakeChip( m[1] ).outerHTML;
+				html += sfCalcMakeChip( m[1] ).outerHTML;
 				last = re.lastIndex;
 			}
 			if ( last < formula.length ) {
@@ -1849,7 +1849,7 @@ jQuery(
 		// Operators are formatted BEFORE labels are substituted, so a field label
 		// that itself contains a hyphen or operator character is never mangled.
 		// Deleted fields fall back to "(id)" so a broken reference stays visible.
-		function bfCalcFormulaToLabels( formula ) {
+		function sfCalcFormulaToLabels( formula ) {
 			var text = String( formula || '' )
 				.replace( /\s*\*\s*/g, ' × ' )
 				.replace( /\s*\/\s*/g, ' ÷ ' )
@@ -1858,7 +1858,7 @@ jQuery(
 				.replace( /\(\s+/g, '(' )
 				.replace( /\s+\)/g, ')' );
 			return text.replace( /\{([^}]+)\}/g, function ( match, id ) {
-				var label = bfCalcLabelById( id );
+				var label = sfCalcLabelById( id );
 				return label || ( '(' + id + ')' );
 			} );
 		}
@@ -1866,7 +1866,7 @@ jQuery(
 		// Serialize the editor DOM back to a "{id}" formula string. Normalises any
 		// non-breaking spaces the browser may inject to plain spaces, since the PHP
 		// formula whitelist only accepts ASCII whitespace.
-		function bfCalcChipsToFormula( editor ) {
+		function sfCalcChipsToFormula( editor ) {
 			if ( ! editor ) {
 				return '';
 			}
@@ -1892,8 +1892,8 @@ jQuery(
 		}
 
 		// Insert chip + trailing space at the caret (or end) of the formula editor.
-		function bfCalcInsertChip( editor, id ) {
-			var chip  = bfCalcMakeChip( id );
+		function sfCalcInsertChip( editor, id ) {
+			var chip  = sfCalcMakeChip( id );
 			var space = document.createTextNode( ' ' );
 			var sel   = window.getSelection();
 			var range;
@@ -2422,17 +2422,17 @@ jQuery(
 			// Design Theme — accent + field surface — exactly like the free fields,
 			// instead of rendering with hardcoded greys. The accent resolves theme
 			// primary (button bg, always set by a theme) → focus colour → neutral,
-			// matching the established --bf-choice-accent-r fallback chain in builder.css
+			// matching the established --sf-choice-accent-r fallback chain in builder.css
 			// so every Pro field agrees with the core checkbox/radio accent. These read
-			// the --bf-* vars emitted onto the canvas / style-preview surfaces by
+			// the --sf-* vars emitted onto the canvas / style-preview surfaces by
 			// getFormStyleBlock().
-			var bfAccent      = 'var(--bf-button-bg, var(--bf-focus-color, #0f766e))';
-			var bfFieldBorder = 'var(--bf-field-border, #d1d5db)';
-			var bfFieldBg     = 'var(--bf-field-bg, #fff)';
-			var bfFieldText   = 'var(--bf-field-text, #374151)';
-			var bfFieldRadius = 'var(--bf-field-radius, 6px)';
-			var bfLabelColor  = 'var(--bf-label-color, #1f2937)';
-			var bfMuted       = '#9ca3af';
+			var sfAccent      = 'var(--sf-button-bg, var(--sf-focus-color, #0f766e))';
+			var sfFieldBorder = 'var(--sf-field-border, #d1d5db)';
+			var sfFieldBg     = 'var(--sf-field-bg, #fff)';
+			var sfFieldText   = 'var(--sf-field-text, #374151)';
+			var sfFieldRadius = 'var(--sf-field-radius, 6px)';
+			var sfLabelColor  = 'var(--sf-label-color, #1f2937)';
+			var sfMuted       = '#9ca3af';
 
 			if ( field.type === 'name' ) {
 				html = '<div class="shapeforms-canvas-name">';
@@ -2467,11 +2467,11 @@ jQuery(
 					html += '<div class="shapeforms-canvas-field-choices' + ( 'button' === state.formSettings.choice_style ? ' is-btn' : '' ) + '">';
 					// The price <em> must use the button-bg-FIRST accent chain, mirroring
 					// the front end's .bfp-product-price rule (Pro payments.css). Keying
-					// off --bf-focus-color alone renders teal under every theme whose
+					// off --sf-focus-color alone renders teal under every theme whose
 					// primary isn't blue/green/dark, because applyDesignTheme()'s focusMap
-					// only covers those and leaves --bf-focus-color unset otherwise.
+					// only covers those and leaves --sf-focus-color unset otherwise.
 					prodOpts.slice( 0, 4 ).forEach( function ( opt, idx ) {
-						html += '<label class="shapeforms-lite-form__choice"><input type="radio"' + ( 0 === idx ? ' checked' : '' ) + ' disabled><span class="shapeforms-lite-form__choice-control" aria-hidden="true"></span><span class="shapeforms-lite-form__choice-label">' + escapeHtml( opt.label || '' ) + ' <em style="color:var(--bf-button-bg, var(--bf-focus-color, #0d9488));font-weight:600">— $' + escapeHtml( parseFloat( opt.price || 0 ).toFixed( 2 ) ) + '</em></span></label>';
+						html += '<label class="shapeforms-lite-form__choice"><input type="radio"' + ( 0 === idx ? ' checked' : '' ) + ' disabled><span class="shapeforms-lite-form__choice-control" aria-hidden="true"></span><span class="shapeforms-lite-form__choice-label">' + escapeHtml( opt.label || '' ) + ' <em style="color:var(--sf-button-bg, var(--sf-focus-color, #0d9488));font-weight:600">— $' + escapeHtml( parseFloat( opt.price || 0 ).toFixed( 2 ) ) + '</em></span></label>';
 					} );
 					if ( prodOpts.length > 4 ) { html += '<label class="shapeforms-lite-form__choice"><span class="shapeforms-lite-form__choice-label" style="color:#9ca3af">…and ' + ( prodOpts.length - 4 ) + ' more</span></label>'; }
 					html += '</div>';
@@ -2512,9 +2512,9 @@ jQuery(
 						osQtyByProduct[ qf.linked_product ] = qf;
 					}
 				} );
-				html  = '<div style="border:1px solid ' + bfFieldBorder + ';border-radius:' + bfFieldRadius + ';overflow:hidden;font-size:13px;color:' + bfFieldText + ';">';
+				html  = '<div style="border:1px solid ' + sfFieldBorder + ';border-radius:' + sfFieldRadius + ';overflow:hidden;font-size:13px;color:' + sfFieldText + ';">';
 				html += '<table style="width:100%;border-collapse:collapse;">';
-				html += '<thead style="background:' + bfFieldBg + ';color:' + bfLabelColor + ';"><tr><th style="padding:8px 12px;text-align:left;">Item</th><th style="padding:8px 12px;text-align:right;">Price</th><th style="padding:8px 12px;text-align:right;">Qty</th><th style="padding:8px 12px;text-align:right;">Total</th></tr></thead>';
+				html += '<thead style="background:' + sfFieldBg + ';color:' + sfLabelColor + ';"><tr><th style="padding:8px 12px;text-align:left;">Item</th><th style="padding:8px 12px;text-align:right;">Price</th><th style="padding:8px 12px;text-align:right;">Qty</th><th style="padding:8px 12px;text-align:right;">Total</th></tr></thead>';
 				html += '<tbody>';
 				osFields.forEach( function ( pf ) {
 					if ( pf.type === 'product' ) {
@@ -2526,7 +2526,7 @@ jQuery(
 						var rowTot = price * qty;
 						var lbl    = ( pf.label || 'Product' ) + ( first.label ? ' — ' + first.label : '' );
 						osTotal += rowTot;
-						html += '<tr style="border-bottom:1px solid ' + bfFieldBorder + ';"><td style="padding:8px 12px;">' + escapeHtml( lbl ) + '</td><td style="padding:8px 12px;text-align:right;">$' + price.toFixed(2) + '</td><td style="padding:8px 12px;text-align:right;">' + qty + '</td><td style="padding:8px 12px;text-align:right;">$' + rowTot.toFixed(2) + '</td></tr>';
+						html += '<tr style="border-bottom:1px solid ' + sfFieldBorder + ';"><td style="padding:8px 12px;">' + escapeHtml( lbl ) + '</td><td style="padding:8px 12px;text-align:right;">$' + price.toFixed(2) + '</td><td style="padding:8px 12px;text-align:right;">' + qty + '</td><td style="padding:8px 12px;text-align:right;">$' + rowTot.toFixed(2) + '</td></tr>';
 					} else if ( pf.type === 'custom_amount' ) {
 						// Front end starts this row hidden (display:none) until the
 						// visitor types a non-zero amount; the default still counts
@@ -2534,11 +2534,11 @@ jQuery(
 						// know it exists without implying it renders on load.
 						var ca = parseFloat( pf.amount_default || 0 );
 						osTotal += ca;
-						html += '<tr style="border-bottom:1px solid ' + bfFieldBorder + ';opacity:.55;font-style:italic;"><td style="padding:8px 12px;">' + escapeHtml( pf.label || 'Custom Amount' ) + ' <span style="font-style:normal;font-size:11px;color:' + bfMuted + ';">(' + escapeHtml( 'appears when filled' ) + ')</span></td><td style="padding:8px 12px;text-align:right;">$' + ca.toFixed(2) + '</td><td style="padding:8px 12px;text-align:right;">1</td><td style="padding:8px 12px;text-align:right;">$' + ca.toFixed(2) + '</td></tr>';
+						html += '<tr style="border-bottom:1px solid ' + sfFieldBorder + ';opacity:.55;font-style:italic;"><td style="padding:8px 12px;">' + escapeHtml( pf.label || 'Custom Amount' ) + ' <span style="font-style:normal;font-size:11px;color:' + sfMuted + ';">(' + escapeHtml( 'appears when filled' ) + ')</span></td><td style="padding:8px 12px;text-align:right;">$' + ca.toFixed(2) + '</td><td style="padding:8px 12px;text-align:right;">1</td><td style="padding:8px 12px;text-align:right;">$' + ca.toFixed(2) + '</td></tr>';
 					}
 				} );
 				html += '</tbody>';
-				html += '<tfoot style="background:' + bfFieldBg + ';border-top:2px solid ' + bfFieldBorder + ';"><tr><td colspan="3" style="padding:10px 12px;text-align:right;font-weight:600;color:' + bfLabelColor + ';">Order Total</td><td style="padding:10px 12px;text-align:right;font-weight:700;font-size:15px;color:' + bfAccent + ';">$' + osTotal.toFixed(2) + '</td></tr></tfoot>';
+				html += '<tfoot style="background:' + sfFieldBg + ';border-top:2px solid ' + sfFieldBorder + ';"><tr><td colspan="3" style="padding:10px 12px;text-align:right;font-weight:600;color:' + sfLabelColor + ';">Order Total</td><td style="padding:10px 12px;text-align:right;font-weight:700;font-size:15px;color:' + sfAccent + ';">$' + osTotal.toFixed(2) + '</td></tr></tfoot>';
 				html += '</table>';
 				html += '';
 				html += '</div>';
@@ -2564,30 +2564,30 @@ jQuery(
 					if ( $.trim( option || '' ) === selectedValue ) selectedLabel = option;
 				} );
 
-				html = '<div class="bf-select">';
-				html += '<div class="bf-select__trigger">';
+				html = '<div class="sf-select">';
+				html += '<div class="sf-select__trigger">';
 				if ( selectedLabel ) {
-					html += '<span class="bf-select__value">' + escapeHtml( selectedLabel ) + '</span>';
+					html += '<span class="sf-select__value">' + escapeHtml( selectedLabel ) + '</span>';
 				} else {
-					html += '<span class="bf-select__placeholder">' + escapeHtml( field.placeholder || 'Select\u2026' ) + '</span>';
+					html += '<span class="sf-select__placeholder">' + escapeHtml( field.placeholder || 'Select\u2026' ) + '</span>';
 				}
-				html += '<span class="bf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
+				html += '<span class="sf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
 				html += '</div></div>';
 			} else if ( field.type === 'multiselect' ) {
 				var msDefaults = ( field.default_value || '' ).split( ',' ).map( function ( v ) { return $.trim( v ); } ).filter( function ( v ) { return v.length; } );
 
-				html = '<div class="bf-select bf-select--multi">';
-				html += '<div class="bf-select__trigger">';
+				html = '<div class="sf-select sf-select--multi">';
+				html += '<div class="sf-select__trigger">';
 				if ( msDefaults.length ) {
-					html += '<span class="bf-select__tags">';
+					html += '<span class="sf-select__tags">';
 					msDefaults.forEach( function ( v ) {
-						html += '<span class="bf-select__tag">' + escapeHtml( v ) + '</span>';
+						html += '<span class="sf-select__tag">' + escapeHtml( v ) + '</span>';
 					} );
 					html += '</span>';
 				} else {
-					html += '<span class="bf-select__placeholder">' + escapeHtml( field.placeholder || 'Select options\u2026' ) + '</span>';
+					html += '<span class="sf-select__placeholder">' + escapeHtml( field.placeholder || 'Select options\u2026' ) + '</span>';
 				}
-				html += '<span class="bf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
+				html += '<span class="sf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
 				html += '</div></div>';
 			} else if ( field.type === 'checkbox' || field.type === 'radio' ) {
 				var choiceDefaults = ( field.default_value || '' ).split( ',' ).map( function ( v ) { return $.trim( v ); } ).filter( function ( v ) { return v.length; } );
@@ -2595,12 +2595,12 @@ jQuery(
 				// Mirrors the front end exactly (see render_field_control): the
 				// form-level Style: Button applies unless this field is already a
 				// Switch, which is a deliberate per-field choice that wins.
-				var isBtnStyle = 'button' === bfFieldChoiceMode( field ) && ! isSwitchStyle;
-				html = '<div class="shapeforms-canvas-field-choices' + ( 'inline' === field.options_layout ? ' is-inline' : '' ) + ( isSwitchStyle ? ' is-switch' : '' ) + ( isBtnStyle ? ' is-btn' : '' ) + '"' + bfChoiceStyleAttr( field ) + '>';
+				var isBtnStyle = 'button' === sfFieldChoiceMode( field ) && ! isSwitchStyle;
+				html = '<div class="shapeforms-canvas-field-choices' + ( 'inline' === field.options_layout ? ' is-inline' : '' ) + ( isSwitchStyle ? ' is-switch' : '' ) + ( isBtnStyle ? ' is-btn' : '' ) + '"' + sfChoiceStyleAttr( field ) + '>';
 				field.options.forEach(
 					function ( option, optionIndex ) {
 						var isChecked = choiceDefaults.indexOf( $.trim( option ) ) !== -1;
-						var iconHtml  = bfChoiceIconHtml( field, optionIndex );
+						var iconHtml  = sfChoiceIconHtml( field, optionIndex );
 						html += '<label class="shapeforms-lite-form__choice"><input type="' + escapeHtml( field.type ) + '"' + ( isChecked ? ' checked' : '' ) + '><span class="shapeforms-lite-form__choice-control" aria-hidden="true"></span><span class="shapeforms-lite-form__choice-label">' + iconHtml + ( iconHtml ? '<span class="shapeforms-lite-form__choice-text">' + escapeHtml( option ) + '</span>' : escapeHtml( option ) ) + '</span></label>';
 					}
 				);
@@ -2656,17 +2656,17 @@ jQuery(
 				}
 				html += '</div>';
 			} else if ( field.type === 'country' ) {
-				html = '<div class="bf-select">';
-				html += '<div class="bf-select__trigger">';
-				html += '<span class="bf-select__placeholder">' + escapeHtml( field.placeholder || 'Select a country' ) + '</span>';
-				html += '<span class="bf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
+				html = '<div class="sf-select">';
+				html += '<div class="sf-select__trigger">';
+				html += '<span class="sf-select__placeholder">' + escapeHtml( field.placeholder || 'Select a country' ) + '</span>';
+				html += '<span class="sf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
 				html += '</div></div>';
 			} else if ( field.type === 'star_rating' ) {
 				var maxStars = field.max_stars || 5;
 				var defRating = Number( field.default_value ) || 0;
 				var starSize = field.star_size || '20';
 				// Emit --star-color (active) / --star-inactive only when set; otherwise the
-				// CSS falls back (active → theme accent --bf-button-bg, inactive → a light
+				// CSS falls back (active → theme accent --sf-button-bg, inactive → a light
 				// tint of the active colour).
 				var starStyle = '--star-size:' + escapeHtml( starSize ) + 'px';
 				if ( field.star_color ) {
@@ -2718,7 +2718,7 @@ jQuery(
 				html = '<div class="shapeforms-canvas-calculation">';
 				html += '<input type="text" value="' + escapeHtml(calcSample) + '" readonly class="shapeforms-canvas-calc-input">';
 				if ( calcFormula ) {
-					html += '<div class="shapeforms-canvas-calc-badge">= ' + escapeHtml( bfCalcFormulaToLabels( calcFormula ) ) + '</div>';
+					html += '<div class="shapeforms-canvas-calc-badge">= ' + escapeHtml( sfCalcFormulaToLabels( calcFormula ) ) + '</div>';
 				}
 				html += '</div>';
 
@@ -2821,13 +2821,13 @@ jQuery(
 						// and they answer to the Checkbox & Radio style group, the
 						// Default/Button Style option included — exactly what the front end
 						// renders (see ShapeForms_Pro_Repeater::render_sub_field()).
-						var ch = '<div class="shapeforms-canvas-field-choices shapeforms-canvas-repeater__choices' + ( 'button' === bfFieldChoiceMode( sf ) ? ' is-btn' : '' ) + '">';
+						var ch = '<div class="shapeforms-canvas-field-choices shapeforms-canvas-repeater__choices' + ( 'button' === sfFieldChoiceMode( sf ) ? ' is-btn' : '' ) + '">';
 						// What a fresh row opens with, drawn as it will arrive.
-						var picked = opts.length ? bfSubDefaults( sf ) : [];
+						var picked = opts.length ? sfSubDefaults( sf ) : [];
 						items.slice( 0, 6 ).forEach( function ( o, oi ) {
 							// Only the real options carry icons; the two placeholders a
 							// sub-field with no options shows are drawn without one.
-							var ic = opts.length ? bfChoiceIconHtml( sf, oi ) : '';
+							var ic = opts.length ? sfChoiceIconHtml( sf, oi ) : '';
 							var tx = escapeHtml( ( o || '' ).toString() );
 							var on = picked.indexOf( $.trim( ( o || '' ).toString() ) ) !== -1;
 							ch += '<label class="shapeforms-lite-form__choice"><input type="' + escapeHtml( t ) + '"' + ( on ? ' checked' : '' ) + ' disabled><span class="shapeforms-lite-form__choice-control" aria-hidden="true"></span><span class="shapeforms-lite-form__choice-label">' + ic + ( ic ? '<span class="shapeforms-lite-form__choice-text">' + tx + '</span>' : tx ) + '</span></label>';
@@ -2866,7 +2866,7 @@ jQuery(
 						grp.fields.forEach( function ( sf ) {
 							// Overrides ride the sub-field wrapper, matching where
 							// ShapeForms_Pro_Repeater::render_sub_field() puts them.
-							html += '<div class="shapeforms-canvas-repeater__field' + ( sf.full_width ? ' is-full' : '' ) + '"' + bfChoiceStyleAttr( sf ) + '>';
+							html += '<div class="shapeforms-canvas-repeater__field' + ( sf.full_width ? ' is-full' : '' ) + '"' + sfChoiceStyleAttr( sf ) + '>';
 							// The front end keeps a hidden label in the DOM for screen
 							// readers, but it is out of flow — so the canvas, which is only a
 							// picture, simply omits the line.
@@ -2898,10 +2898,10 @@ jQuery(
 			} else if ( field.type === 'rich_text' ) {
 				var rteH = Math.max( 80, Math.round( ( field.rte_height || 200 ) * 0.45 ) );
 				// Mockup of the front-end TinyMCE editor (real editor renders on the front end).
-				var rteBtn = 'display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 5px;border:1px solid ' + bfFieldBorder + ';border-radius:4px;background:' + bfFieldBg + ';color:' + bfFieldText + ';font-size:12px;';
-				var rteSep = '<span style="width:1px;height:18px;background:' + bfFieldBorder + ';margin:0 2px"></span>';
-				html  = '<div style="border:1px solid ' + bfFieldBorder + ';border-radius:' + bfFieldRadius + ';overflow:hidden;background:' + bfFieldBg + '">';
-				html += '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:6px 8px;background:' + bfFieldBg + ';border-bottom:1px solid ' + bfFieldBorder + '">';
+				var rteBtn = 'display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 5px;border:1px solid ' + sfFieldBorder + ';border-radius:4px;background:' + sfFieldBg + ';color:' + sfFieldText + ';font-size:12px;';
+				var rteSep = '<span style="width:1px;height:18px;background:' + sfFieldBorder + ';margin:0 2px"></span>';
+				html  = '<div style="border:1px solid ' + sfFieldBorder + ';border-radius:' + sfFieldRadius + ';overflow:hidden;background:' + sfFieldBg + '">';
+				html += '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:6px 8px;background:' + sfFieldBg + ';border-bottom:1px solid ' + sfFieldBorder + '">';
 				html += '<span style="' + rteBtn + 'font-weight:700">B</span>';
 				html += '<span style="' + rteBtn + 'font-style:italic">I</span>';
 				html += '<span style="' + rteBtn + 'text-decoration:underline">U</span>';
@@ -2914,7 +2914,7 @@ jQuery(
 				html += '<span style="' + rteBtn + '">&#8634;</span>';
 				html += '<span style="' + rteBtn + '">&#8635;</span>';
 				html += '</div>';
-				html += '<div style="min-height:' + rteH + 'px;padding:10px 12px;color:' + bfMuted + ';font-size:13px">Rich text content…</div>';
+				html += '<div style="min-height:' + rteH + 'px;padding:10px 12px;color:' + sfMuted + ';font-size:13px">Rich text content…</div>';
 				html += '</div>';
 
 			} else if ( field.type === 'date_range' ) {
@@ -2926,7 +2926,7 @@ jQuery(
 			} else if ( field.type === 'nps' ) {
 				// Each zone (detractor 0-6 / passive 7-8 / promoter 9-10) shows its own
 				// colour at rest, derived from the field's zone colours (or the semantic
-				// defaults). Mirrors the front-end .bf-nps-btn--<zone> rest styling.
+				// defaults). Mirrors the front-end .sf-nps-btn--<zone> rest styling.
 				var npsBase = {
 					d:  field.nps_detractor_color || '#ef4444',
 					p:  field.nps_passive_color   || '#f59e0b',
@@ -2938,7 +2938,7 @@ jQuery(
 					var npsC     = npsBase[ npsKey ];
 					var npsBg    = 'color-mix(in srgb, ' + npsC + ' 14%, #fff)';
 					var npsBd    = 'color-mix(in srgb, ' + npsC + ' 40%, #fff)';
-					html += '<div style="flex:1;min-width:20px;height:32px;border:1px solid ' + npsBd + ';border-radius:4px;background:' + npsBg + ';color:var(--bf-field-text,#374151);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">' + npsI + '</div>';
+					html += '<div style="flex:1;min-width:20px;height:32px;border:1px solid ' + npsBd + ';border-radius:4px;background:' + npsBg + ';color:var(--sf-field-text,#374151);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">' + npsI + '</div>';
 				}
 				html += '</div>';
 				html += '<div style="display:flex;justify-content:space-between;font-size:11px;color:#9ca3af;margin-top:4px">';
@@ -2960,14 +2960,14 @@ jQuery(
 				// native <input>: a bare input inherits the generic full-width canvas-input
 				// styling and renders as an orange underline instead of a control. Mirrors the
 				// front-end's grey outline (matches the product/choice canvas preview approach).
-				var matMarkStyle = 'display:inline-block;width:16px;height:16px;border:2px solid ' + bfFieldBorder + ';background:' + bfFieldBg + ';vertical-align:middle;box-sizing:border-box;border-radius:' + ( 'checkbox' === matType ? '4px' : '50%' );
-				html = '<div style="overflow-x:auto;border:1px solid ' + bfFieldBorder + ';border-radius:' + bfFieldRadius + '"><table style="width:100%;border-collapse:collapse;font-size:12px;color:' + bfFieldText + '">';
-				html += '<thead><tr><th style="border:1px solid ' + bfFieldBorder + ';padding:4px 6px;background:' + bfFieldBg + '"></th>';
-				matCols.forEach( function(c) { html += '<th style="border:1px solid ' + bfFieldBorder + ';padding:4px 6px;background:' + bfFieldBg + ';color:' + bfLabelColor + ';text-align:center">' + escapeHtml( c ) + '</th>'; } );
+				var matMarkStyle = 'display:inline-block;width:16px;height:16px;border:2px solid ' + sfFieldBorder + ';background:' + sfFieldBg + ';vertical-align:middle;box-sizing:border-box;border-radius:' + ( 'checkbox' === matType ? '4px' : '50%' );
+				html = '<div style="overflow-x:auto;border:1px solid ' + sfFieldBorder + ';border-radius:' + sfFieldRadius + '"><table style="width:100%;border-collapse:collapse;font-size:12px;color:' + sfFieldText + '">';
+				html += '<thead><tr><th style="border:1px solid ' + sfFieldBorder + ';padding:4px 6px;background:' + sfFieldBg + '"></th>';
+				matCols.forEach( function(c) { html += '<th style="border:1px solid ' + sfFieldBorder + ';padding:4px 6px;background:' + sfFieldBg + ';color:' + sfLabelColor + ';text-align:center">' + escapeHtml( c ) + '</th>'; } );
 				html += '</tr></thead><tbody>';
 				matRows.forEach( function(r) {
-					html += '<tr><td style="border:1px solid ' + bfFieldBorder + ';padding:4px 8px;font-weight:500;color:' + bfLabelColor + '">' + escapeHtml( r ) + '</td>';
-					matCols.forEach( function() { html += '<td style="border:1px solid ' + bfFieldBorder + ';text-align:center;padding:4px"><span style="' + matMarkStyle + '"></span></td>'; } );
+					html += '<tr><td style="border:1px solid ' + sfFieldBorder + ';padding:4px 8px;font-weight:500;color:' + sfLabelColor + '">' + escapeHtml( r ) + '</td>';
+					matCols.forEach( function() { html += '<td style="border:1px solid ' + sfFieldBorder + ';text-align:center;padding:4px"><span style="' + matMarkStyle + '"></span></td>'; } );
 					html += '</tr>';
 				} );
 				html += '</tbody></table></div>';
@@ -2981,12 +2981,12 @@ jQuery(
 			} else if ( field.type === 'geolocation' ) {
 				html  = '<div style="display:flex;gap:8px;align-items:center">';
 				html += '<input type="text" placeholder="Detecting location…" disabled style="flex:1">';
-				html += '<span style="display:inline-flex;align-items:center;gap:4px;padding:0 10px;height:36px;background:' + bfAccent + ';color:var(--bf-button-text,#fff);border-radius:' + bfFieldRadius + ';font-size:12px;font-weight:500;white-space:nowrap">';
+				html += '<span style="display:inline-flex;align-items:center;gap:4px;padding:0 10px;height:36px;background:' + sfAccent + ';color:var(--sf-button-text,#fff);border-radius:' + sfFieldRadius + ';font-size:12px;font-weight:500;white-space:nowrap">';
 				html += '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg> Detect</span>';
 				html += '</div>';
 				if ( field.geo_show_map ) {
 					var geoMapH = Math.max( 40, Math.round( ( field.geo_map_height || 250 ) * 0.3 ) );
-					html += '<div style="margin-top:6px;height:' + geoMapH + 'px;background:' + bfFieldBg + ';border:1px solid ' + bfFieldBorder + ';border-radius:' + bfFieldRadius + ';display:flex;align-items:center;justify-content:center;color:' + bfMuted + ';font-size:12px">Map preview</div>';
+					html += '<div style="margin-top:6px;height:' + geoMapH + 'px;background:' + sfFieldBg + ';border:1px solid ' + sfFieldBorder + ';border-radius:' + sfFieldRadius + ';display:flex;align-items:center;justify-content:center;color:' + sfMuted + ';font-size:12px">Map preview</div>';
 				}
 
 			} else {
@@ -3024,67 +3024,67 @@ jQuery(
 			}
 
 			if ( fieldStyle ) {
-				variables.push( '--bf-field-border-style:' + fieldStyle );
+				variables.push( '--sf-field-border-style:' + fieldStyle );
 			}
 			if ( '' !== state.formSettings.field_border_width ) {
-				variables.push( '--bf-field-border-width:' + Number( state.formSettings.field_border_width ) + 'px' );
+				variables.push( '--sf-field-border-width:' + Number( state.formSettings.field_border_width ) + 'px' );
 			}
 			if ( '' !== state.formSettings.field_border_radius ) {
-				variables.push( '--bf-field-radius:' + Number( state.formSettings.field_border_radius ) + 'px' );
+				variables.push( '--sf-field-radius:' + Number( state.formSettings.field_border_radius ) + 'px' );
 			}
 			if ( state.formSettings.field_background_color ) {
-				variables.push( '--bf-field-bg:' + state.formSettings.field_background_color );
+				variables.push( '--sf-field-bg:' + state.formSettings.field_background_color );
 			}
 			if ( state.formSettings.field_border_color ) {
-				variables.push( '--bf-field-border:' + state.formSettings.field_border_color );
+				variables.push( '--sf-field-border:' + state.formSettings.field_border_color );
 			}
 			if ( state.formSettings.field_text_color ) {
-				variables.push( '--bf-field-text:' + state.formSettings.field_text_color );
+				variables.push( '--sf-field-text:' + state.formSettings.field_text_color );
 			}
 			if ( state.formSettings.field_focus_color && focusColorMap[ state.formSettings.field_focus_color ] ) {
-				variables.push( '--bf-focus-color:' + focusColorMap[ state.formSettings.field_focus_color ] );
+				variables.push( '--sf-focus-color:' + focusColorMap[ state.formSettings.field_focus_color ] );
 			}
 			if ( state.formSettings.label_color ) {
-				variables.push( '--bf-label-color:' + state.formSettings.label_color );
+				variables.push( '--sf-label-color:' + state.formSettings.label_color );
 			}
 			if ( state.formSettings.label_subtext_color ) {
-				variables.push( '--bf-subtext-color:' + state.formSettings.label_subtext_color );
+				variables.push( '--sf-subtext-color:' + state.formSettings.label_subtext_color );
 			}
 			if ( state.formSettings.error_color ) {
-				variables.push( '--bf-error-color:' + state.formSettings.error_color );
+				variables.push( '--sf-error-color:' + state.formSettings.error_color );
 			}
 			if ( labelScale ) {
-				variables.push( '--bf-label-font-size:' + labelScale.labelFont );
+				variables.push( '--sf-label-font-size:' + labelScale.labelFont );
 			}
 			if ( fieldScale ) {
-				variables.push( '--bf-field-padding-y:' + fieldScale.fieldY );
-				variables.push( '--bf-field-padding-x:' + fieldScale.fieldX );
-				variables.push( '--bf-field-font-size:' + fieldScale.fieldFont );
-				variables.push( '--bf-field-radius:' + fieldScale.radius );
+				variables.push( '--sf-field-padding-y:' + fieldScale.fieldY );
+				variables.push( '--sf-field-padding-x:' + fieldScale.fieldX );
+				variables.push( '--sf-field-font-size:' + fieldScale.fieldFont );
+				variables.push( '--sf-field-radius:' + fieldScale.radius );
 			}
 			if ( state.formSettings.button_border_style ) {
-				variables.push( '--bf-button-border-style:' + state.formSettings.button_border_style );
+				variables.push( '--sf-button-border-style:' + state.formSettings.button_border_style );
 			}
 			if ( '' !== state.formSettings.button_border_width ) {
-				variables.push( '--bf-button-border-width:' + Number( state.formSettings.button_border_width ) + 'px' );
+				variables.push( '--sf-button-border-width:' + Number( state.formSettings.button_border_width ) + 'px' );
 			}
 			if ( '' !== state.formSettings.button_border_radius ) {
-				variables.push( '--bf-button-radius:' + Number( state.formSettings.button_border_radius ) + 'px' );
+				variables.push( '--sf-button-radius:' + Number( state.formSettings.button_border_radius ) + 'px' );
 			}
 			if ( state.formSettings.button_background_color ) {
-				variables.push( '--bf-button-bg:' + state.formSettings.button_background_color );
+				variables.push( '--sf-button-bg:' + state.formSettings.button_background_color );
 			}
 			if ( state.formSettings.button_border_color ) {
-				variables.push( '--bf-button-border:' + state.formSettings.button_border_color );
+				variables.push( '--sf-button-border:' + state.formSettings.button_border_color );
 			}
 			if ( state.formSettings.button_text_color ) {
-				variables.push( '--bf-button-text:' + state.formSettings.button_text_color );
+				variables.push( '--sf-button-text:' + state.formSettings.button_text_color );
 			}
 			if ( buttonScale ) {
-				variables.push( '--bf-button-padding-y:' + buttonScale.buttonY );
-				variables.push( '--bf-button-padding-x:' + buttonScale.buttonX );
-				variables.push( '--bf-button-font-size:' + buttonScale.buttonFont );
-				variables.push( '--bf-button-radius:' + buttonScale.radius );
+				variables.push( '--sf-button-padding-y:' + buttonScale.buttonY );
+				variables.push( '--sf-button-padding-x:' + buttonScale.buttonX );
+				variables.push( '--sf-button-font-size:' + buttonScale.buttonFont );
+				variables.push( '--sf-button-radius:' + buttonScale.radius );
 			}
 
 			return variables.join( ';' ) + ( variables.length ? ';' : '' );
@@ -3665,10 +3665,10 @@ jQuery(
 			 * previews what the screen will actually look like, which is the form's
 			 * colour, or the stylesheet's if the form never set one.
 			 *
-			 * Classes are borrowed deliberately, and carefully: `bf-adv-colorpick`
-			 * because the generic swatch handler excludes it, `bf-adv-hex` for the
+			 * Classes are borrowed deliberately, and carefully: `sf-adv-colorpick`
+			 * because the generic swatch handler excludes it, `sf-adv-hex` for the
 			 * typography — but never `shapeforms-adv-field`, which is what scopes the
-			 * Style tab's handlers. Those write through the `--bf-*` variable
+			 * Style tab's handlers. Those write through the `--sf-*` variable
 			 * system these flat `cv_*` keys are not part of.
 			 */
 			function screenColourField( target, key, label, hardDefault ) {
@@ -3680,14 +3680,14 @@ jQuery(
 
 				return '<div class="shapeforms-setting-group shapeforms-screen-colour' + ( own ? ' is-custom' : '' ) + '" data-cv-key="' + key + '">' +
 					'<label for="' + id + '">' + escapeHtml( label ) + '</label>' +
-					'<div class="shapeforms-color-field shapeforms-screen-colour__field" style="--bf-sw:' + escapeHtml( shown ) + '">' +
+					'<div class="shapeforms-color-field shapeforms-screen-colour__field" style="--sf-sw:' + escapeHtml( shown ) + '">' +
 						'<div class="shapeforms-color-swatch">' +
-							'<input type="color" id="' + id + '" class="bf-adv-colorpick" value="' + escapeHtml( shown ) + '" data-cv-key="' + key + '">' +
+							'<input type="color" id="' + id + '" class="sf-adv-colorpick" value="' + escapeHtml( shown ) + '" data-cv-key="' + key + '">' +
 						'</div>' +
 						// Empty when inheriting, so the placeholder speaks. A
 						// resolved hex here would read as a value this screen owns.
-						'<input type="text" class="bf-adv-hex bf-screen-hex" maxlength="7" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + escapeHtml( own ) + '" spellcheck="false" data-cv-key="' + key + '">' +
-						'<button type="button" class="bf-adv-color-reset"' + ( own ? '' : ' disabled' ) + ' data-cv-key="' + key + '" title="' + escapeHtml( resetText ) + '" aria-label="' + escapeHtml( resetText ) + '">' +
+						'<input type="text" class="sf-adv-hex sf-screen-hex" maxlength="7" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + escapeHtml( own ) + '" spellcheck="false" data-cv-key="' + key + '">' +
+						'<button type="button" class="sf-adv-color-reset"' + ( own ? '' : ' disabled' ) + ' data-cv-key="' + key + '" title="' + escapeHtml( resetText ) + '" aria-label="' + escapeHtml( resetText ) + '">' +
 							'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>' +
 						'</button>' +
 					'</div>' +
@@ -3719,7 +3719,7 @@ jQuery(
 						// The track's fill is drawn from this, not by the browser's
 						// accent-color — which stops at the thumb's centre and left
 						// unfilled track showing under a readout saying 100%.
-						'<input type="range" id="' + id + '" min="' + min + '" max="' + max + '" value="' + value + '" data-suffix="' + escapeHtml( suffix || '' ) + '" style="--bf-range-p:' + rangePercent( value, min, max ) + '">' +
+						'<input type="range" id="' + id + '" min="' + min + '" max="' + max + '" value="' + value + '" data-suffix="' + escapeHtml( suffix || '' ) + '" style="--sf-range-p:' + rangePercent( value, min, max ) + '">' +
 					'</div>';
 				}
 
@@ -3977,7 +3977,7 @@ jQuery(
 				// and disappeared with the treatment would take the icons with it on
 				// the next keystroke. Outside the Button treatment it is `hidden`, so
 				// it is neither seen nor reachable, only readable.
-				var iconsInert = ! bfIconableChoice( selected.field );
+				var iconsInert = ! sfIconableChoice( selected.field );
 
 				selected.field.options.forEach( function ( option, index ) {
 					var trimmed = $.trim( option );
@@ -3988,7 +3988,7 @@ jQuery(
 					optionsMarkup += '<span class="shapeforms-options-repeater__' + ( isMultiDefault ? 'checkbox' : 'radio' ) + '"></span>';
 					optionsMarkup += '</label>';
 					optionsMarkup += '<span class="shapeforms-options-repeater__drag" draggable="true"><span class="dashicons dashicons-menu"></span></span>';
-					optionsMarkup += bfOpticonBtn( selected.field, index, trimmed, iconsInert );
+					optionsMarkup += sfOpticonBtn( selected.field, index, trimmed, iconsInert );
 					optionsMarkup += '<input type="text" class="shapeforms-options-repeater__input" value="' + escapeHtml( option ) + '" placeholder="' + escapeHtml( shapeformsLiteBuilder.labels.optionPlaceholder || 'Option value' ) + '">';
 					optionsMarkup += '<button type="button" class="shapeforms-options-repeater__remove" title="' + escapeHtml( shapeformsLiteBuilder.actions.delete || 'Remove' ) + '"><span class="dashicons dashicons-no-alt"></span></button>';
 					optionsMarkup += '</div>';
@@ -4012,7 +4012,7 @@ jQuery(
 				// Per-field appearance. Sits under Layout because it is the same kind
 				// of decision — how this particular option set looks — while the Style
 				// tab keeps owning the form-wide defaults these fall back to.
-				optionsMarkup += bfChoiceStyleMarkup( selected.field );
+				optionsMarkup += sfChoiceStyleMarkup( selected.field );
 			}
 
 			// Checkbox-only: render as a toggle switch instead of a square box.
@@ -4141,9 +4141,9 @@ jQuery(
 					'<div class="shapeforms-setting-row">' +
 						'<div class="shapeforms-setting-group">' +
 							'<label for="shapeforms-setting-slider-color">' + escapeHtml( shapeformsLiteBuilder.labels.sliderColor || 'Track Color' ) + '</label>' +
-							'<div class="bf-color-reset-wrap">' +
+							'<div class="sf-color-reset-wrap">' +
 								'<input type="color" id="shapeforms-setting-slider-color" value="' + escapeHtml( selected.field.slider_color || state.formSettings.button_background_color || '#0f766e' ) + '">' +
-								'<button type="button" class="bf-color-reset" data-color-reset="slider_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to theme color' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to theme color' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
+								'<button type="button" class="sf-color-reset" data-color-reset="slider_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to theme color' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to theme color' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
 							'</div>' +
 						'</div>' +
 						'<div class="shapeforms-setting-group">' +
@@ -4169,16 +4169,16 @@ jQuery(
 					'<div class="shapeforms-setting-row">' +
 						'<div class="shapeforms-setting-group">' +
 							'<label for="shapeforms-setting-star-inactive-color" class="shapeforms-setting-sublabel">' + escapeHtml( shapeformsLiteBuilder.labels.starColorField || 'Star Color' ) + '</label>' +
-							'<div class="bf-color-reset-wrap">' +
+							'<div class="sf-color-reset-wrap">' +
 								'<input type="color" id="shapeforms-setting-star-inactive-color" value="' + escapeHtml( selected.field.star_inactive_color || '#cbd5e1' ) + '">' +
-								'<button type="button" class="bf-color-reset" data-color-reset="star_inactive_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
+								'<button type="button" class="sf-color-reset" data-color-reset="star_inactive_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
 							'</div>' +
 						'</div>' +
 						'<div class="shapeforms-setting-group">' +
 							'<label for="shapeforms-setting-star-color" class="shapeforms-setting-sublabel">' + escapeHtml( shapeformsLiteBuilder.labels.starActiveColorField || 'Active Color' ) + '</label>' +
-							'<div class="bf-color-reset-wrap">' +
+							'<div class="sf-color-reset-wrap">' +
 								'<input type="color" id="shapeforms-setting-star-color" value="' + escapeHtml( selected.field.star_color || state.formSettings.button_background_color || '#f59e0b' ) + '">' +
-								'<button type="button" class="bf-color-reset" data-color-reset="star_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
+								'<button type="button" class="sf-color-reset" data-color-reset="star_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
 							'</div>' +
 						'</div>' +
 					'</div>';
@@ -4555,7 +4555,7 @@ jQuery(
 											refOpts +
 										'</select>' +
 									'</div>' +
-									'<div class="bfcp-formula-input ' + valClass + '" id="shapeforms-calc-formula" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="' + escapeHtml( 'e.g. {Price} * {Quantity}' ) + '">' + bfCalcFormulaToChips( formula ) + '</div>' +
+									'<div class="bfcp-formula-input ' + valClass + '" id="shapeforms-calc-formula" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="' + escapeHtml( 'e.g. {Price} * {Quantity}' ) + '">' + sfCalcFormulaToChips( formula ) + '</div>' +
 									'<div class="bfcp-formula-help">Pick a field from the dropdown to insert it, then type operators between them. Supports +, -, *, /, ( ).</div>' +
 								'</div>' +
 							'</div>' +
@@ -4756,11 +4756,11 @@ jQuery(
 											'</div>' +
 										'</div>' +
 										( isChoice ?
-											bfSubOptionsMarkup( sf ) +
+											sfSubOptionsMarkup( sf ) +
 											// The same override block a top-level choice field gets. One
 											// definition, so a sub-field can never accept a value the
 											// field itself rejects.
-											bfChoiceStyleMarkup( sf )
+											sfChoiceStyleMarkup( sf )
 										: '' ) +
 									'</div>';
 							} );
@@ -4957,23 +4957,23 @@ jQuery(
 							'<div class="shapeforms-setting-row shapeforms-setting-row--3">' +
 								'<div class="shapeforms-setting-group">' +
 									'<label for="shapeforms-setting-nps-detractor-color" class="shapeforms-setting-sublabel">' + escapeHtml( shapeformsLiteBuilder.labels.npsDetractor || 'Detractors (0–6)' ) + '</label>' +
-									'<div class="bf-color-reset-wrap">' +
+									'<div class="sf-color-reset-wrap">' +
 										'<input type="color" id="shapeforms-setting-nps-detractor-color" value="' + escapeHtml( selected.field.nps_detractor_color || '#ef4444' ) + '">' +
-										'<button type="button" class="bf-color-reset" data-color-reset="nps_detractor_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
+										'<button type="button" class="sf-color-reset" data-color-reset="nps_detractor_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
 									'</div>' +
 								'</div>' +
 								'<div class="shapeforms-setting-group">' +
 									'<label for="shapeforms-setting-nps-passive-color" class="shapeforms-setting-sublabel">' + escapeHtml( shapeformsLiteBuilder.labels.npsPassive || 'Passives (7–8)' ) + '</label>' +
-									'<div class="bf-color-reset-wrap">' +
+									'<div class="sf-color-reset-wrap">' +
 										'<input type="color" id="shapeforms-setting-nps-passive-color" value="' + escapeHtml( selected.field.nps_passive_color || '#f59e0b' ) + '">' +
-										'<button type="button" class="bf-color-reset" data-color-reset="nps_passive_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
+										'<button type="button" class="sf-color-reset" data-color-reset="nps_passive_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
 									'</div>' +
 								'</div>' +
 								'<div class="shapeforms-setting-group">' +
 									'<label for="shapeforms-setting-nps-promoter-color" class="shapeforms-setting-sublabel">' + escapeHtml( shapeformsLiteBuilder.labels.npsPromoter || 'Promoters (9–10)' ) + '</label>' +
-									'<div class="bf-color-reset-wrap">' +
+									'<div class="sf-color-reset-wrap">' +
 										'<input type="color" id="shapeforms-setting-nps-promoter-color" value="' + escapeHtml( selected.field.nps_promoter_color || '#22c55e' ) + '">' +
-										'<button type="button" class="bf-color-reset" data-color-reset="nps_promoter_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
+										'<button type="button" class="sf-color-reset" data-color-reset="nps_promoter_color" title="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '" aria-label="' + escapeHtml( shapeformsLiteBuilder.labels.resetColor || 'Reset to default' ) + '"><span class="dashicons dashicons-image-rotate"></span></button>' +
 									'</div>' +
 								'</div>' +
 							'</div>' +
@@ -5596,7 +5596,7 @@ jQuery(
 							// __body alongside the attachment/routing slots so all three align
 							// identically — the add-on styles its own block with a top-border divider
 							// and NO horizontal padding (the body's 16px provides the inset), matching
-							// .bf-pdf-block / .bf-er-block. Inside the enabled branch, so "Customize
+							// .sf-pdf-block / .sf-er-block. Inside the enabled branch, so "Customize
 							// this email" only shows when the notification is on. The teaser only
 							// occupies it while the upgrade CTAs are shown, so an add-on always finds
 							// the slot empty and ready to fill.
@@ -5953,14 +5953,14 @@ jQuery(
 
 		// Apply a Design Theme. When clearColorOverrides is true, per-control colour
 		// overrides stored in the style layer are dropped first — without that a
-		// single explicit colour (e.g. --bf-choice-accent) outranks the theme's
-		// --bf-button-bg for the rest of the form's life and the theme looks broken.
-		// Callers should route through bfApplyThemeWithConflictCheck() so the user is
+		// single explicit colour (e.g. --sf-choice-accent) outranks the theme's
+		// --sf-button-bg for the rest of the form's life and the theme looks broken.
+		// Callers should route through sfApplyThemeWithConflictCheck() so the user is
 		// asked before anything is discarded.
 		function applyDesignTheme( themeKey, clearColorOverrides ) {
 			var theme = designThemes[ themeKey ];
 			if ( ! theme ) return;
-			if ( clearColorOverrides ) { bfClearThemeColorOverrides(); }
+			if ( clearColorOverrides ) { sfClearThemeColorOverrides(); }
 			state.formSettings.design_theme = themeKey;
 			state.formSettings.button_background_color = theme.btnBg;
 			state.formSettings.button_border_color = theme.btnBg;
@@ -5975,7 +5975,7 @@ jQuery(
 		}
 
 		// Small localized-label reader for the theme dialog.
-		function bfThemeLabel( key, fallback ) {
+		function sfThemeLabel( key, fallback ) {
 			var l = shapeformsLiteBuilder.labels || {};
 			return l[ key ] ? l[ key ] : fallback;
 		}
@@ -5983,17 +5983,17 @@ jQuery(
 		// Entry point for every "apply a Design Theme" interaction. Applies straight
 		// away when nothing is in the way; otherwise asks before discarding the
 		// colour overrides that would outrank the theme.
-		function bfApplyThemeWithConflictCheck( themeKey ) {
+		function sfApplyThemeWithConflictCheck( themeKey ) {
 			if ( ! designThemes[ themeKey ] ) { return; }
-			var conflicts = bfThemeColorConflicts();
+			var conflicts = sfThemeColorConflicts();
 			if ( ! conflicts.length ) {
 				applyDesignTheme( themeKey, false );
 				return;
 			}
-			bfShowThemeConflictDialog( themeKey, conflicts );
+			sfShowThemeConflictDialog( themeKey, conflicts );
 		}
 
-		function bfShowThemeConflictDialog( themeKey, conflicts ) {
+		function sfShowThemeConflictDialog( themeKey, conflicts ) {
 			$( '#shapeforms-theme-confirm' ).remove();
 
 			var themeName = designThemes[ themeKey ] ? designThemes[ themeKey ].label : themeKey;
@@ -6005,23 +6005,23 @@ jQuery(
 				'</li>';
 			} ).join( '' );
 
-			var intro = bfThemeLabel( 'themeConflictBody', 'These custom colors are overriding the theme. Applying it will replace them:' );
+			var intro = sfThemeLabel( 'themeConflictBody', 'These custom colors are overriding the theme. Applying it will replace them:' );
 
 			var $overlay = $(
 				'<div id="shapeforms-theme-confirm" role="dialog" aria-modal="true" aria-labelledby="shapeforms-theme-confirm-title" ' +
 					'style="position:fixed;inset:0;z-index:100050;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.55)">' +
 					'<div style="background:#fff;max-width:460px;width:calc(100% - 40px);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:24px">' +
 						'<h2 id="shapeforms-theme-confirm-title" style="margin:0 0 8px;font-size:18px;line-height:1.3">' +
-							escapeHtml( bfThemeLabel( 'themeConflictTitle', 'Apply theme?' ).replace( '%s', themeName ) ) +
+							escapeHtml( sfThemeLabel( 'themeConflictTitle', 'Apply theme?' ).replace( '%s', themeName ) ) +
 						'</h2>' +
 						'<p style="margin:0 0 12px;color:#475569;line-height:1.5">' + escapeHtml( intro ) + '</p>' +
 						'<ul style="margin:0 0 20px;padding:0;list-style:none;max-height:180px;overflow-y:auto">' + listHtml + '</ul>' +
 						'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">' +
-							'<button type="button" class="button" data-bf-theme="cancel">' +
-								escapeHtml( bfThemeLabel( 'cancel', 'Cancel' ) ) +
+							'<button type="button" class="button" data-sf-theme="cancel">' +
+								escapeHtml( sfThemeLabel( 'cancel', 'Cancel' ) ) +
 							'</button>' +
-							'<button type="button" class="button button-primary" data-bf-theme="apply">' +
-								escapeHtml( bfThemeLabel( 'themeConflictApply', 'Apply theme' ) ) +
+							'<button type="button" class="button button-primary" data-sf-theme="apply">' +
+								escapeHtml( sfThemeLabel( 'themeConflictApply', 'Apply theme' ) ) +
 							'</button>' +
 						'</div>' +
 					'</div>' +
@@ -6034,7 +6034,7 @@ jQuery(
 			}
 
 			$overlay.on( 'click', function ( e ) {
-				var action = $( e.target ).closest( '[data-bf-theme]' ).attr( 'data-bf-theme' );
+				var action = $( e.target ).closest( '[data-sf-theme]' ).attr( 'data-sf-theme' );
 				if ( e.target === $overlay[ 0 ] ) { action = 'cancel'; }
 				if ( ! action ) { return; }
 				closeDialog();
@@ -6048,7 +6048,7 @@ jQuery(
 			} );
 
 			$( 'body' ).append( $overlay );
-			$overlay.find( '[data-bf-theme="apply"]' ).trigger( 'focus' );
+			$overlay.find( '[data-sf-theme="apply"]' ).trigger( 'focus' );
 		}
 
 		function renderStylingSettings() {
@@ -6064,7 +6064,7 @@ jQuery(
 				var hx = accent.replace( '#', '' );
 				if ( 3 === hx.length ) { hx = hx.replace( /(.)/g, '$1$1' ); }
 				var accentRgb = parseInt( hx.substr( 0, 2 ), 16 ) + ',' + parseInt( hx.substr( 2, 2 ), 16 ) + ',' + parseInt( hx.substr( 4, 2 ), 16 );
-				themeCardsHtml += '<button type="button" class="shapeforms-theme-card' + ( isActive ? ' is-active' : '' ) + '" data-theme="' + escapeHtml( key ) + '" style="--bf-theme-accent:' + escapeHtml( accent ) + ';--bf-theme-accent-rgb:' + accentRgb + '">' +
+				themeCardsHtml += '<button type="button" class="shapeforms-theme-card' + ( isActive ? ' is-active' : '' ) + '" data-theme="' + escapeHtml( key ) + '" style="--sf-theme-accent:' + escapeHtml( accent ) + ';--sf-theme-accent-rgb:' + accentRgb + '">' +
 					'<span class="shapeforms-theme-card__preview">' +
 						'<span class="shapeforms-theme-card__input" style="border-color:' + escapeHtml( t.fieldBorder ) + ';background:' + escapeHtml( t.fieldBg ) + ';border-radius:' + t.fieldRadius + 'px"></span>' +
 						'<span class="shapeforms-theme-card__btn" style="background:' + escapeHtml( t.btnBg ) + ';color:' + escapeHtml( t.btnText ) + ';border-radius:' + Math.min( t.fieldRadius, 8 ) + 'px"></span>' +
@@ -6089,15 +6089,15 @@ jQuery(
 				renderAdvancedStyleSections() +
 				cvStyleSection()
 			);
-			bfSyncFormMaxWidthState();
-			bfRefreshResetStates();
+			sfSyncFormMaxWidthState();
+			sfRefreshResetStates();
 		}
 
 		// ====================================================================
 		// Advanced (full Elementor-parity) Style controls — schema-driven and
 		// responsive-aware. Each control writes finished CSS values into
 		// state.formSettings.style[device] keyed by the literal custom-property
-		// name. The compile/emit/persist pipeline is generic over --bf-* vars
+		// name. The compile/emit/persist pipeline is generic over --sf-* vars
 		// (getFormStyleBlock + PHP build_responsive_style_vars + sanitize_css_value),
 		// so adding a control needs no PHP change — only the matching var hook in
 		// frontend.css. Hover/focus/placeholder states are expressed as static
@@ -6106,7 +6106,7 @@ jQuery(
 
 		// Curated, WordPress.org-safe font stacks (no remote/Google Fonts). Stored
 		// unquoted (valid CSS ident sequences) so they pass the value sanitizer.
-		var BF_FONT_STACKS = {
+		var SF_FONT_STACKS = {
 			'system':    '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif',
 			'arial':     'Arial, Helvetica, sans-serif',
 			'helvetica': 'Helvetica Neue, Helvetica, Arial, sans-serif',
@@ -6132,17 +6132,17 @@ jQuery(
 		// never drift in look or behaviour. Every control reads through advStyleGet()
 		// and every write funnels through recomputeAdvField(), so this one indirection
 		// is the whole of it — no control and no handler knows which scope it is in.
-		var bfStyleScope = null;
+		var sfStyleScope = null;
 
 		// A field-backed store with the same two methods the form map exposes.
-		function bfFieldStyleScope( target ) {
+		function sfFieldStyleScope( target ) {
 			return {
 				get: function ( cssVar ) {
-					var m = bfChoiceStyles( target.field );
+					var m = sfChoiceStyles( target.field );
 					return typeof m[ cssVar ] === 'string' ? m[ cssVar ] : '';
 				},
 				set: function ( map ) {
-					var m = $.extend( {}, bfChoiceStyles( target.field ) );
+					var m = $.extend( {}, sfChoiceStyles( target.field ) );
 					Object.keys( map ).forEach( function ( k ) {
 						var v = map[ k ];
 						// Absent, not empty: "inherit the form" is the absence of a value.
@@ -6151,21 +6151,21 @@ jQuery(
 					target.field.choice_styles = m;
 					// Never re-render the panel from a write — the user may be mid-keystroke.
 					target.commit( false );
-					bfRefreshChoiceReset();
+					sfRefreshChoiceReset();
 				}
 			};
 		}
 
 		// Handlers fire long after the markup was built, so the scope cannot be held in
 		// a closure — it has to be recoverable from the element alone.
-		function bfScopeForEl( $el ) {
-			if ( ! $el || ! $el.length || ! $el.closest( '[data-bf-choice-scope]' ).length ) { return null; }
-			var t = bfChoiceStyleTarget( $el );
-			return ( t && t.field ) ? bfFieldStyleScope( t ) : null;
+		function sfScopeForEl( $el ) {
+			if ( ! $el || ! $el.length || ! $el.closest( '[data-sf-choice-scope]' ).length ) { return null; }
+			var t = sfChoiceStyleTarget( $el );
+			return ( t && t.field ) ? sfFieldStyleScope( t ) : null;
 		}
 
 		function advStyleGet( cssVar ) {
-			if ( bfStyleScope ) { return bfStyleScope.get( cssVar ); }
+			if ( sfStyleScope ) { return sfStyleScope.get( cssVar ); }
 			var layer = ( state.formSettings.style && state.formSettings.style[ state.activeDevice ] ) || {};
 			return typeof layer[ cssVar ] === 'string' ? layer[ cssVar ] : '';
 		}
@@ -6174,7 +6174,7 @@ jQuery(
 		// empty), then refreshes the preview only — never re-renders the controls,
 		// so input focus is preserved while typing.
 		function advStyleSetVars( map ) {
-			if ( bfStyleScope ) { return bfStyleScope.set( map ); }
+			if ( sfStyleScope ) { return sfStyleScope.set( map ); }
 			if ( ! state.formSettings.style ) {
 				state.formSettings.style = { desktop: {}, tablet: {}, mobile: {} };
 			}
@@ -6186,17 +6186,17 @@ jQuery(
 				else { layer[ k ] = String( v ); }
 			} );
 			applyPreviewStyleBlock();
-			bfRefreshResetStates();
+			sfRefreshResetStates();
 		}
 
-		var BF_HEX6 = /^#[0-9a-fA-F]{6}$/;
+		var SF_HEX6 = /^#[0-9a-fA-F]{6}$/;
 
 		// ── Colour helpers: store/compose hex ⇄ rgba so colours can carry opacity ──
-		function bfHexToRgb( hex ) {
+		function sfHexToRgb( hex ) {
 			var n = parseInt( hex.slice( 1 ), 16 );
 			return { r: ( n >> 16 ) & 255, g: ( n >> 8 ) & 255, b: n & 255 };
 		}
-		function bfRgbToHex( r, g, b ) {
+		function sfRgbToHex( r, g, b ) {
 			return '#' + [ r, g, b ].map( function ( x ) {
 				x = Math.max( 0, Math.min( 255, parseInt( x, 10 ) || 0 ) );
 				var h = x.toString( 16 );
@@ -6204,19 +6204,19 @@ jQuery(
 			} ).join( '' );
 		}
 		// Compose a stored colour from an RGB hex + opacity 0–100 (plain hex when fully opaque).
-		function bfComposeColor( hex, opacity ) {
-			if ( ! BF_HEX6.test( hex ) ) { return ''; }
+		function sfComposeColor( hex, opacity ) {
+			if ( ! SF_HEX6.test( hex ) ) { return ''; }
 			var op = parseInt( opacity, 10 );
 			if ( isNaN( op ) ) { op = 100; }
 			op = Math.max( 0, Math.min( 100, op ) );
 			if ( op >= 100 ) { return hex.toLowerCase(); }
-			var c = bfHexToRgb( hex );
+			var c = sfHexToRgb( hex );
 			return 'rgba(' + c.r + ', ' + c.g + ', ' + c.b + ', ' + ( Math.round( op ) / 100 ) + ')';
 		}
 		// Parse a stored colour ( #rrggbb | #rrggbbaa | rgb()/rgba() ) → { hex, opacity }.
-		function bfParseColor( val ) {
+		function sfParseColor( val ) {
 			val = ( val || '' ).trim();
-			if ( BF_HEX6.test( val ) ) { return { hex: val.toLowerCase(), opacity: 100 }; }
+			if ( SF_HEX6.test( val ) ) { return { hex: val.toLowerCase(), opacity: 100 }; }
 			var m8 = /^#([0-9a-fA-F]{6})([0-9a-fA-F]{2})$/.exec( val );
 			if ( m8 ) { return { hex: ( '#' + m8[1] ).toLowerCase(), opacity: Math.round( parseInt( m8[2], 16 ) / 255 * 100 ) }; }
 			var m = /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*(\d*\.?\d+)\s*)?\)$/i.exec( val );
@@ -6224,104 +6224,104 @@ jQuery(
 				var a = ( void 0 === m[4] ) ? 1 : parseFloat( m[4] );
 				if ( isNaN( a ) ) { a = 1; }
 				a = Math.max( 0, Math.min( 1, a ) );
-				return { hex: bfRgbToHex( m[1], m[2], m[3] ), opacity: Math.round( a * 100 ) };
+				return { hex: sfRgbToHex( m[1], m[2], m[3] ), opacity: Math.round( a * 100 ) };
 			}
 			return { hex: '', opacity: 100 };
 		}
 		// Read a .shapeforms-color-field element → composed colour string ('' if no valid hex).
-		function bfReadColorField( $cf ) {
+		function sfReadColorField( $cf ) {
 			if ( ! $cf || ! $cf.length ) { return ''; }
-			var hv = ( $cf.find( '.bf-adv-hex' ).val() || '' ).trim();
-			if ( ! BF_HEX6.test( hv ) ) { return ''; }
-			var opRaw = $cf.find( '.bf-adv-opacity' ).val();
-			return bfComposeColor( hv, ( '' === opRaw || null == opRaw ) ? 100 : opRaw );
+			var hv = ( $cf.find( '.sf-adv-hex' ).val() || '' ).trim();
+			if ( ! SF_HEX6.test( hv ) ) { return ''; }
+			var opRaw = $cf.find( '.sf-adv-opacity' ).val();
+			return sfComposeColor( hv, ( '' === opRaw || null == opRaw ) ? 100 : opRaw );
 		}
 		// Alpha-slider track gradient: same colour fading 0→100% alpha (8-digit hex keeps
 		// the hue true at every step, unlike fading to the muddy `transparent` keyword).
-		function bfAlphaGrad( hex ) {
-			if ( ! BF_HEX6.test( hex ) ) { hex = '#0f766e'; }
+		function sfAlphaGrad( hex ) {
+			if ( ! SF_HEX6.test( hex ) ) { hex = '#0f766e'; }
 			return 'linear-gradient(to right, ' + hex + '00, ' + hex + ')';
 		}
 		// When an advanced colour is left unset, the colour the form actually renders is
 		// the flat base/theme value (the advanced layer sits on top of it). Map the
 		// advanced var → its flat settings key so the swatch can preview that real default.
-		var BF_FLAT_DEFAULT = {
-			'--bf-field-bg': 'field_background_color',
-			'--bf-field-text': 'field_text_color',
-			'--bf-field-border': 'field_border_color',
-			'--bf-select-bg': 'field_background_color',
-			'--bf-select-text': 'field_text_color',
-			'--bf-button-bg': 'button_background_color',
-			'--bf-button-text': 'button_text_color',
-			'--bf-button-border': 'button_border_color',
-			'--bf-label-color': 'label_color',
-			'--bf-error-color': 'error_color'
+		var SF_FLAT_DEFAULT = {
+			'--sf-field-bg': 'field_background_color',
+			'--sf-field-text': 'field_text_color',
+			'--sf-field-border': 'field_border_color',
+			'--sf-select-bg': 'field_background_color',
+			'--sf-select-text': 'field_text_color',
+			'--sf-button-bg': 'button_background_color',
+			'--sf-button-text': 'button_text_color',
+			'--sf-button-border': 'button_border_color',
+			'--sf-label-color': 'label_color',
+			'--sf-error-color': 'error_color'
 		};
 		// Controls whose effective default is a hard-coded CSS literal (not a theme/flat
 		// value) — e.g. the success/error notices. Mirrors the fallbacks in frontend.css
 		// so the swatch previews the real default instead of an empty checkerboard.
-		var BF_LITERAL_DEFAULT = {
-			'--bf-msg-success-bg': '#ecfdf5',
-			'--bf-msg-success-text': '#166534',
-			'--bf-msg-success-border-color': '#bbf7d0',
-			'--bf-msg-error-bg': '#fef2f2',
-			'--bf-msg-error-text': '#b91c1c',
-			'--bf-msg-error-border-color': '#fecaca',
-			'--bf-error-color': '#dc2626',
-			'--bf-ph-color': '#9ca3af',
-			'--bf-select-ph': '#9ca3af',
-			'--bf-select-search-ph': '#9ca3af',
-			'--bf-select-arrow': '#6b7280',
-			'--bf-section-title-color': '#0f172a',
-			'--bf-section-desc-color': '#6b7280',
-			'--bf-file-btn-bg': '#e2e8f0',
-			'--bf-file-btn-text': '#334155'
+		var SF_LITERAL_DEFAULT = {
+			'--sf-msg-success-bg': '#ecfdf5',
+			'--sf-msg-success-text': '#166534',
+			'--sf-msg-success-border-color': '#bbf7d0',
+			'--sf-msg-error-bg': '#fef2f2',
+			'--sf-msg-error-text': '#b91c1c',
+			'--sf-msg-error-border-color': '#fecaca',
+			'--sf-error-color': '#dc2626',
+			'--sf-ph-color': '#9ca3af',
+			'--sf-select-ph': '#9ca3af',
+			'--sf-select-search-ph': '#9ca3af',
+			'--sf-select-arrow': '#6b7280',
+			'--sf-section-title-color': '#0f172a',
+			'--sf-section-desc-color': '#6b7280',
+			'--sf-file-btn-bg': '#e2e8f0',
+			'--sf-file-btn-text': '#334155'
 		};
-		function bfEffectiveDefault( cssVar ) {
+		function sfEffectiveDefault( cssVar ) {
 			if ( ! cssVar ) { return ''; }
-			var key = BF_FLAT_DEFAULT[ cssVar ];
+			var key = SF_FLAT_DEFAULT[ cssVar ];
 			if ( key && state.formSettings ) {
-				var fromFlat = bfParseColor( String( state.formSettings[ key ] || '' ) ).hex;
+				var fromFlat = sfParseColor( String( state.formSettings[ key ] || '' ) ).hex;
 				if ( fromFlat ) { return fromFlat; }
 			}
-			return BF_LITERAL_DEFAULT[ cssVar ] || '';
+			return SF_LITERAL_DEFAULT[ cssVar ] || '';
 		}
 		// Resolve a colour field's visual: an explicit value wins; otherwise preview the
 		// effective default (flat base); otherwise the checkerboard 'no colour' state.
-		function bfVisualFor( composed, defVar ) {
+		function sfVisualFor( composed, defVar ) {
 			if ( composed ) {
-				return { sw: composed, grad: bfAlphaGrad( bfParseColor( composed ).hex ), isDefault: false };
+				return { sw: composed, grad: sfAlphaGrad( sfParseColor( composed ).hex ), isDefault: false };
 			}
-			var defHex = bfEffectiveDefault( defVar );
+			var defHex = sfEffectiveDefault( defVar );
 			if ( defHex ) {
-				return { sw: defHex, grad: bfAlphaGrad( defHex ), isDefault: true };
+				return { sw: defHex, grad: sfAlphaGrad( defHex ), isDefault: true };
 			}
 			return { sw: 'transparent', grad: 'linear-gradient(to right, transparent, transparent)', isDefault: false };
 		}
-		function bfSyncColorSwatch( $cf ) {
-			var composed = bfReadColorField( $cf );
-			var vis = bfVisualFor( composed, $cf.attr( 'data-def-var' ) || '' );
-			$cf.css( '--bf-sw', vis.sw ).css( '--bf-agrad', vis.grad ).toggleClass( 'is-default', vis.isDefault );
+		function sfSyncColorSwatch( $cf ) {
+			var composed = sfReadColorField( $cf );
+			var vis = sfVisualFor( composed, $cf.attr( 'data-def-var' ) || '' );
+			$cf.css( '--sf-sw', vis.sw ).css( '--sf-agrad', vis.grad ).toggleClass( 'is-default', vis.isDefault );
 			// Reset has nothing to do until an explicit colour is set — disable it otherwise.
-			$cf.find( '.bf-adv-color-reset' ).prop( 'disabled', '' === composed );
+			$cf.find( '.sf-adv-color-reset' ).prop( 'disabled', '' === composed );
 		}
 
 		function advColorFieldMarkup( hexClass, val, placeholder, defVar ) {
-			var parsed = bfParseColor( val );
+			var parsed = sfParseColor( val );
 			var valid = '' !== parsed.hex;
 			var op = valid ? parsed.opacity : 100;
-			var vis = bfVisualFor( valid ? bfComposeColor( parsed.hex, parsed.opacity ) : '', defVar );
-			return '<div class="shapeforms-color-field shapeforms-color-field--alpha' + ( vis.isDefault ? ' is-default' : '' ) + '"' + ( defVar ? ' data-def-var="' + escapeHtml( defVar ) + '"' : '' ) + ' style="--bf-sw:' + escapeHtml( vis.sw ) + ';--bf-agrad:' + escapeHtml( vis.grad ) + '">' +
+			var vis = sfVisualFor( valid ? sfComposeColor( parsed.hex, parsed.opacity ) : '', defVar );
+			return '<div class="shapeforms-color-field shapeforms-color-field--alpha' + ( vis.isDefault ? ' is-default' : '' ) + '"' + ( defVar ? ' data-def-var="' + escapeHtml( defVar ) + '"' : '' ) + ' style="--sf-sw:' + escapeHtml( vis.sw ) + ';--sf-agrad:' + escapeHtml( vis.grad ) + '">' +
 					'<div class="shapeforms-color-cmain">' +
 						'<div class="shapeforms-color-swatch">' +
-							'<input type="color" class="bf-adv-colorpick" value="' + ( valid ? escapeHtml( parsed.hex ) : '#000000' ) + '">' +
+							'<input type="color" class="sf-adv-colorpick" value="' + ( valid ? escapeHtml( parsed.hex ) : '#000000' ) + '">' +
 						'</div>' +
-						'<input type="text" class="bf-adv-input bf-adv-hex ' + hexClass + '" maxlength="7" placeholder="' + escapeHtml( placeholder || advLabel( 'inheritDefault' ) ) + '" value="' + escapeHtml( parsed.hex ) + '" spellcheck="false">' +
-						'<button type="button" class="bf-adv-color-reset"' + ( valid ? '' : ' disabled' ) + ' title="' + escapeHtml( advLabel( 'reset' ) ) + '" aria-label="' + escapeHtml( advLabel( 'reset' ) ) + '"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>' +
+						'<input type="text" class="sf-adv-input sf-adv-hex ' + hexClass + '" maxlength="7" placeholder="' + escapeHtml( placeholder || advLabel( 'inheritDefault' ) ) + '" value="' + escapeHtml( parsed.hex ) + '" spellcheck="false">' +
+						'<button type="button" class="sf-adv-color-reset"' + ( valid ? '' : ' disabled' ) + ' title="' + escapeHtml( advLabel( 'reset' ) ) + '" aria-label="' + escapeHtml( advLabel( 'reset' ) ) + '"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>' +
 					'</div>' +
 					'<div class="shapeforms-color-alpha">' +
-						'<input type="range" class="bf-adv-opacity" min="0" max="100" step="1" value="' + op + '" title="' + escapeHtml( advLabel( 'opacity' ) ) + '" aria-label="' + escapeHtml( advLabel( 'opacity' ) ) + '">' +
-						'<span class="bf-adv-op-val">' + op + '%</span>' +
+						'<input type="range" class="sf-adv-opacity" min="0" max="100" step="1" value="' + op + '" title="' + escapeHtml( advLabel( 'opacity' ) ) + '" aria-label="' + escapeHtml( advLabel( 'opacity' ) ) + '">' +
+						'<span class="sf-adv-op-val">' + op + '%</span>' +
 					'</div>' +
 				'</div>';
 		}
@@ -6341,7 +6341,7 @@ jQuery(
 			var m = /[a-z%]+$/i.exec( raw ); if ( m ) { unit = m[0]; }
 			var unitCtl;
 			if ( units.length > 1 ) {
-				unitCtl = '<select class="bf-adv-input bf-adv-unit">' + units.map( function ( u ) {
+				unitCtl = '<select class="sf-adv-input sf-adv-unit">' + units.map( function ( u ) {
 					return '<option value="' + u + '"' + ( u === unit ? ' selected' : '' ) + '>' + u + '</option>';
 				} ).join( '' ) + '</select>';
 			} else {
@@ -6349,7 +6349,7 @@ jQuery(
 			}
 			return '<div class="shapeforms-setting-group shapeforms-adv-field" data-type="slider" data-var="' + cssVar + '">' +
 				'<label>' + escapeHtml( label ) + '</label>' +
-				'<div class="shapeforms-style-input-wrap"><input type="number" class="bf-adv-input bf-adv-num" min="' + min + '" max="' + max + '" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( isNaN( num ) ? '' : num ) + '">' + unitCtl + '</div>' +
+				'<div class="shapeforms-style-input-wrap"><input type="number" class="sf-adv-input sf-adv-num" min="' + min + '" max="' + max + '" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( isNaN( num ) ? '' : num ) + '">' + unitCtl + '</div>' +
 			'</div>';
 		}
 
@@ -6371,9 +6371,9 @@ jQuery(
 				return '<option value="' + u + '"' + ( u === unit ? ' selected' : '' ) + '>' + u + '</option>';
 			} ).join( '' );
 			function dimInp( idx, cap ) {
-				return '<div class="bf-adv-dim-cell">' +
-					'<input type="number" class="bf-adv-input bf-adv-dim" data-side="' + idx + '" placeholder="—" value="' + nums[ idx ] + '">' +
-					'<span class="bf-adv-dim-cap">' + escapeHtml( cap ) + '</span>' +
+				return '<div class="sf-adv-dim-cell">' +
+					'<input type="number" class="sf-adv-input sf-adv-dim" data-side="' + idx + '" placeholder="—" value="' + nums[ idx ] + '">' +
+					'<span class="sf-adv-dim-cap">' + escapeHtml( cap ) + '</span>' +
 				'</div>';
 			}
 			// Linked when all four sides are equal — including the default all-empty state,
@@ -6384,8 +6384,8 @@ jQuery(
 				'<label>' + escapeHtml( label ) + '</label>' +
 				'<div class="shapeforms-adv-dim">' +
 					dimInp( 0, advLabel( 'sideTop' ) ) + dimInp( 1, advLabel( 'sideRight' ) ) + dimInp( 2, advLabel( 'sideBottom' ) ) + dimInp( 3, advLabel( 'sideLeft' ) ) +
-					'<select class="bf-adv-input bf-adv-dim-unit">' + unitOpts + '</select>' +
-					'<button type="button" class="bf-adv-dim-link' + ( linked ? ' is-active' : '' ) + '" title="' + escapeHtml( advLabel( 'linkSides' ) ) + '"><span class="dashicons dashicons-admin-links"></span></button>' +
+					'<select class="sf-adv-input sf-adv-dim-unit">' + unitOpts + '</select>' +
+					'<button type="button" class="sf-adv-dim-link' + ( linked ? ' is-active' : '' ) + '" title="' + escapeHtml( advLabel( 'linkSides' ) ) + '"><span class="dashicons dashicons-admin-links"></span></button>' +
 				'</div>' +
 			'</div>';
 		}
@@ -6401,16 +6401,16 @@ jQuery(
 			return '<div class="shapeforms-setting-group shapeforms-adv-field" data-type="border" data-var="' + baseVar + '" data-colorvar="' + colorVar + '">' +
 				'<label>' + escapeHtml( label ) + '</label>' +
 				'<div class="shapeforms-adv-border">' +
-					'<div class="bf-adv-bd-cell bf-adv-bd-cell--width">' +
-						'<div class="shapeforms-style-input-wrap"><input type="number" class="bf-adv-input bf-adv-bw" min="0" max="20" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( isNaN( wn ) ? '' : wn ) + '"><span>px</span></div>' +
-						'<span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'widthLabel' ) ) + '</span>' +
+					'<div class="sf-adv-bd-cell sf-adv-bd-cell--width">' +
+						'<div class="shapeforms-style-input-wrap"><input type="number" class="sf-adv-input sf-adv-bw" min="0" max="20" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( isNaN( wn ) ? '' : wn ) + '"><span>px</span></div>' +
+						'<span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'widthLabel' ) ) + '</span>' +
 					'</div>' +
-					'<div class="bf-adv-bd-cell bf-adv-bd-cell--style">' +
-						'<select class="bf-adv-input bf-adv-bs">' + stOpts + '</select>' +
-						'<span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'styleLabel' ) ) + '</span>' +
+					'<div class="sf-adv-bd-cell sf-adv-bd-cell--style">' +
+						'<select class="sf-adv-input sf-adv-bs">' + stOpts + '</select>' +
+						'<span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'styleLabel' ) ) + '</span>' +
 					'</div>' +
 				'</div>' +
-				'<div class="bf-adv-bc-row" data-type="color"><span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'colorLabel' ) ) + '</span>' + advColorFieldMarkup( 'bf-adv-bc', c, advLabel( 'borderColor' ), colorVar ) + '</div>' +
+				'<div class="sf-adv-bc-row" data-type="color"><span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'colorLabel' ) ) + '</span>' + advColorFieldMarkup( 'sf-adv-bc', c, advLabel( 'borderColor' ), colorVar ) + '</div>' +
 			'</div>';
 		}
 
@@ -6419,8 +6419,8 @@ jQuery(
 				lh = advStyleGet( baseVar + '-lh' ), ls = advStyleGet( baseVar + '-ls' ), tt = advStyleGet( baseVar + '-tt' );
 			var fsNum = parseFloat( fs ), lsNum = parseFloat( ls );
 			var ffKey = '';
-			Object.keys( BF_FONT_STACKS ).forEach( function ( k ) { if ( BF_FONT_STACKS[ k ] === ff ) { ffKey = k; } } );
-			var ffOpts = '<option value="">' + escapeHtml( advLabel( 'themeFont' ) ) + '</option>' + Object.keys( BF_FONT_STACKS ).map( function ( k ) {
+			Object.keys( SF_FONT_STACKS ).forEach( function ( k ) { if ( SF_FONT_STACKS[ k ] === ff ) { ffKey = k; } } );
+			var ffOpts = '<option value="">' + escapeHtml( advLabel( 'themeFont' ) ) + '</option>' + Object.keys( SF_FONT_STACKS ).map( function ( k ) {
 				var name = k.charAt( 0 ).toUpperCase() + k.slice( 1 );
 				return '<option value="' + k + '"' + ( k === ffKey ? ' selected' : '' ) + '>' + escapeHtml( name ) + '</option>';
 			} ).join( '' );
@@ -6435,12 +6435,12 @@ jQuery(
 			return '<div class="shapeforms-setting-group shapeforms-adv-field shapeforms-adv-typo" data-type="typography" data-var="' + baseVar + '">' +
 				'<label>' + escapeHtml( label ) + '</label>' +
 				'<div class="shapeforms-adv-typo-grid">' +
-					'<div class="bf-adv-typo-cell bf-adv-typo-cell--full"><select class="bf-adv-input bf-adv-ff">' + ffOpts + '</select><span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'fontFamily' ) ) + '</span></div>' +
-					'<div class="bf-adv-typo-cell"><div class="shapeforms-style-input-wrap"><input type="number" class="bf-adv-input bf-adv-fs" min="8" max="80" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( isNaN( fsNum ) ? '' : fsNum ) + '"><span>px</span></div><span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'fontSize' ) ) + '</span></div>' +
-					'<div class="bf-adv-typo-cell"><select class="bf-adv-input bf-adv-fw">' + fwOpts + '</select><span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'fontWeight' ) ) + '</span></div>' +
-					'<div class="bf-adv-typo-cell"><div class="shapeforms-style-input-wrap"><input type="number" class="bf-adv-input bf-adv-lh" min="0" max="100" step="1" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( lh === '' ? '' : parseFloat( lh ) ) + '"><span>px</span></div><span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'lineHeight' ) ) + '</span></div>' +
-					'<div class="bf-adv-typo-cell"><div class="shapeforms-style-input-wrap"><input type="number" class="bf-adv-input bf-adv-ls" min="-5" max="20" step="0.1" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( isNaN( lsNum ) ? '' : lsNum ) + '"><span>px</span></div><span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'letterSpacing' ) ) + '</span></div>' +
-					'<div class="bf-adv-typo-cell bf-adv-typo-cell--full"><select class="bf-adv-input bf-adv-tt">' + ttOpts + '</select><span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'textTransform' ) ) + '</span></div>' +
+					'<div class="sf-adv-typo-cell sf-adv-typo-cell--full"><select class="sf-adv-input sf-adv-ff">' + ffOpts + '</select><span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'fontFamily' ) ) + '</span></div>' +
+					'<div class="sf-adv-typo-cell"><div class="shapeforms-style-input-wrap"><input type="number" class="sf-adv-input sf-adv-fs" min="8" max="80" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( isNaN( fsNum ) ? '' : fsNum ) + '"><span>px</span></div><span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'fontSize' ) ) + '</span></div>' +
+					'<div class="sf-adv-typo-cell"><select class="sf-adv-input sf-adv-fw">' + fwOpts + '</select><span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'fontWeight' ) ) + '</span></div>' +
+					'<div class="sf-adv-typo-cell"><div class="shapeforms-style-input-wrap"><input type="number" class="sf-adv-input sf-adv-lh" min="0" max="100" step="1" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( lh === '' ? '' : parseFloat( lh ) ) + '"><span>px</span></div><span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'lineHeight' ) ) + '</span></div>' +
+					'<div class="sf-adv-typo-cell"><div class="shapeforms-style-input-wrap"><input type="number" class="sf-adv-input sf-adv-ls" min="-5" max="20" step="0.1" placeholder="' + escapeHtml( advLabel( 'inheritDefault' ) ) + '" value="' + ( isNaN( lsNum ) ? '' : lsNum ) + '"><span>px</span></div><span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'letterSpacing' ) ) + '</span></div>' +
+					'<div class="sf-adv-typo-cell sf-adv-typo-cell--full"><select class="sf-adv-input sf-adv-tt">' + ttOpts + '</select><span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'textTransform' ) ) + '</span></div>' +
 				'</div>' +
 			'</div>';
 		}
@@ -6449,7 +6449,7 @@ jQuery(
 			var raw = advStyleGet( cssVar );
 			var inset = /(^|\s)inset(\s|$)/.test( raw );
 			var nums = ( raw.replace( 'inset', '' ).match( /-?\d+(\.\d+)?px/g ) || [] ).map( parseFloat );
-			// Colour may be hex (#rrggbb / #rrggbbaa) or rgb()/rgba() — bfComposeColor emits
+			// Colour may be hex (#rrggbb / #rrggbbaa) or rgb()/rgba() — sfComposeColor emits
 			// rgba() whenever opacity < 100%, so parse every form back (not just hex),
 			// otherwise a translucent shadow colour is lost on reload.
 			var colMatch = raw.match( /#[0-9a-fA-F]{8}|#[0-9a-fA-F]{6}|rgba?\([^)]*\)/i );
@@ -6457,20 +6457,20 @@ jQuery(
 			function sInp( cls, cap, v ) {
 				// Caption (not placeholder) so the field name stays visible once a value is
 				// entered — a bare placeholder vanishes and leaves four anonymous px boxes.
-				return '<div class="bf-adv-shadow-cell">' +
-					'<div class="shapeforms-style-input-wrap"><input type="number" class="bf-adv-input ' + cls + '" placeholder="0" value="' + ( isNaN( v ) || v == null ? '' : v ) + '"><span>px</span></div>' +
-					'<span class="bf-adv-dim-cap">' + escapeHtml( cap ) + '</span>' +
+				return '<div class="sf-adv-shadow-cell">' +
+					'<div class="shapeforms-style-input-wrap"><input type="number" class="sf-adv-input ' + cls + '" placeholder="0" value="' + ( isNaN( v ) || v == null ? '' : v ) + '"><span>px</span></div>' +
+					'<span class="sf-adv-dim-cap">' + escapeHtml( cap ) + '</span>' +
 				'</div>';
 			}
 			return '<div class="shapeforms-adv-shadow-grid">' +
-				sInp( 'bf-adv-sx', advLabel( 'shadowX' ), nums[0] ) +
-				sInp( 'bf-adv-sy', advLabel( 'shadowY' ), nums[1] ) +
-				sInp( 'bf-adv-sblur', advLabel( 'shadowBlur' ), nums[2] ) +
-				sInp( 'bf-adv-sspread', advLabel( 'shadowSpread' ), nums[3] ) +
+				sInp( 'sf-adv-sx', advLabel( 'shadowX' ), nums[0] ) +
+				sInp( 'sf-adv-sy', advLabel( 'shadowY' ), nums[1] ) +
+				sInp( 'sf-adv-sblur', advLabel( 'shadowBlur' ), nums[2] ) +
+				sInp( 'sf-adv-sspread', advLabel( 'shadowSpread' ), nums[3] ) +
 			'</div>' +
 			'<div class="shapeforms-adv-shadow-foot">' +
-				'<div class="bf-adv-sc-row" data-type="color"><span class="bf-adv-dim-cap">' + escapeHtml( advLabel( 'colorLabel' ) ) + '</span>' + advColorFieldMarkup( 'bf-adv-sc', col, advLabel( 'shadowColor' ) ) + '</div>' +
-				'<label class="bf-adv-inset-lbl"><input type="checkbox" class="bf-adv-input bf-adv-inset"' + ( inset ? ' checked' : '' ) + '> ' + escapeHtml( advLabel( 'inset' ) ) + '</label>' +
+				'<div class="sf-adv-sc-row" data-type="color"><span class="sf-adv-dim-cap">' + escapeHtml( advLabel( 'colorLabel' ) ) + '</span>' + advColorFieldMarkup( 'sf-adv-sc', col, advLabel( 'shadowColor' ) ) + '</div>' +
+				'<label class="sf-adv-inset-lbl"><input type="checkbox" class="sf-adv-input sf-adv-inset"' + ( inset ? ' checked' : '' ) + '> ' + escapeHtml( advLabel( 'inset' ) ) + '</label>' +
 			'</div>';
 		}
 
@@ -6480,13 +6480,13 @@ jQuery(
 			var tabs = '';
 			if ( hasStates ) {
 				tabs = '<div class="shapeforms-adv-bg-tabs shapeforms-adv-shadow-tabs">' + states.map( function ( st, i ) {
-					return '<button type="button" class="bf-adv-bgtype bf-adv-shadow-tab' + ( 0 === i ? ' is-active' : '' ) + '" data-shadow-var="' + st[0] + '">' + escapeHtml( advLabel( st[1] ) ) + '</button>';
+					return '<button type="button" class="sf-adv-bgtype sf-adv-shadow-tab' + ( 0 === i ? ' is-active' : '' ) + '" data-shadow-var="' + st[0] + '">' + escapeHtml( advLabel( st[1] ) ) + '</button>';
 				} ).join( '' ) + '</div>';
 			}
 			return '<div class="shapeforms-setting-group shapeforms-adv-field shapeforms-adv-shadow" data-type="shadow" data-var="' + activeVar + '">' +
 				'<label>' + escapeHtml( label ) + '</label>' +
 				tabs +
-				'<div class="bf-adv-shadow-body">' + shadowBodyMarkup( activeVar ) + '</div>' +
+				'<div class="sf-adv-shadow-body">' + shadowBodyMarkup( activeVar ) + '</div>' +
 			'</div>';
 		}
 
@@ -6507,14 +6507,14 @@ jQuery(
 			return '<div class="shapeforms-setting-group shapeforms-adv-field shapeforms-adv-bg" data-type="background" data-var="' + cssVar + '">' +
 				'<label>' + escapeHtml( label ) + '</label>' +
 				'<div class="shapeforms-adv-bg-tabs">' +
-					'<button type="button" class="bf-adv-bgtype' + ( ! isGrad ? ' is-active' : '' ) + '" data-bg="solid">' + escapeHtml( advLabel( 'solidFill' ) ) + '</button>' +
-					'<button type="button" class="bf-adv-bgtype' + ( isGrad ? ' is-active' : '' ) + '" data-bg="gradient">' + escapeHtml( advLabel( 'gradient' ) ) + '</button>' +
+					'<button type="button" class="sf-adv-bgtype' + ( ! isGrad ? ' is-active' : '' ) + '" data-bg="solid">' + escapeHtml( advLabel( 'solidFill' ) ) + '</button>' +
+					'<button type="button" class="sf-adv-bgtype' + ( isGrad ? ' is-active' : '' ) + '" data-bg="gradient">' + escapeHtml( advLabel( 'gradient' ) ) + '</button>' +
 				'</div>' +
-				'<div class="bf-adv-bg-solid"' + ( isGrad ? ' hidden' : '' ) + ' data-type="color">' + advColorFieldMarkup( 'bf-adv-bg-c', solid, null, cssVar ) + '</div>' +
-				'<div class="bf-adv-bg-grad"' + ( ! isGrad ? ' hidden' : '' ) + '>' +
-					'<div class="bf-adv-bg-stop" data-type="color"><span class="bf-adv-bg-cap">' + escapeHtml( advLabel( 'colorStop1' ) ) + '</span>' + advColorFieldMarkup( 'bf-adv-bg-c1', c1 ) + '</div>' +
-					'<div class="bf-adv-bg-stop" data-type="color"><span class="bf-adv-bg-cap">' + escapeHtml( advLabel( 'colorStop2' ) ) + '</span>' + advColorFieldMarkup( 'bf-adv-bg-c2', c2 ) + '</div>' +
-					'<div class="bf-adv-bg-stop"><span class="bf-adv-bg-cap">' + escapeHtml( advLabel( 'angle' ) ) + '</span><div class="shapeforms-style-input-wrap"><input type="number" class="bf-adv-input bf-adv-bg-angle" min="0" max="360" value="' + angle + '"><span>deg</span></div></div>' +
+				'<div class="sf-adv-bg-solid"' + ( isGrad ? ' hidden' : '' ) + ' data-type="color">' + advColorFieldMarkup( 'sf-adv-bg-c', solid, null, cssVar ) + '</div>' +
+				'<div class="sf-adv-bg-grad"' + ( ! isGrad ? ' hidden' : '' ) + '>' +
+					'<div class="sf-adv-bg-stop" data-type="color"><span class="sf-adv-bg-cap">' + escapeHtml( advLabel( 'colorStop1' ) ) + '</span>' + advColorFieldMarkup( 'sf-adv-bg-c1', c1 ) + '</div>' +
+					'<div class="sf-adv-bg-stop" data-type="color"><span class="sf-adv-bg-cap">' + escapeHtml( advLabel( 'colorStop2' ) ) + '</span>' + advColorFieldMarkup( 'sf-adv-bg-c2', c2 ) + '</div>' +
+					'<div class="sf-adv-bg-stop"><span class="sf-adv-bg-cap">' + escapeHtml( advLabel( 'angle' ) ) + '</span><div class="shapeforms-style-input-wrap"><input type="number" class="sf-adv-input sf-adv-bg-angle" min="0" max="360" value="' + angle + '"><span>deg</span></div></div>' +
 				'</div>' +
 			'</div>';
 		}
@@ -6526,7 +6526,7 @@ jQuery(
 			} ).join( '' );
 			return '<div class="shapeforms-setting-group shapeforms-adv-field" data-type="select" data-var="' + cssVar + '">' +
 				'<label>' + escapeHtml( label ) + '</label>' +
-				'<select class="bf-adv-input bf-adv-select">' + opts + '</select>' +
+				'<select class="sf-adv-input sf-adv-select">' + opts + '</select>' +
 			'</div>';
 		}
 
@@ -6542,8 +6542,8 @@ jQuery(
 			var opts = [ [ 'default', advLabel( 'choiceStyleDefault' ) ], [ 'button', advLabel( 'choiceStyleButton' ) ] ];
 			return '<div class="shapeforms-setting-group shapeforms-adv-field" data-type="choicestyle">' +
 				'<label>' + escapeHtml( label ) + '</label>' +
-				'<div class="bf-adv-choice-style" role="group">' + opts.map( function ( o ) {
-					return '<button type="button" class="bf-adv-choice-style-btn' + ( o[0] === cur ? ' is-active' : '' ) +
+				'<div class="sf-adv-choice-style" role="group">' + opts.map( function ( o ) {
+					return '<button type="button" class="sf-adv-choice-style-btn' + ( o[0] === cur ? ' is-active' : '' ) +
 						'" data-choice-style="' + escapeHtml( o[0] ) + '" aria-pressed="' + ( o[0] === cur ? 'true' : 'false' ) + '">' +
 						escapeHtml( o[1] ) + '</button>';
 				} ).join( '' ) + '</div>' +
@@ -6553,7 +6553,7 @@ jQuery(
 		function advSwitch( cssVar, label, onValue ) {
 			var on = '' !== advStyleGet( cssVar );
 			return '<div class="shapeforms-setting-group shapeforms-adv-field shapeforms-adv-switch" data-type="switch" data-var="' + cssVar + '" data-on="' + escapeHtml( onValue ) + '">' +
-				'<label class="bf-adv-switch-lbl"><input type="checkbox" class="bf-adv-input bf-adv-toggle"' + ( on ? ' checked' : '' ) + '> ' + escapeHtml( label ) + '</label>' +
+				'<label class="sf-adv-switch-lbl"><input type="checkbox" class="sf-adv-input sf-adv-toggle"' + ( on ? ' checked' : '' ) + '> ' + escapeHtml( label ) + '</label>' +
 			'</div>';
 		}
 
@@ -6564,11 +6564,11 @@ jQuery(
 		function advStateTabs( group ) {
 			var states = group.states || [];
 			var tabs = '<div class="shapeforms-adv-state-tabs">' + states.map( function ( s, i ) {
-				return '<button type="button" class="bf-adv-state-tab' + ( 0 === i ? ' is-active' : '' ) + '" data-state="' + escapeHtml( s.key ) + '">' + escapeHtml( advLabel( s.label ) ) + '</button>';
+				return '<button type="button" class="sf-adv-state-tab' + ( 0 === i ? ' is-active' : '' ) + '" data-state="' + escapeHtml( s.key ) + '">' + escapeHtml( advLabel( s.label ) ) + '</button>';
 			} ).join( '' ) + '</div>';
 			var panels = states.map( function ( s, i ) {
 				var inner = ( s.controls || [] ).map( advControl ).join( '' );
-				return '<div class="bf-adv-state-panel"' + ( 0 === i ? '' : ' hidden' ) + ' data-state="' + escapeHtml( s.key ) + '"><div class="shapeforms-adv-grid">' + inner + '</div></div>';
+				return '<div class="sf-adv-state-panel"' + ( 0 === i ? '' : ' hidden' ) + ' data-state="' + escapeHtml( s.key ) + '"><div class="shapeforms-adv-grid">' + inner + '</div></div>';
 			} ).join( '' );
 			return '<div class="shapeforms-adv-statetabs">' +
 				( group.label ? '<label>' + escapeHtml( advLabel( group.label ) ) + '</label>' : '' ) +
@@ -6590,11 +6590,11 @@ jQuery(
 			};
 			var btns = [ 'left', 'center', 'right', 'justify' ].map( function ( k ) {
 				var t = escapeHtml( advLabel( 'align' + k.charAt( 0 ).toUpperCase() + k.slice( 1 ) ) );
-				return '<button type="button" class="bf-adv-align-btn' + ( k === cur ? ' is-active' : '' ) + '" data-align="' + k + '" title="' + t + '" aria-label="' + t + '">' + icons[ k ] + '</button>';
+				return '<button type="button" class="sf-adv-align-btn' + ( k === cur ? ' is-active' : '' ) + '" data-align="' + k + '" title="' + t + '" aria-label="' + t + '">' + icons[ k ] + '</button>';
 			} ).join( '' );
 			return '<div class="shapeforms-setting-group shapeforms-adv-field" data-type="align" data-var="' + cssVar + '">' +
 				'<label>' + escapeHtml( label ) + '</label>' +
-				'<div class="bf-adv-align">' + btns + '</div>' +
+				'<div class="sf-adv-align">' + btns + '</div>' +
 			'</div>';
 		}
 
@@ -6602,10 +6602,10 @@ jQuery(
 		// full width forces 100% and ignores any max-width. When justify is active,
 		// disable the Max Width control so the relationship is clear; re-enable it
 		// for left/center/right. Runs on render and after every alignment change.
-		function bfSyncFormMaxWidthState() {
-			var av = $( '[data-var="--bf-form-align"] .bf-adv-align-btn.is-active' ).data( 'align' ) || '';
+		function sfSyncFormMaxWidthState() {
+			var av = $( '[data-var="--sf-form-align"] .sf-adv-align-btn.is-active' ).data( 'align' ) || '';
 			var disabled = ( 'justify' === av );
-			var $mw = $( '[data-var="--bf-form-max-width"]' );
+			var $mw = $( '[data-var="--sf-form-max-width"]' );
 			$mw.toggleClass( 'is-disabled', disabled );
 			$mw.find( 'input, select' ).prop( 'disabled', disabled );
 		}
@@ -6631,95 +6631,95 @@ jQuery(
 
 		// The full control catalog. Sections are appended after the legacy
 		// Design Theme / Field / Label / Button sections. Phases add sections here.
-		function bfStyleSchema() {
+		function sfStyleSchema() {
 			// Display order of the Style-tab sections: foundation (container, layout)
 			// → field anatomy (labels, inputs, placeholder) → field types (select,
 			// choice, star, file, terms) → structure (section break) → action (submit)
 			// → messages. Reorder by editing this id list; the definitions stay put.
-			var bfSectionOrder = [ 'container', 'layout', 'labels', 'placeholder', 'inputs', 'select', 'choice', 'file', 'terms', 'section', 'button', 'error', 'success' ];
-			var bfSections = [
+			var sfSectionOrder = [ 'container', 'layout', 'labels', 'placeholder', 'inputs', 'select', 'choice', 'file', 'terms', 'section', 'button', 'error', 'success' ];
+			var sfSections = [
 				{ id: 'container', title: advLabel( 'secContainer' ), controls: [
-					{ type: 'slider', var: '--bf-form-max-width', label: 'maxWidth', min: 0, max: 1400, units: [ 'px', '%' ] },
-						{ type: 'align', var: '--bf-form-align', label: 'alignment' },
-					{ type: 'dimension', var: '--bf-form-padding', label: 'padding' },
-					{ type: 'background', var: '--bf-form-bg', label: 'background' },
-					{ type: 'border', var: '--bf-form-border', label: 'border' },
-					{ type: 'dimension', var: '--bf-form-radius', label: 'borderRadius', units: [ 'px', '%' ] },
-					{ type: 'shadow', var: '--bf-form-shadow', label: 'boxShadow', states: [ [ '--bf-form-shadow', 'stateNormal' ], [ '--bf-form-shadow-hover', 'stateHover' ] ] }
+					{ type: 'slider', var: '--sf-form-max-width', label: 'maxWidth', min: 0, max: 1400, units: [ 'px', '%' ] },
+						{ type: 'align', var: '--sf-form-align', label: 'alignment' },
+					{ type: 'dimension', var: '--sf-form-padding', label: 'padding' },
+					{ type: 'background', var: '--sf-form-bg', label: 'background' },
+					{ type: 'border', var: '--sf-form-border', label: 'border' },
+					{ type: 'dimension', var: '--sf-form-radius', label: 'borderRadius', units: [ 'px', '%' ] },
+					{ type: 'shadow', var: '--sf-form-shadow', label: 'boxShadow', states: [ [ '--sf-form-shadow', 'stateNormal' ], [ '--sf-form-shadow-hover', 'stateHover' ] ] }
 				] },
 				{ id: 'layout', title: advLabel( 'secLayout' ), controls: [
-					{ type: 'slider', var: '--bf-row-gap', label: 'rowGap', min: 0, max: 100, units: [ 'px', 'em' ] },
-					{ type: 'slider', var: '--bf-col-gap', label: 'columnGap', min: 0, max: 80, units: [ 'px' ] },
-					{ type: 'dimension', var: '--bf-field-margin', label: 'fieldMargin' },
-					{ type: 'dimension', var: '--bf-input-margin', label: 'inputMargin' },
-						{ type: 'slider', var: '--bf-subfield-gap', label: 'subfieldGap', min: 0, max: 60, units: [ 'px', 'em' ] }
+					{ type: 'slider', var: '--sf-row-gap', label: 'rowGap', min: 0, max: 100, units: [ 'px', 'em' ] },
+					{ type: 'slider', var: '--sf-col-gap', label: 'columnGap', min: 0, max: 80, units: [ 'px' ] },
+					{ type: 'dimension', var: '--sf-field-margin', label: 'fieldMargin' },
+					{ type: 'dimension', var: '--sf-input-margin', label: 'inputMargin' },
+						{ type: 'slider', var: '--sf-subfield-gap', label: 'subfieldGap', min: 0, max: 60, units: [ 'px', 'em' ] }
 				] },
 				{ id: 'labels', title: advLabel( 'secLabels' ), controls: [
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'color', var: '--bf-label-color', label: 'labelColor' },
-							{ type: 'color', var: '--bf-sublabel-color', label: 'subLabelColor' }
+							{ type: 'color', var: '--sf-label-color', label: 'labelColor' },
+							{ type: 'color', var: '--sf-sublabel-color', label: 'subLabelColor' }
 						] },
 						{ key: 'focus', label: 'stateFocus', controls: [
-							{ type: 'color', var: '--bf-label-focus-color', label: 'labelColor' },
-							{ type: 'color', var: '--bf-sublabel-focus-color', label: 'subLabelColor' }
+							{ type: 'color', var: '--sf-label-focus-color', label: 'labelColor' },
+							{ type: 'color', var: '--sf-sublabel-focus-color', label: 'subLabelColor' }
 						] }
 					] },
-					{ type: 'typography', var: '--bf-label', label: 'typography' },
-					{ type: 'dimension', var: '--bf-label-margin', label: 'margin' },
-					{ type: 'color', var: '--bf-required-color', label: 'requiredColor' },
+					{ type: 'typography', var: '--sf-label', label: 'typography' },
+					{ type: 'dimension', var: '--sf-label-margin', label: 'margin' },
+					{ type: 'color', var: '--sf-required-color', label: 'requiredColor' },
 					{ type: 'heading', label: 'subLabel' },
-					{ type: 'typography', var: '--bf-sublabel', label: 'typography' }
+					{ type: 'typography', var: '--sf-sublabel', label: 'typography' }
 				] },
 				{ id: 'inputs', title: advLabel( 'secInputs' ), controls: [
-					{ type: 'slider', var: '--bf-field-height', label: 'height', min: 24, max: 90, units: [ 'px' ] },
-					{ type: 'slider', var: '--bf-textarea-height', label: 'textareaHeight', min: 40, max: 400, units: [ 'px' ] },
-					{ type: 'dimension', var: '--bf-field-padding', label: 'padding' },
-					{ type: 'typography', var: '--bf-field', label: 'typography' },
+					{ type: 'slider', var: '--sf-field-height', label: 'height', min: 24, max: 90, units: [ 'px' ] },
+					{ type: 'slider', var: '--sf-textarea-height', label: 'textareaHeight', min: 40, max: 400, units: [ 'px' ] },
+					{ type: 'dimension', var: '--sf-field-padding', label: 'padding' },
+					{ type: 'typography', var: '--sf-field', label: 'typography' },
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'background', var: '--bf-field-bg', label: 'background' },
-							{ type: 'color', var: '--bf-field-text', label: 'textColor' },
-							{ type: 'border', var: '--bf-field-border', colorVar: '--bf-field-border', label: 'border' },
-							{ type: 'shadow', var: '--bf-field-shadow', label: 'boxShadow' }
+							{ type: 'background', var: '--sf-field-bg', label: 'background' },
+							{ type: 'color', var: '--sf-field-text', label: 'textColor' },
+							{ type: 'border', var: '--sf-field-border', colorVar: '--sf-field-border', label: 'border' },
+							{ type: 'shadow', var: '--sf-field-shadow', label: 'boxShadow' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'background', var: '--bf-field-hover-bg', label: 'background' },
-							{ type: 'color', var: '--bf-field-hover-text', label: 'textColor' },
-							{ type: 'border', var: '--bf-field-hover-border', colorVar: '--bf-field-hover-border', label: 'border' },
-							{ type: 'shadow', var: '--bf-field-hover-shadow', label: 'boxShadow' }
+							{ type: 'background', var: '--sf-field-hover-bg', label: 'background' },
+							{ type: 'color', var: '--sf-field-hover-text', label: 'textColor' },
+							{ type: 'border', var: '--sf-field-hover-border', colorVar: '--sf-field-hover-border', label: 'border' },
+							{ type: 'shadow', var: '--sf-field-hover-shadow', label: 'boxShadow' }
 						] },
 						{ key: 'focus', label: 'stateFocus', controls: [
-							{ type: 'background', var: '--bf-field-focus-bg', label: 'background' },
-							{ type: 'color', var: '--bf-field-focus-text', label: 'textColor' },
-							{ type: 'border', var: '--bf-field-focus-border', colorVar: '--bf-field-focus-border', label: 'border' },
-							{ type: 'shadow', var: '--bf-field-focus-shadow', label: 'boxShadow' }
+							{ type: 'background', var: '--sf-field-focus-bg', label: 'background' },
+							{ type: 'color', var: '--sf-field-focus-text', label: 'textColor' },
+							{ type: 'border', var: '--sf-field-focus-border', colorVar: '--sf-field-focus-border', label: 'border' },
+							{ type: 'shadow', var: '--sf-field-focus-shadow', label: 'boxShadow' }
 						] }
 					] },
-					{ type: 'dimension', var: '--bf-field-radius', label: 'borderRadius', units: [ 'px', '%' ] }
+					{ type: 'dimension', var: '--sf-field-radius', label: 'borderRadius', units: [ 'px', '%' ] }
 				] },
 				{ id: 'button', title: advLabel( 'secButton' ), controls: [
-					{ type: 'switch', var: '--bf-btn-width', label: 'fullWidth', on: '100%' },
-					{ type: 'dimension', var: '--bf-button-padding', label: 'padding' },
-					{ type: 'typography', var: '--bf-btn', label: 'typography' },
+					{ type: 'switch', var: '--sf-btn-width', label: 'fullWidth', on: '100%' },
+					{ type: 'dimension', var: '--sf-button-padding', label: 'padding' },
+					{ type: 'typography', var: '--sf-btn', label: 'typography' },
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'background', var: '--bf-button-bg', label: 'background' },
-							{ type: 'color', var: '--bf-button-text', label: 'textColor' },
-							{ type: 'border', var: '--bf-button-border', colorVar: '--bf-button-border', label: 'border' },
-							{ type: 'shadow', var: '--bf-button-shadow', label: 'boxShadow' }
+							{ type: 'background', var: '--sf-button-bg', label: 'background' },
+							{ type: 'color', var: '--sf-button-text', label: 'textColor' },
+							{ type: 'border', var: '--sf-button-border', colorVar: '--sf-button-border', label: 'border' },
+							{ type: 'shadow', var: '--sf-button-shadow', label: 'boxShadow' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'background', var: '--bf-btn-hover-bg', label: 'background' },
-							{ type: 'color', var: '--bf-btn-hover-text', label: 'textColor' },
-							{ type: 'border', var: '--bf-btn-hover-border', colorVar: '--bf-btn-hover-border', label: 'border' },
-							{ type: 'shadow', var: '--bf-button-hover-shadow', label: 'boxShadow' }
+							{ type: 'background', var: '--sf-btn-hover-bg', label: 'background' },
+							{ type: 'color', var: '--sf-btn-hover-text', label: 'textColor' },
+							{ type: 'border', var: '--sf-btn-hover-border', colorVar: '--sf-btn-hover-border', label: 'border' },
+							{ type: 'shadow', var: '--sf-button-hover-shadow', label: 'boxShadow' }
 						] }
 					] },
-					{ type: 'dimension', var: '--bf-button-radius', label: 'borderRadius', units: [ 'px', '%' ] },
-					{ type: 'color', var: '--bf-btn-icon-color', label: 'iconColor' },
-					{ type: 'dimension', var: '--bf-btn-margin', label: 'buttonMargin' },
-					{ type: 'dimension', var: '--bf-actions-margin', label: 'containerMargin' }
+					{ type: 'dimension', var: '--sf-button-radius', label: 'borderRadius', units: [ 'px', '%' ] },
+					{ type: 'color', var: '--sf-btn-icon-color', label: 'iconColor' },
+					{ type: 'dimension', var: '--sf-btn-margin', label: 'buttonMargin' },
+					{ type: 'dimension', var: '--sf-actions-margin', label: 'containerMargin' }
 				] },
 				// Checkbox & Radio. The Style control at the top decides which half of
 				// this section is shown: the box treatment (Default) or the pill
@@ -6728,152 +6728,152 @@ jQuery(
 				// mode. `extraVars` still names BOTH sets so the section's reset
 				// clears whichever is currently hidden too — otherwise switching
 				// modes could resurrect values the user thought they had cleared.
-				{ id: 'choice', title: advLabel( 'secChoice' ), extraVars: bfChoiceAllVars(), controls: bfChoiceControls( true ) },
+				{ id: 'choice', title: advLabel( 'secChoice' ), extraVars: sfChoiceAllVars(), controls: sfChoiceControls( true ) },
 				{ id: 'terms', title: advLabel( 'secTerms' ), controls: [
-					{ type: 'color', var: '--bf-terms-color', label: 'textColor' },
+					{ type: 'color', var: '--sf-terms-color', label: 'textColor' },
 					{ type: 'stateTabs', label: 'linkColor', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'color', var: '--bf-terms-link', label: 'linkColor' }
+							{ type: 'color', var: '--sf-terms-link', label: 'linkColor' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'color', var: '--bf-terms-link-hover', label: 'linkColor' }
+							{ type: 'color', var: '--sf-terms-link-hover', label: 'linkColor' }
 						] }
 					] },
-					{ type: 'typography', var: '--bf-terms', label: 'typography' },
-					{ type: 'typography', var: '--bf-terms-copy', label: 'copyText' },
+					{ type: 'typography', var: '--sf-terms', label: 'typography' },
+					{ type: 'typography', var: '--sf-terms-copy', label: 'copyText' },
 					{ type: 'heading', label: 'secChoice' },
-					{ type: 'slider', var: '--bf-terms-box-size', label: 'size', min: 12, max: 32, units: [ 'px' ] },
+					{ type: 'slider', var: '--sf-terms-box-size', label: 'size', min: 12, max: 32, units: [ 'px' ] },
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'color', var: '--bf-terms-box-border', label: 'borderColor' },
-							{ type: 'background', var: '--bf-terms-box-bg', label: 'background' }
+							{ type: 'color', var: '--sf-terms-box-border', label: 'borderColor' },
+							{ type: 'background', var: '--sf-terms-box-bg', label: 'background' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'color', var: '--bf-terms-box-hover-border', label: 'borderColor' },
-							{ type: 'background', var: '--bf-terms-box-hover-bg', label: 'background' }
+							{ type: 'color', var: '--sf-terms-box-hover-border', label: 'borderColor' },
+							{ type: 'background', var: '--sf-terms-box-hover-bg', label: 'background' }
 						] },
 						{ key: 'checked', label: 'stateChecked', controls: [
-							{ type: 'color', var: '--bf-terms-box-checked', label: 'checkedColor' },
-							{ type: 'color', var: '--bf-terms-box-icon', label: 'iconColor' }
+							{ type: 'color', var: '--sf-terms-box-checked', label: 'checkedColor' },
+							{ type: 'color', var: '--sf-terms-box-icon', label: 'iconColor' }
 						] }
 					] },
-					{ type: 'slider', var: '--bf-terms-box-border-width', label: 'borderWidth', min: 1, max: 5, units: [ 'px' ] },
-					{ type: 'slider', var: '--bf-terms-box-radius', label: 'borderRadius', min: 0, max: 12, units: [ 'px' ] },
-					{ type: 'slider', var: '--bf-terms-gap', label: 'gap', min: 0, max: 30, units: [ 'px' ] },
-					{ type: 'dimension', var: '--bf-terms-margin', label: 'margin' }
+					{ type: 'slider', var: '--sf-terms-box-border-width', label: 'borderWidth', min: 1, max: 5, units: [ 'px' ] },
+					{ type: 'slider', var: '--sf-terms-box-radius', label: 'borderRadius', min: 0, max: 12, units: [ 'px' ] },
+					{ type: 'slider', var: '--sf-terms-gap', label: 'gap', min: 0, max: 30, units: [ 'px' ] },
+					{ type: 'dimension', var: '--sf-terms-margin', label: 'margin' }
 				] },
 				{ id: 'file', title: advLabel( 'secFile' ), controls: [
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'background', var: '--bf-file-btn-bg', label: 'background' },
-							{ type: 'color', var: '--bf-file-btn-text', label: 'textColor' }
+							{ type: 'background', var: '--sf-file-btn-bg', label: 'background' },
+							{ type: 'color', var: '--sf-file-btn-text', label: 'textColor' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'background', var: '--bf-file-btn-hover-bg', label: 'background' },
-							{ type: 'color', var: '--bf-file-btn-hover-text', label: 'textColor' }
+							{ type: 'background', var: '--sf-file-btn-hover-bg', label: 'background' },
+							{ type: 'color', var: '--sf-file-btn-hover-text', label: 'textColor' }
 						] }
 					] }
 				] },
 				{ id: 'section', title: advLabel( 'secSection' ), controls: [
-					{ type: 'dimension', var: '--bf-section-margin', label: 'margin' },
-					{ type: 'dimension', var: '--bf-section-padding', label: 'padding' },
-					{ type: 'border', var: '--bf-section-border', label: 'border' },
-					{ type: 'dimension', var: '--bf-section-radius', label: 'borderRadius', units: [ 'px', '%' ] },
+					{ type: 'dimension', var: '--sf-section-margin', label: 'margin' },
+					{ type: 'dimension', var: '--sf-section-padding', label: 'padding' },
+					{ type: 'border', var: '--sf-section-border', label: 'border' },
+					{ type: 'dimension', var: '--sf-section-radius', label: 'borderRadius', units: [ 'px', '%' ] },
 					{ type: 'heading', label: 'titleColor' },
-					{ type: 'color', var: '--bf-section-title-color', label: 'titleColor' },
-					{ type: 'typography', var: '--bf-section-title', label: 'typography' },
-					{ type: 'dimension', var: '--bf-section-title-margin', label: 'margin' },
+					{ type: 'color', var: '--sf-section-title-color', label: 'titleColor' },
+					{ type: 'typography', var: '--sf-section-title', label: 'typography' },
+					{ type: 'dimension', var: '--sf-section-title-margin', label: 'margin' },
 					{ type: 'heading', label: 'descColor' },
-					{ type: 'color', var: '--bf-section-desc-color', label: 'descColor' },
-					{ type: 'typography', var: '--bf-section-desc', label: 'typography' },
-					{ type: 'dimension', var: '--bf-section-desc-margin', label: 'margin' }
+					{ type: 'color', var: '--sf-section-desc-color', label: 'descColor' },
+					{ type: 'typography', var: '--sf-section-desc', label: 'typography' },
+					{ type: 'dimension', var: '--sf-section-desc-margin', label: 'margin' }
 				] },
 				{ id: 'select', title: advLabel( 'secSelect' ), controls: [
-					{ type: 'color', var: '--bf-select-ph', label: 'placeholderColor' },
-					{ type: 'color', var: '--bf-select-arrow', label: 'arrowColor' },
-					{ type: 'typography', var: '--bf-select', label: 'typography' },
-					{ type: 'dimension', var: '--bf-select-radius', label: 'borderRadius', units: [ 'px', '%' ] },
-					{ type: 'dimension', var: '--bf-select-padding', label: 'padding' },
+					{ type: 'color', var: '--sf-select-ph', label: 'placeholderColor' },
+					{ type: 'color', var: '--sf-select-arrow', label: 'arrowColor' },
+					{ type: 'typography', var: '--sf-select', label: 'typography' },
+					{ type: 'dimension', var: '--sf-select-radius', label: 'borderRadius', units: [ 'px', '%' ] },
+					{ type: 'dimension', var: '--sf-select-padding', label: 'padding' },
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'background', var: '--bf-select-bg', label: 'background' },
-							{ type: 'color', var: '--bf-select-text', label: 'textColor' },
-							{ type: 'border', var: '--bf-select-border', label: 'border' },
-							{ type: 'shadow', var: '--bf-select-shadow', label: 'boxShadow' }
+							{ type: 'background', var: '--sf-select-bg', label: 'background' },
+							{ type: 'color', var: '--sf-select-text', label: 'textColor' },
+							{ type: 'border', var: '--sf-select-border', label: 'border' },
+							{ type: 'shadow', var: '--sf-select-shadow', label: 'boxShadow' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'color', var: '--bf-select-hover-border', label: 'borderColor' }
+							{ type: 'color', var: '--sf-select-hover-border', label: 'borderColor' }
 						] },
 						{ key: 'focus', label: 'stateFocus', controls: [
-							{ type: 'color', var: '--bf-select-focus-border', label: 'borderColor' },
-							{ type: 'background', var: '--bf-select-focus-bg', label: 'background' },
-							{ type: 'color', var: '--bf-select-focus-ring', label: 'ringColor' }
+							{ type: 'color', var: '--sf-select-focus-border', label: 'borderColor' },
+							{ type: 'background', var: '--sf-select-focus-bg', label: 'background' },
+							{ type: 'color', var: '--sf-select-focus-ring', label: 'ringColor' }
 						] }
 					] },
 					{ type: 'heading', label: 'panelBg' },
-					{ type: 'background', var: '--bf-select-panel-bg', label: 'panelBg' },
-					{ type: 'color', var: '--bf-select-panel-border', label: 'panelBorder' },
-					{ type: 'dimension', var: '--bf-select-panel-radius', label: 'borderRadius', units: [ 'px', '%' ] },
-					{ type: 'shadow', var: '--bf-select-panel-shadow', label: 'boxShadow' },
+					{ type: 'background', var: '--sf-select-panel-bg', label: 'panelBg' },
+					{ type: 'color', var: '--sf-select-panel-border', label: 'panelBorder' },
+					{ type: 'dimension', var: '--sf-select-panel-radius', label: 'borderRadius', units: [ 'px', '%' ] },
+					{ type: 'shadow', var: '--sf-select-panel-shadow', label: 'boxShadow' },
 					{ type: 'heading', label: 'searchBox' },
-					{ type: 'background', var: '--bf-select-search-bg', label: 'searchBg' },
-					{ type: 'color', var: '--bf-select-search-text', label: 'searchText' },
-					{ type: 'color', var: '--bf-select-search-ph', label: 'searchPh' },
+					{ type: 'background', var: '--sf-select-search-bg', label: 'searchBg' },
+					{ type: 'color', var: '--sf-select-search-text', label: 'searchText' },
+					{ type: 'color', var: '--sf-select-search-ph', label: 'searchPh' },
 					{ type: 'heading', label: 'optionText' },
-					{ type: 'typography', var: '--bf-select-opt', label: 'typography' },
-					{ type: 'color', var: '--bf-select-check', label: 'accentColor' },
+					{ type: 'typography', var: '--sf-select-opt', label: 'typography' },
+					{ type: 'color', var: '--sf-select-check', label: 'accentColor' },
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'color', var: '--bf-select-opt-bg', label: 'background' },
-							{ type: 'color', var: '--bf-select-opt-color', label: 'textColor' }
+							{ type: 'color', var: '--sf-select-opt-bg', label: 'background' },
+							{ type: 'color', var: '--sf-select-opt-color', label: 'textColor' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'color', var: '--bf-select-opt-hover-bg', label: 'background' },
-							{ type: 'color', var: '--bf-select-opt-hover-color', label: 'textColor' }
+							{ type: 'color', var: '--sf-select-opt-hover-bg', label: 'background' },
+							{ type: 'color', var: '--sf-select-opt-hover-color', label: 'textColor' }
 						] },
 						{ key: 'selected', label: 'stateSelected', controls: [
-							{ type: 'color', var: '--bf-select-opt-active-bg', label: 'background' },
-							{ type: 'color', var: '--bf-select-opt-active-color', label: 'textColor' }
+							{ type: 'color', var: '--sf-select-opt-active-bg', label: 'background' },
+							{ type: 'color', var: '--sf-select-opt-active-color', label: 'textColor' }
 						] }
 					] }
 				] },
 				{ id: 'placeholder', title: advLabel( 'secPlaceholder' ), controls: [
-					{ type: 'color', var: '--bf-ph-color', label: 'placeholderColor' },
-					{ type: 'typography', var: '--bf-ph', label: 'typography' }
+					{ type: 'color', var: '--sf-ph-color', label: 'placeholderColor' },
+					{ type: 'typography', var: '--sf-ph', label: 'typography' }
 				] },
 				{ id: 'error', title: advLabel( 'secError' ), controls: [
-					{ type: 'color', var: '--bf-error-color', label: 'textColor' },
-					{ type: 'typography', var: '--bf-error', label: 'typography' },
+					{ type: 'color', var: '--sf-error-color', label: 'textColor' },
+					{ type: 'typography', var: '--sf-error', label: 'typography' },
 					{ type: 'heading', label: 'noticeBg' },
-					{ type: 'background', var: '--bf-msg-error-bg', label: 'noticeBg' },
-					{ type: 'color', var: '--bf-msg-error-text', label: 'noticeText' },
-					{ type: 'dimension', var: '--bf-msg-error-padding', label: 'padding' },
-						{ type: 'dimension', var: '--bf-msg-error-margin', label: 'margin' },
-					{ type: 'border', var: '--bf-msg-error-border', label: 'border' },
-					{ type: 'dimension', var: '--bf-msg-error-radius', label: 'borderRadius', units: [ 'px', '%' ] }
+					{ type: 'background', var: '--sf-msg-error-bg', label: 'noticeBg' },
+					{ type: 'color', var: '--sf-msg-error-text', label: 'noticeText' },
+					{ type: 'dimension', var: '--sf-msg-error-padding', label: 'padding' },
+						{ type: 'dimension', var: '--sf-msg-error-margin', label: 'margin' },
+					{ type: 'border', var: '--sf-msg-error-border', label: 'border' },
+					{ type: 'dimension', var: '--sf-msg-error-radius', label: 'borderRadius', units: [ 'px', '%' ] }
 				] },
 				{ id: 'success', title: advLabel( 'secSuccess' ), controls: [
-					{ type: 'background', var: '--bf-msg-success-bg', label: 'noticeBg' },
-					{ type: 'color', var: '--bf-msg-success-text', label: 'noticeText' },
-					{ type: 'typography', var: '--bf-msg-success', label: 'typography' },
-					{ type: 'dimension', var: '--bf-msg-success-padding', label: 'padding' },
-						{ type: 'dimension', var: '--bf-msg-success-margin', label: 'margin' },
-					{ type: 'border', var: '--bf-msg-success-border', label: 'border' },
-					{ type: 'dimension', var: '--bf-msg-success-radius', label: 'borderRadius', units: [ 'px', '%' ] },
-					{ type: 'shadow', var: '--bf-msg-success-shadow', label: 'boxShadow' }
+					{ type: 'background', var: '--sf-msg-success-bg', label: 'noticeBg' },
+					{ type: 'color', var: '--sf-msg-success-text', label: 'noticeText' },
+					{ type: 'typography', var: '--sf-msg-success', label: 'typography' },
+					{ type: 'dimension', var: '--sf-msg-success-padding', label: 'padding' },
+						{ type: 'dimension', var: '--sf-msg-success-margin', label: 'margin' },
+					{ type: 'border', var: '--sf-msg-success-border', label: 'border' },
+					{ type: 'dimension', var: '--sf-msg-success-radius', label: 'borderRadius', units: [ 'px', '%' ] },
+					{ type: 'shadow', var: '--sf-msg-success-shadow', label: 'boxShadow' }
 				] }
 			];
-			bfSections.sort( function ( a, b ) {
-				return bfSectionOrder.indexOf( a.id ) - bfSectionOrder.indexOf( b.id );
+			sfSections.sort( function ( a, b ) {
+				return sfSectionOrder.indexOf( a.id ) - sfSectionOrder.indexOf( b.id );
 			} );
-			return bfSections;
+			return sfSections;
 		}
 
-		// Every --bf-* var a section's controls write, expanded across composite types
+		// Every --sf-* var a section's controls write, expanded across composite types
 		// (border → -width/-style/-color, typography → -ff/-fs/…, shadow → each state).
 		// Every var the Checkbox & Radio section can write, in EITHER style mode.
 		//
-		// The section only renders one mode's controls at a time, so bfSectionVars()
+		// The section only renders one mode's controls at a time, so sfSectionVars()
 		// walking the visible controls would miss the other half. Reset and the
 		// "has anything to reset?" check both need the full set: a user who styled
 		// the buttons, switched back to Default and hit reset expects the button
@@ -6886,69 +6886,69 @@ jQuery(
 		// `withModeSwitch` is the Default/Button chooser, which is a form-level
 		// decision — a field overrides colours within the chosen treatment, it does
 		// not pick a different treatment of its own.
-		function bfChoiceControls( withModeSwitch, mode ) {
+		function sfChoiceControls( withModeSwitch, mode ) {
 			mode = mode || ( 'button' === state.formSettings.choice_style ? 'button' : 'default' );
 			return ( withModeSwitch ? [ { type: 'choiceStyle', label: 'choiceStyle' } ] : [] ).concat( [
-					{ type: 'color', var: '--bf-choice-color', label: 'labelColor' },
-					{ type: 'typography', var: '--bf-choice', label: 'typography' }
+					{ type: 'color', var: '--sf-choice-color', label: 'labelColor' },
+					{ type: 'typography', var: '--sf-choice', label: 'typography' }
 				].concat( 'button' === mode ? [
-					{ type: 'dimension', var: '--bf-choice-btn-padding', label: 'padding' },
-					{ type: 'dimension', var: '--bf-choice-btn-radius', label: 'borderRadius', units: [ 'px', '%' ] },
-					{ type: 'slider', var: '--bf-choice-btn-gap', label: 'spacing', min: 0, max: 40, units: [ 'px' ] },
-					{ type: 'border', var: '--bf-choice-btn-border', label: 'border' },
+					{ type: 'dimension', var: '--sf-choice-btn-padding', label: 'padding' },
+					{ type: 'dimension', var: '--sf-choice-btn-radius', label: 'borderRadius', units: [ 'px', '%' ] },
+					{ type: 'slider', var: '--sf-choice-btn-gap', label: 'spacing', min: 0, max: 40, units: [ 'px' ] },
+					{ type: 'border', var: '--sf-choice-btn-border', label: 'border' },
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'background', var: '--bf-choice-btn-bg', label: 'background' },
-							{ type: 'color', var: '--bf-choice-btn-text', label: 'textColor' }
+							{ type: 'background', var: '--sf-choice-btn-bg', label: 'background' },
+							{ type: 'color', var: '--sf-choice-btn-text', label: 'textColor' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'background', var: '--bf-choice-btn-hover-bg', label: 'background' },
-							{ type: 'color', var: '--bf-choice-btn-hover-text', label: 'textColor' },
-							{ type: 'color', var: '--bf-choice-btn-hover-border', label: 'borderColor' }
+							{ type: 'background', var: '--sf-choice-btn-hover-bg', label: 'background' },
+							{ type: 'color', var: '--sf-choice-btn-hover-text', label: 'textColor' },
+							{ type: 'color', var: '--sf-choice-btn-hover-border', label: 'borderColor' }
 						] },
 						{ key: 'selected', label: 'stateSelected', controls: [
-							{ type: 'background', var: '--bf-choice-btn-active-bg', label: 'background' },
-							{ type: 'color', var: '--bf-choice-btn-active-text', label: 'textColor' },
-							{ type: 'color', var: '--bf-choice-btn-active-border', label: 'borderColor' }
+							{ type: 'background', var: '--sf-choice-btn-active-bg', label: 'background' },
+							{ type: 'color', var: '--sf-choice-btn-active-text', label: 'textColor' },
+							{ type: 'color', var: '--sf-choice-btn-active-border', label: 'borderColor' }
 						] }
 					] }
 				] : [
-					{ type: 'slider', var: '--bf-choice-size', label: 'size', min: 12, max: 32, units: [ 'px' ] },
-					{ type: 'slider', var: '--bf-choice-gap', label: 'spacing', min: 0, max: 32, units: [ 'px' ] },
+					{ type: 'slider', var: '--sf-choice-size', label: 'size', min: 12, max: 32, units: [ 'px' ] },
+					{ type: 'slider', var: '--sf-choice-gap', label: 'spacing', min: 0, max: 32, units: [ 'px' ] },
 					{ type: 'stateTabs', label: 'states', states: [
 						{ key: 'normal', label: 'stateNormal', controls: [
-							{ type: 'color', var: '--bf-choice-border', label: 'borderColor' },
-							{ type: 'background', var: '--bf-choice-bg', label: 'background' }
+							{ type: 'color', var: '--sf-choice-border', label: 'borderColor' },
+							{ type: 'background', var: '--sf-choice-bg', label: 'background' }
 						] },
 						{ key: 'hover', label: 'stateHover', controls: [
-							{ type: 'color', var: '--bf-choice-hover-border', label: 'borderColor' },
-							{ type: 'background', var: '--bf-choice-hover-bg', label: 'background' }
+							{ type: 'color', var: '--sf-choice-hover-border', label: 'borderColor' },
+							{ type: 'background', var: '--sf-choice-hover-bg', label: 'background' }
 						] },
 						{ key: 'checked', label: 'stateChecked', controls: [
-							{ type: 'color', var: '--bf-choice-accent', label: 'accentColor' },
-							{ type: 'color', var: '--bf-choice-icon', label: 'iconColor' }
+							{ type: 'color', var: '--sf-choice-accent', label: 'accentColor' },
+							{ type: 'color', var: '--sf-choice-icon', label: 'iconColor' }
 						] }
 					] }
 				] ) );
 		}
 
-		function bfChoiceAllVars() {
+		function sfChoiceAllVars() {
 			return [
 				// Default (box) treatment.
-				'--bf-choice-size', '--bf-choice-gap',
-				'--bf-choice-border', '--bf-choice-bg',
-				'--bf-choice-hover-border', '--bf-choice-hover-bg',
-				'--bf-choice-accent', '--bf-choice-icon',
+				'--sf-choice-size', '--sf-choice-gap',
+				'--sf-choice-border', '--sf-choice-bg',
+				'--sf-choice-hover-border', '--sf-choice-hover-bg',
+				'--sf-choice-accent', '--sf-choice-icon',
 				// Button (pill) treatment.
-				'--bf-choice-btn-padding', '--bf-choice-btn-radius', '--bf-choice-btn-gap',
-				'--bf-choice-btn-border-width', '--bf-choice-btn-border-style', '--bf-choice-btn-border-color',
-				'--bf-choice-btn-bg', '--bf-choice-btn-text',
-				'--bf-choice-btn-hover-bg', '--bf-choice-btn-hover-text', '--bf-choice-btn-hover-border',
-				'--bf-choice-btn-active-bg', '--bf-choice-btn-active-text', '--bf-choice-btn-active-border'
+				'--sf-choice-btn-padding', '--sf-choice-btn-radius', '--sf-choice-btn-gap',
+				'--sf-choice-btn-border-width', '--sf-choice-btn-border-style', '--sf-choice-btn-border-color',
+				'--sf-choice-btn-bg', '--sf-choice-btn-text',
+				'--sf-choice-btn-hover-bg', '--sf-choice-btn-hover-text', '--sf-choice-btn-hover-border',
+				'--sf-choice-btn-active-bg', '--sf-choice-btn-active-text', '--sf-choice-btn-active-border'
 			];
 		}
 
-		function bfSectionVars( sec ) {
+		function sfSectionVars( sec ) {
 			var vars = [];
 			function expand( c ) {
 				if ( 'stateTabs' === c.type && c.states ) {
@@ -6973,7 +6973,7 @@ jQuery(
 			}
 			( sec.controls || [] ).forEach( expand );
 			// Vars a section owns but does not currently render a control for (see
-			// bfChoiceAllVars). Deduped so a var named in both places is cleared once.
+			// sfChoiceAllVars). Deduped so a var named in both places is cleared once.
 			( sec.extraVars || [] ).forEach( function ( v ) {
 				if ( -1 === vars.indexOf( v ) ) { vars.push( v ); }
 			} );
@@ -6984,8 +6984,8 @@ jQuery(
 		// Design Theme is entitled to reclaim.
 		//
 		// Why this exists: the colour fallback chain is
-		//   var(--bf-choice-accent, var(--bf-button-bg, var(--bf-focus-color, …)))
-		// and a Design Theme only writes position 2 (--bf-button-bg, via the legacy
+		//   var(--sf-choice-accent, var(--sf-button-bg, var(--sf-focus-color, …)))
+		// and a Design Theme only writes position 2 (--sf-button-bg, via the legacy
 		// button_background_color key). An explicit style-layer value in position 1
 		// therefore outranks the theme permanently, so switching themes appears to do
 		// nothing for that control. Clearing these lets the theme's value through.
@@ -6996,12 +6996,12 @@ jQuery(
 		//  - border -width / -style — only the colour half of a border control is taken.
 		//  - typography / slider / dimension / align / switch — not colours.
 		// Memoized: the schema and its labels are static for the life of the page, and
-		// this is walked on every colour edit via bfRefreshResetStates().
-		var bfThemeColorVarsCache = null;
-		function bfThemeColorVars() {
-			if ( bfThemeColorVarsCache ) { return bfThemeColorVarsCache; }
+		// this is walked on every colour edit via sfRefreshResetStates().
+		var sfThemeColorVarsCache = null;
+		function sfThemeColorVars() {
+			if ( sfThemeColorVarsCache ) { return sfThemeColorVarsCache; }
 			var out = [];
-			bfStyleSchema().forEach( function ( sec ) {
+			sfStyleSchema().forEach( function ( sec ) {
 				function expand( c ) {
 					if ( 'stateTabs' === c.type && c.states ) {
 						c.states.forEach( function ( s ) { ( s.controls || [] ).forEach( expand ); } );
@@ -7019,7 +7019,7 @@ jQuery(
 				}
 				( sec.controls || [] ).forEach( expand );
 			} );
-			bfThemeColorVarsCache = out;
+			sfThemeColorVarsCache = out;
 			return out;
 		}
 
@@ -7027,10 +7027,10 @@ jQuery(
 		// one) — a tablet-only override would otherwise silently survive a theme
 		// switch and reappear at that breakpoint. Deduped by var name so one entry
 		// is reported per colour regardless of how many breakpoints carry it.
-		function bfThemeColorConflicts() {
+		function sfThemeColorConflicts() {
 			var style = state.formSettings.style || {};
 			var seen = {}, out = [];
-			bfThemeColorVars().forEach( function ( v ) {
+			sfThemeColorVars().forEach( function ( v ) {
 				Object.keys( style ).forEach( function ( device ) {
 					var layer = style[ device ] || {};
 					var val = layer[ v.name ];
@@ -7044,9 +7044,9 @@ jQuery(
 
 		// Drop every colour override from all three device layers so the freshly
 		// applied theme is what actually renders.
-		function bfClearThemeColorOverrides() {
+		function sfClearThemeColorOverrides() {
 			var style = state.formSettings.style || {};
-			var names = bfThemeColorVars().map( function ( v ) { return v.name; } );
+			var names = sfThemeColorVars().map( function ( v ) { return v.name; } );
 			Object.keys( style ).forEach( function ( device ) {
 				var layer = style[ device ];
 				if ( ! layer ) { return; }
@@ -7056,7 +7056,7 @@ jQuery(
 
 		// True when the active device layer holds any non-empty value for this
 		// section's vars — i.e. there is something for its reset button to clear.
-		function bfSectionHasValues( sec ) {
+		function sfSectionHasValues( sec ) {
 			// Style: Button is a section value like any other even though it lives
 			// outside the style layer — without this the reset button stays greyed
 			// on a section that visibly has something to reset.
@@ -7064,7 +7064,7 @@ jQuery(
 				return true;
 			}
 			var layer = ( state.formSettings.style && state.formSettings.style[ state.activeDevice ] ) || {};
-			return bfSectionVars( sec ).some( function ( v ) {
+			return sfSectionVars( sec ).some( function ( v ) {
 				return typeof layer[ v ] === 'string' && '' !== layer[ v ];
 			} );
 		}
@@ -7072,9 +7072,9 @@ jQuery(
 		// Enable a section's reset button only when it has something to reset;
 		// otherwise show it greyed + non-clickable. Covers every schema section plus
 		// the Design Theme card (changed = a theme other than the default is active).
-		function bfRefreshResetStates() {
-			bfStyleSchema().forEach( function ( sec ) {
-				var has = bfSectionHasValues( sec );
+		function sfRefreshResetStates() {
+			sfStyleSchema().forEach( function ( sec ) {
+				var has = sfSectionHasValues( sec );
 				$( '.shapeforms-style-section__reset[data-reset-section="' + sec.id + '"]' )
 					.toggleClass( 'is-disabled', ! has )
 					.prop( 'disabled', ! has )
@@ -7084,7 +7084,7 @@ jQuery(
 			// overrides are currently outranking the theme — otherwise a form sitting
 			// on Default Blue with stale overrides would have no way to reclaim them.
 			var themeChanged = ( !! state.formSettings.design_theme && 'default-blue' !== state.formSettings.design_theme ) ||
-				bfThemeColorConflicts().length > 0;
+				sfThemeColorConflicts().length > 0;
 			$( '.shapeforms-theme-reset' )
 				.toggleClass( 'is-disabled', ! themeChanged )
 				.prop( 'disabled', ! themeChanged )
@@ -7097,7 +7097,7 @@ jQuery(
 		// state-specific and confused users). Headings start a new segment, so
 		// sub-grouped sections (Select's panel/options groups, Terms' link vs
 		// checkbox groups) keep their internal structure.
-		function bfOrderControls( controls ) {
+		function sfOrderControls( controls ) {
 			var out = [], seg = [];
 			function flush() {
 				var rest = [], tabs = [];
@@ -7116,9 +7116,9 @@ jQuery(
 		function renderAdvancedStyleSections() {
 			var html = '';
 			var resetSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>';
-			bfStyleSchema().forEach( function ( sec ) {
+			sfStyleSchema().forEach( function ( sec ) {
 				var body = '';
-				bfOrderControls( sec.controls ).forEach( function ( c ) { body += advControl( c ); } );
+				sfOrderControls( sec.controls ).forEach( function ( c ) { body += advControl( c ); } );
 				var rLabel = escapeHtml( advLabel( 'resetSection' ) );
 				html += '<div class="shapeforms-style-section" data-adv-section="' + sec.id + '">' +
 					'<div class="shapeforms-style-section__head"><h3>' + escapeHtml( sec.title ) + '</h3>' +
@@ -7145,47 +7145,47 @@ jQuery(
 		// keeps the section open, the panel scrolled where it was, and every other
 		// section untouched. The schema is re-read by id, so a caller that has already
 		// changed the setting gets the new control set.
-		function bfRerenderStyleSection( sectionId ) {
+		function sfRerenderStyleSection( sectionId ) {
 			var sec = null;
-			bfStyleSchema().forEach( function ( s ) { if ( s.id === sectionId ) { sec = s; } } );
+			sfStyleSchema().forEach( function ( s ) { if ( s.id === sectionId ) { sec = s; } } );
 			if ( ! sec ) { return; }
 
 			var $grid = $( '#shapeforms-form-styling-panel [data-adv-section="' + sectionId + '"] .shapeforms-adv-grid' ).first();
 			if ( ! $grid.length ) { return; }
 
 			var body = '';
-			bfOrderControls( sec.controls ).forEach( function ( c ) { body += advControl( c ); } );
+			sfOrderControls( sec.controls ).forEach( function ( c ) { body += advControl( c ); } );
 			$grid.html( body );
 		}
 
 		// Render a live, read-only mirror of the form on the Style tab so styling
 		// changes preview instantly. Reuses the canvas field structure
 		// (.shapeforms-canvas ancestor + .shapeforms-canvas-field > -field-body) so the
-		// same --bf-* variable styling applies, minus the editing chrome.
+		// same --sf-* variable styling applies, minus the editing chrome.
 		// Sample state previews appended below the form: messages, an open dropdown and a
 		// file button only appear on submit / interaction, so they can't render from the
-		// live form alone — these labelled samples let their --bf-* styles preview too.
-		function bfPreviewStatesMarkup() {
+		// live form alone — these labelled samples let their --sf-* styles preview too.
+		function sfPreviewStatesMarkup() {
 			var chk = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
 			var caret = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 			return '<div class="shapeforms-preview-states" aria-hidden="true">' +
 				'<div class="shapeforms-preview-states__cap">' + escapeHtml( advLabel( 'previewStates' ) ) + '</div>' +
 				'<div class="shapeforms-lite-form__message is-success is-visible">' + escapeHtml( advLabel( 'sampleSuccess' ) ) + '</div>' +
 				'<div class="shapeforms-lite-form__message is-error is-visible">' + escapeHtml( advLabel( 'sampleError' ) ) + '</div>' +
-				'<div class="shapeforms-preview-states__field bf-state-invalid">' +
+				'<div class="shapeforms-preview-states__field sf-state-invalid">' +
 					'<label>' + escapeHtml( advLabel( 'sampleFieldLabel' ) ) + '</label>' +
 					'<input type="text" value="' + escapeHtml( advLabel( 'sampleValue' ) ) + '" readonly>' +
 					'<div class="shapeforms-lite-form__field-error">' + escapeHtml( advLabel( 'sampleRequired' ) ) + '</div>' +
 				'</div>' +
 				'<div class="shapeforms-preview-states__field">' +
 					'<label>' + escapeHtml( advLabel( 'sampleDropdown' ) ) + '</label>' +
-					'<div class="bf-select is-open">' +
-						'<div class="bf-select__trigger"><span class="bf-select__value">' + escapeHtml( advLabel( 'optionSelected' ) ) + '</span><span class="bf-select__arrow">' + caret + '</span></div>' +
-						'<div class="bf-select__panel">' +
-							'<div class="bf-select__search-wrap"><input class="bf-select__panel-search" type="text" placeholder="' + escapeHtml( advLabel( 'sampleSearch' ) ) + '" readonly></div>' +
-							'<div class="bf-select__list">' +
-								'<div class="bf-select__option is-active"><span class="bf-select__check">' + chk + '</span><span class="bf-select__option-text">' + escapeHtml( advLabel( 'optionSelected' ) ) + '</span></div>' +
-								'<div class="bf-select__option"><span class="bf-select__check"></span><span class="bf-select__option-text">' + escapeHtml( advLabel( 'optionAnother' ) ) + '</span></div>' +
+					'<div class="sf-select is-open">' +
+						'<div class="sf-select__trigger"><span class="sf-select__value">' + escapeHtml( advLabel( 'optionSelected' ) ) + '</span><span class="sf-select__arrow">' + caret + '</span></div>' +
+						'<div class="sf-select__panel">' +
+							'<div class="sf-select__search-wrap"><input class="sf-select__panel-search" type="text" placeholder="' + escapeHtml( advLabel( 'sampleSearch' ) ) + '" readonly></div>' +
+							'<div class="sf-select__list">' +
+								'<div class="sf-select__option is-active"><span class="sf-select__check">' + chk + '</span><span class="sf-select__option-text">' + escapeHtml( advLabel( 'optionSelected' ) ) + '</span></div>' +
+								'<div class="sf-select__option"><span class="sf-select__check"></span><span class="sf-select__option-text">' + escapeHtml( advLabel( 'optionAnother' ) ) + '</span></div>' +
 							'</div>' +
 						'</div>' +
 					'</div>' +
@@ -7549,7 +7549,7 @@ jQuery(
 			}
 
 			markup += '</div>';
-			markup += bfPreviewStatesMarkup();
+			markup += sfPreviewStatesMarkup();
 			$canvas.html( markup );
 		}
 
@@ -7711,7 +7711,7 @@ jQuery(
 		// keys); the live on/off state comes from shapeformsLiteBuilder.proModules (set
 		// by the Pro add-on). Returns [] when nothing is missing — so the notice shows
 		// only while a required module is off and disappears once it is re-enabled.
-		function bfTemplateMissingModules( tpl ) {
+		function sfTemplateMissingModules( tpl ) {
 			var req  = ( tpl && Array.isArray( tpl.requires_modules ) ) ? tpl.requires_modules : [];
 			if ( ! req.length ) return [];
 			var mods = ( shapeformsLiteBuilder.proModules && typeof shapeformsLiteBuilder.proModules === 'object' )
@@ -7899,7 +7899,7 @@ jQuery(
 			$( '#shapeforms-template-list' ).html( listMarkup );
 			$( '#shapeforms-template-preview-canvas' ).html( previewMarkup );
 			applyPreviewStyleBlock();
-			var missingModules = bfTemplateMissingModules( selectedTemplate );
+			var missingModules = sfTemplateMissingModules( selectedTemplate );
 			var moduleNotice   = '';
 			if ( missingModules.length ) {
 				var noticeText = ( shapeformsLiteBuilder.labels.templateNeedsModule || 'This template uses %s, which is currently disabled. Enable it in Settings for the form to work fully.' )
@@ -8130,7 +8130,7 @@ jQuery(
 			bindCanvasDragState();
 
 			if ( document.getElementById( 'shapeforms-canvas-rows' ) ) {
-				Sortable.create(
+				shapeformsSortable.create(
 					document.getElementById( 'shapeforms-canvas-rows' ),
 					{
 						group: {
@@ -8150,7 +8150,7 @@ jQuery(
 			// chips are inert adverts, so it is excluded here — never a drag source.
 			$( '.shapeforms-library-grid' ).not( '.shapeforms-library-grid--locked' ).each(
 				function () {
-					Sortable.create(
+					shapeformsSortable.create(
 						this,
 						{
 							group: {
@@ -8171,7 +8171,7 @@ jQuery(
 
 			$( '.shapeforms-column-fields' ).each(
 				function () {
-					Sortable.create(
+					shapeformsSortable.create(
 						this,
 						{
 							group: {
@@ -8235,7 +8235,7 @@ jQuery(
 					return;
 				}
 				options.push( val );
-				icons.push( bfTriggerIcon( $row.find( '[data-bf-opticon]' ) ) );
+				icons.push( sfTriggerIcon( $row.find( '[data-sf-opticon]' ) ) );
 			} );
 
 			while ( icons.length && '' === icons[ icons.length - 1 ] ) {
@@ -8274,7 +8274,7 @@ jQuery(
 		function setupOptionsSortable() {
 			var el = document.getElementById( 'shapeforms-options-repeater' );
 			if ( ! el ) return;
-			Sortable.create( el, {
+			shapeformsSortable.create( el, {
 				draggable: '.shapeforms-options-repeater__item',
 				handle: '.shapeforms-options-repeater__drag',
 				onEnd: function () {
@@ -8286,7 +8286,7 @@ jQuery(
 		function setupAddressSortable() {
 			var el = document.getElementById( 'shapeforms-addr-list' );
 			if ( ! el ) return;
-			Sortable.create( el, {
+			shapeformsSortable.create( el, {
 				draggable: '.shapeforms-addr-item',
 				handle: '.shapeforms-addr-item__drag',
 				onEnd: function () {
@@ -8320,7 +8320,7 @@ jQuery(
 			e.preventDefault();
 			e.stopPropagation();
 			if ( $( this ).is( '.is-disabled, :disabled' ) ) { return; }
-			bfApplyThemeWithConflictCheck( 'default-blue' );
+			sfApplyThemeWithConflictCheck( 'default-blue' );
 		} );
 
 		$( document ).on( 'click', '.shapeforms-style-section__reset', function ( e ) {
@@ -8328,30 +8328,30 @@ jQuery(
 			e.stopPropagation();
 			var $btn = $( this ), secId = $btn.attr( 'data-reset-section' ), sec = null;
 			if ( $btn.is( '.is-disabled, :disabled' ) ) { return; }
-			bfStyleSchema().forEach( function ( s ) { if ( s.id === secId ) { sec = s; } } );
+			sfStyleSchema().forEach( function ( s ) { if ( s.id === secId ) { sec = s; } } );
 			if ( ! sec ) { return; }
 			var layer = state.formSettings.style && state.formSettings.style[ state.activeDevice || 'desktop' ];
-			if ( layer ) { bfSectionVars( sec ).forEach( function ( v ) { delete layer[ v ]; } ); }
+			if ( layer ) { sfSectionVars( sec ).forEach( function ( v ) { delete layer[ v ]; } ); }
 			// Checkbox & Radio carries one non-var value. Resetting it changes which
 			// controls the section offers, so the grid is rebuilt from the schema rather
-			// than left showing the Button controls — bfRerenderStyleSection() re-reads
+			// than left showing the Button controls — sfRerenderStyleSection() re-reads
 			// the schema by id, since `sec` was captured before the reset. The canvas
 			// also re-renders here, as the field markup itself carries the modifier.
 			if ( 'choice' === sec.id && 'button' === state.formSettings.choice_style ) {
 				state.formSettings.choice_style = 'default';
 				markDirty();
-				bfRerenderStyleSection( 'choice' );
+				sfRerenderStyleSection( 'choice' );
 				renderStylePreview();
 				renderCanvas();
-				bfRefreshResetStates();
+				sfRefreshResetStates();
 				return;
 			}
 			var body = '';
-			bfOrderControls( sec.controls ).forEach( function ( c ) { body += advControl( c ); } );
+			sfOrderControls( sec.controls ).forEach( function ( c ) { body += advControl( c ); } );
 			$btn.closest( '.shapeforms-style-section' ).find( '.shapeforms-adv-grid' ).html( body );
 			applyPreviewStyleBlock();
-			bfRefreshResetStates();
-			bfSyncFormMaxWidthState();
+			sfRefreshResetStates();
+			sfSyncFormMaxWidthState();
 		} );
 
 		// Live-preview device switcher. Sets the active breakpoint, frames the preview
@@ -8377,12 +8377,12 @@ jQuery(
 
 		// ---- Advanced style controls: recompute a field's CSS var(s) from its inputs ----
 		function recomputeAdvField( $field ) {
-			var bfPrevScope = bfStyleScope;
-			bfStyleScope = bfScopeForEl( $field );
+			var sfPrevScope = sfStyleScope;
+			sfStyleScope = sfScopeForEl( $field );
 			try {
 				recomputeAdvFieldInner( $field );
 			} finally {
-				bfStyleScope = bfPrevScope;
+				sfStyleScope = sfPrevScope;
 			}
 		}
 
@@ -8394,67 +8394,67 @@ jQuery(
 			var px = function ( v ) { return ( '' === v || null == v ) ? 0 : parseFloat( v ); };
 
 			if ( 'color' === type ) {
-				out[ cssVar ] = bfReadColorField( $field.find( '.shapeforms-color-field' ).first() );
+				out[ cssVar ] = sfReadColorField( $field.find( '.shapeforms-color-field' ).first() );
 			} else if ( 'slider' === type ) {
-				var n = $field.find( '.bf-adv-num' ).val();
-				var u = $field.find( '.bf-adv-unit' ).length ? $field.find( '.bf-adv-unit' ).val() : ( $field.find( 'span[data-unit]' ).data( 'unit' ) || 'px' );
+				var n = $field.find( '.sf-adv-num' ).val();
+				var u = $field.find( '.sf-adv-unit' ).length ? $field.find( '.sf-adv-unit' ).val() : ( $field.find( 'span[data-unit]' ).data( 'unit' ) || 'px' );
 				out[ cssVar ] = ( '' === n ) ? '' : ( parseFloat( n ) + u );
 			} else if ( 'dimension' === type ) {
-				var du = $field.find( '.bf-adv-dim-unit' ).val() || 'px';
-				var vals = $field.find( '.bf-adv-dim' ).map( function () { return $( this ).val(); } ).get();
+				var du = $field.find( '.sf-adv-dim-unit' ).val() || 'px';
+				var vals = $field.find( '.sf-adv-dim' ).map( function () { return $( this ).val(); } ).get();
 				var anySet = vals.some( function ( x ) { return '' !== x; } );
 				out[ cssVar ] = anySet ? vals.map( function ( x ) { return px( x ) + du; } ).join( ' ' ) : '';
 			} else if ( 'border' === type ) {
 				var colorVar = $field.data( 'colorvar' ) || ( cssVar + '-color' );
-				var bw = $field.find( '.bf-adv-bw' ).val();
+				var bw = $field.find( '.sf-adv-bw' ).val();
 				out[ cssVar + '-width' ] = ( '' === bw ) ? '' : ( parseFloat( bw ) + 'px' );
-				var bs = $field.find( '.bf-adv-bs' ).val() || '';
+				var bs = $field.find( '.sf-adv-bs' ).val() || '';
 				// A width with no explicit style would otherwise resolve to `none` (button)
 				// and render nothing — default to `solid` so setting a width is visible.
 				if ( ! bs && '' !== bw && parseFloat( bw ) > 0 ) { bs = 'solid'; }
 				out[ cssVar + '-style' ] = bs;
-				out[ colorVar ] = bfReadColorField( $field.find( '.bf-adv-bc' ).closest( '.shapeforms-color-field' ) );
+				out[ colorVar ] = sfReadColorField( $field.find( '.sf-adv-bc' ).closest( '.shapeforms-color-field' ) );
 			} else if ( 'typography' === type ) {
-				var ffKey = $field.find( '.bf-adv-ff' ).val();
-				out[ cssVar + '-ff' ] = ( ffKey && BF_FONT_STACKS[ ffKey ] ) ? BF_FONT_STACKS[ ffKey ] : '';
-				var fsv = $field.find( '.bf-adv-fs' ).val();
+				var ffKey = $field.find( '.sf-adv-ff' ).val();
+				out[ cssVar + '-ff' ] = ( ffKey && SF_FONT_STACKS[ ffKey ] ) ? SF_FONT_STACKS[ ffKey ] : '';
+				var fsv = $field.find( '.sf-adv-fs' ).val();
 				out[ cssVar + '-fs' ] = ( '' === fsv ) ? '' : ( parseFloat( fsv ) + 'px' );
-				out[ cssVar + '-fw' ] = $field.find( '.bf-adv-fw' ).val() || '';
-				var lhv = $field.find( '.bf-adv-lh' ).val();
+				out[ cssVar + '-fw' ] = $field.find( '.sf-adv-fw' ).val() || '';
+				var lhv = $field.find( '.sf-adv-lh' ).val();
 				out[ cssVar + '-lh' ] = ( '' === lhv ) ? '' : ( parseFloat( lhv ) + 'px' );
-				var lsv = $field.find( '.bf-adv-ls' ).val();
+				var lsv = $field.find( '.sf-adv-ls' ).val();
 				out[ cssVar + '-ls' ] = ( '' === lsv ) ? '' : ( parseFloat( lsv ) + 'px' );
-				out[ cssVar + '-tt' ] = $field.find( '.bf-adv-tt' ).val() || '';
+				out[ cssVar + '-tt' ] = $field.find( '.sf-adv-tt' ).val() || '';
 			} else if ( 'shadow' === type ) {
-				var sx = $field.find( '.bf-adv-sx' ).val(), sy = $field.find( '.bf-adv-sy' ).val(),
-					sb = $field.find( '.bf-adv-sblur' ).val(), ss = $field.find( '.bf-adv-sspread' ).val();
-				var sc = bfReadColorField( $field.find( '.bf-adv-sc' ).closest( '.shapeforms-color-field' ) );
+				var sx = $field.find( '.sf-adv-sx' ).val(), sy = $field.find( '.sf-adv-sy' ).val(),
+					sb = $field.find( '.sf-adv-sblur' ).val(), ss = $field.find( '.sf-adv-sspread' ).val();
+				var sc = sfReadColorField( $field.find( '.sf-adv-sc' ).closest( '.shapeforms-color-field' ) );
 				var anyNum = ( '' !== sx || '' !== sy || '' !== sb || '' !== ss );
 				if ( ! sc || ! anyNum ) {
 					out[ cssVar ] = '';
 				} else {
-					out[ cssVar ] = ( $field.find( '.bf-adv-inset' ).prop( 'checked' ) ? 'inset ' : '' ) +
+					out[ cssVar ] = ( $field.find( '.sf-adv-inset' ).prop( 'checked' ) ? 'inset ' : '' ) +
 						px( sx ) + 'px ' + px( sy ) + 'px ' + px( sb ) + 'px ' + px( ss ) + 'px ' + sc;
 				}
 			} else if ( 'background' === type ) {
-				if ( $field.find( '.bf-adv-bgtype[data-bg="gradient"]' ).hasClass( 'is-active' ) ) {
-					var c1 = bfReadColorField( $field.find( '.bf-adv-bg-c1' ).closest( '.shapeforms-color-field' ) );
-					var c2 = bfReadColorField( $field.find( '.bf-adv-bg-c2' ).closest( '.shapeforms-color-field' ) );
-					var ang = parseInt( $field.find( '.bf-adv-bg-angle' ).val(), 10 );
+				if ( $field.find( '.sf-adv-bgtype[data-bg="gradient"]' ).hasClass( 'is-active' ) ) {
+					var c1 = sfReadColorField( $field.find( '.sf-adv-bg-c1' ).closest( '.shapeforms-color-field' ) );
+					var c2 = sfReadColorField( $field.find( '.sf-adv-bg-c2' ).closest( '.shapeforms-color-field' ) );
+					var ang = parseInt( $field.find( '.sf-adv-bg-angle' ).val(), 10 );
 					if ( isNaN( ang ) ) { ang = 135; }
 					out[ cssVar ] = ( c1 && c2 )
 						? ( 'linear-gradient(' + ang + 'deg, ' + c1 + ' 0%, ' + c2 + ' 100%)' ) : '';
 				} else {
-					out[ cssVar ] = bfReadColorField( $field.find( '.bf-adv-bg-c' ).closest( '.shapeforms-color-field' ) );
+					out[ cssVar ] = sfReadColorField( $field.find( '.sf-adv-bg-c' ).closest( '.shapeforms-color-field' ) );
 				}
 			} else if ( 'select' === type ) {
-				out[ cssVar ] = $field.find( '.bf-adv-select' ).val() || '';
+				out[ cssVar ] = $field.find( '.sf-adv-select' ).val() || '';
 			} else if ( 'switch' === type ) {
-				out[ cssVar ] = $field.find( '.bf-adv-toggle' ).prop( 'checked' ) ? ( String( $field.data( 'on' ) ) || '1' ) : '';
+				out[ cssVar ] = $field.find( '.sf-adv-toggle' ).prop( 'checked' ) ? ( String( $field.data( 'on' ) ) || '1' ) : '';
 			} else if ( 'align' === type ) {
 				// Keep the keyword (for state restore) + derive margin-left/right and a
 				// max-width override (full width = "justify") onto <base>-ml/-mr/-mw.
-				var av = $field.find( '.bf-adv-align-btn.is-active' ).data( 'align' ) || '';
+				var av = $field.find( '.sf-adv-align-btn.is-active' ).data( 'align' ) || '';
 				var base = cssVar.replace( /-align$/, '' );
 				var amap = { left: [ '0', 'auto', '' ], center: [ 'auto', 'auto', '' ], right: [ 'auto', '0', '' ], justify: [ '0', '0', '100%' ] };
 				var a = amap[ av ] || [ '', '', '' ];
@@ -8470,119 +8470,119 @@ jQuery(
 		// Checkbox & Radio → Style. Swaps the treatment, then re-renders the Style
 		// panel because the section's other controls differ per mode, and the canvas
 		// because the modifier class is emitted by renderInputPreview().
-		$( document ).on( 'click', '.bf-adv-choice-style-btn', function () {
+		$( document ).on( 'click', '.sf-adv-choice-style-btn', function () {
 			var next = $( this ).data( 'choice-style' ) === 'button' ? 'button' : 'default';
 			if ( next === state.formSettings.choice_style ) {
 				return;
 			}
 			state.formSettings.choice_style = next;
 			markDirty();
-			// Swap only this section's controls — see bfRerenderStyleSection().
-			bfRerenderStyleSection( 'choice' );
+			// Swap only this section's controls — see sfRerenderStyleSection().
+			sfRerenderStyleSection( 'choice' );
 			renderStylePreview();
 			renderCanvas();
-			bfRefreshResetStates();
+			sfRefreshResetStates();
 		} );
 
 		// Alignment segmented control → activate the clicked button, recompute.
-		$( document ).on( 'click', '.bf-adv-align-btn', function () {
+		$( document ).on( 'click', '.sf-adv-align-btn', function () {
 			var $btn = $( this );
-			$btn.closest( '.bf-adv-align' ).find( '.bf-adv-align-btn' ).removeClass( 'is-active' );
+			$btn.closest( '.sf-adv-align' ).find( '.sf-adv-align-btn' ).removeClass( 'is-active' );
 			$btn.addClass( 'is-active' );
 			recomputeAdvField( $btn.closest( '.shapeforms-adv-field' ) );
-			bfSyncFormMaxWidthState();
+			sfSyncFormMaxWidthState();
 		} );
 
 		// Color picker → sync hex text + swatch, then recompute owning field.
-		$( document ).on( 'input', '.shapeforms-adv-field .bf-adv-colorpick', function () {
+		$( document ).on( 'input', '.shapeforms-adv-field .sf-adv-colorpick', function () {
 			var v = $( this ).val();
 			var $cf = $( this ).closest( '.shapeforms-color-field' );
-			$cf.find( '.bf-adv-hex' ).val( v );
-			bfSyncColorSwatch( $cf );
+			$cf.find( '.sf-adv-hex' ).val( v );
+			sfSyncColorSwatch( $cf );
 			recomputeAdvField( $( this ).closest( '.shapeforms-adv-field' ) );
 		} );
 
 		// Opacity (alpha) range slider → live % readout, swatch overlay, recompute → rgba().
-		$( document ).on( 'input', '.shapeforms-adv-field .bf-adv-opacity', function () {
+		$( document ).on( 'input', '.shapeforms-adv-field .sf-adv-opacity', function () {
 			var $cf = $( this ).closest( '.shapeforms-color-field' );
-			$cf.find( '.bf-adv-op-val' ).text( ( $( this ).val() || '0' ) + '%' );
-			bfSyncColorSwatch( $cf );
+			$cf.find( '.sf-adv-op-val' ).text( ( $( this ).val() || '0' ) + '%' );
+			sfSyncColorSwatch( $cf );
 			recomputeAdvField( $( this ).closest( '.shapeforms-adv-field' ) );
 		} );
 
 		// Reset a colour field back to "unset" — clears the hex + opacity so the
-		// underlying --bf-* var is dropped (advStyleSetVars deletes empty values),
+		// underlying --sf-* var is dropped (advStyleSetVars deletes empty values),
 		// i.e. the colour behaves exactly as if the user never touched it.
-		$( document ).on( 'click', '.shapeforms-adv-field .bf-adv-color-reset', function ( e ) {
+		$( document ).on( 'click', '.shapeforms-adv-field .sf-adv-color-reset', function ( e ) {
 			e.preventDefault();
 			var $cf = $( this ).closest( '.shapeforms-color-field' );
-			$cf.find( '.bf-adv-hex' ).val( '' );
-			$cf.find( '.bf-adv-colorpick' ).val( '#000000' );
-			$cf.find( '.bf-adv-opacity' ).val( 100 );
-			$cf.find( '.bf-adv-op-val' ).text( '100%' );
-			bfSyncColorSwatch( $cf );
+			$cf.find( '.sf-adv-hex' ).val( '' );
+			$cf.find( '.sf-adv-colorpick' ).val( '#000000' );
+			$cf.find( '.sf-adv-opacity' ).val( 100 );
+			$cf.find( '.sf-adv-op-val' ).text( '100%' );
+			sfSyncColorSwatch( $cf );
 			recomputeAdvField( $( this ).closest( '.shapeforms-adv-field' ) );
 		} );
 
 		// Any other advanced input/select/checkbox change.
-		$( document ).on( 'input change', '.shapeforms-adv-field .bf-adv-input', function () {
+		$( document ).on( 'input change', '.shapeforms-adv-field .sf-adv-input', function () {
 			var $el = $( this );
-			if ( $el.hasClass( 'bf-adv-hex' ) ) {
+			if ( $el.hasClass( 'sf-adv-hex' ) ) {
 				var hv = ( $el.val() || '' ).trim();
 				var $cf = $el.closest( '.shapeforms-color-field' );
-				if ( BF_HEX6.test( hv ) ) {
-					$cf.find( '.bf-adv-colorpick' ).val( hv );
+				if ( SF_HEX6.test( hv ) ) {
+					$cf.find( '.sf-adv-colorpick' ).val( hv );
 				}
-				bfSyncColorSwatch( $cf );
+				sfSyncColorSwatch( $cf );
 			}
-			if ( $el.hasClass( 'bf-adv-dim' ) && $el.closest( '.shapeforms-adv-field' ).hasClass( 'is-linked' ) ) {
-				$el.closest( '.shapeforms-adv-field' ).find( '.bf-adv-dim' ).val( $el.val() );
+			if ( $el.hasClass( 'sf-adv-dim' ) && $el.closest( '.shapeforms-adv-field' ).hasClass( 'is-linked' ) ) {
+				$el.closest( '.shapeforms-adv-field' ).find( '.sf-adv-dim' ).val( $el.val() );
 			}
 			recomputeAdvField( $el.closest( '.shapeforms-adv-field' ) );
 		} );
 
 		// Dimension link toggle.
-		$( document ).on( 'click', '.bf-adv-dim-link', function () {
+		$( document ).on( 'click', '.sf-adv-dim-link', function () {
 			var $field = $( this ).closest( '.shapeforms-adv-field' );
 			$field.toggleClass( 'is-linked' );
 			$( this ).toggleClass( 'is-active', $field.hasClass( 'is-linked' ) );
 		} );
 
 		// State switcher tabs (Normal / Hover / Focus): show only the active state's panel.
-		$( document ).on( 'click', '.bf-adv-state-tab', function () {
+		$( document ).on( 'click', '.sf-adv-state-tab', function () {
 			var $wrap = $( this ).closest( '.shapeforms-adv-statetabs' );
 			var key = String( $( this ).data( 'state' ) );
-			$wrap.find( '.bf-adv-state-tab' ).removeClass( 'is-active' );
+			$wrap.find( '.sf-adv-state-tab' ).removeClass( 'is-active' );
 			$( this ).addClass( 'is-active' );
-			$wrap.find( '.bf-adv-state-panel' ).each( function () {
+			$wrap.find( '.sf-adv-state-panel' ).each( function () {
 				$( this ).prop( 'hidden', String( $( this ).data( 'state' ) ) !== key );
 			} );
 		} );
 
 		// Background type tabs (solid / gradient).
-		$( document ).on( 'click', '.bf-adv-bgtype', function () {
-			// Shadow state tabs share the segmented .bf-adv-bgtype styling — let their
+		$( document ).on( 'click', '.sf-adv-bgtype', function () {
+			// Shadow state tabs share the segmented .sf-adv-bgtype styling — let their
 			// own handler manage them.
-			if ( $( this ).hasClass( 'bf-adv-shadow-tab' ) ) { return; }
+			if ( $( this ).hasClass( 'sf-adv-shadow-tab' ) ) { return; }
 			var $field = $( this ).closest( '.shapeforms-adv-field' );
-			$field.find( '.bf-adv-bgtype' ).removeClass( 'is-active' );
+			$field.find( '.sf-adv-bgtype' ).removeClass( 'is-active' );
 			$( this ).addClass( 'is-active' );
 			var grad = 'gradient' === $( this ).data( 'bg' );
-			$field.find( '.bf-adv-bg-solid' ).prop( 'hidden', grad );
-			$field.find( '.bf-adv-bg-grad' ).prop( 'hidden', ! grad );
+			$field.find( '.sf-adv-bg-solid' ).prop( 'hidden', grad );
+			$field.find( '.sf-adv-bg-grad' ).prop( 'hidden', ! grad );
 			recomputeAdvField( $field );
 		} );
 
 		// Box-shadow Normal/Hover (or Normal/Focus) state tabs: switch which CSS var the
 		// shadow fields edit, repopulating them from that state's stored value. The other
 		// state's value persists untouched in state.formSettings.style.
-		$( document ).on( 'click', '.bf-adv-shadow-tab', function () {
+		$( document ).on( 'click', '.sf-adv-shadow-tab', function () {
 			var $field = $( this ).closest( '.shapeforms-adv-field' );
 			var newVar = $( this ).attr( 'data-shadow-var' );
-			$field.find( '.bf-adv-shadow-tab' ).removeClass( 'is-active' );
+			$field.find( '.sf-adv-shadow-tab' ).removeClass( 'is-active' );
 			$( this ).addClass( 'is-active' );
 			$field.attr( 'data-var', newVar ).data( 'var', newVar );
-			$field.find( '.bf-adv-shadow-body' ).html( shadowBodyMarkup( newVar ) );
+			$field.find( '.sf-adv-shadow-body' ).html( shadowBodyMarkup( newVar ) );
 		} );
 
 		// Field setting accordion toggle (only one open at a time).
@@ -8596,7 +8596,7 @@ jQuery(
 
 		// Reset a field-setting color picker (slider track / star) back to its
 		// theme-following default by clearing the stored color.
-		$( document ).on( 'click', '.bf-color-reset', function () {
+		$( document ).on( 'click', '.sf-color-reset', function () {
 			var prop = $( this ).data( 'color-reset' );
 			var selected = getSelectedFieldLocation();
 
@@ -9074,7 +9074,7 @@ jQuery(
 		// A control either sits in a repeater sub-field row, where the sub-field owns
 		// the value, or in the field panel, where the selected field does. Everything
 		// else — every control, every handler — is the Style tab's, unchanged.
-		function bfChoiceStyleTarget( $el ) {
+		function sfChoiceStyleTarget( $el ) {
 			if ( $el.closest( '.shapeforms-rep-field-row' ).length ) {
 				var t = repTarget( $el );
 				return t && t.field ? t : null;
@@ -9096,11 +9096,11 @@ jQuery(
 		// Toggled in place rather than by re-rendering: nothing else in the panel
 		// should move, and the controls keep whatever the user was part-way through.
 		$( document ).on( 'click', '.shapeforms-choice-style__toggle', function () {
-			var t = bfChoiceStyleTarget( $( this ) );
+			var t = sfChoiceStyleTarget( $( this ) );
 			if ( ! t || ! t.field ) { return; }
 
-			var open = ! bfChoiceOpen[ t.field.id ];
-			bfChoiceOpen[ t.field.id ] = open;
+			var open = ! sfChoiceOpen[ t.field.id ];
+			sfChoiceOpen[ t.field.id ] = open;
 
 			$( this ).attr( 'aria-expanded', open ? 'true' : 'false' )
 				.closest( '.shapeforms-choice-style' ).toggleClass( 'is-open', open );
@@ -9109,7 +9109,7 @@ jQuery(
 		// Switching the treatment changes which controls are relevant, so this one
 		// does re-render the panel. The disclosure stays open across it.
 		$( document ).on( 'click', '.shapeforms-choice-style__modegroup .shapeforms-btn-group__btn', function () {
-			var t = bfChoiceStyleTarget( $( this ) );
+			var t = sfChoiceStyleTarget( $( this ) );
 			if ( ! t || ! t.field ) { return; }
 
 			var next = $( this ).data( 'choice-mode' );
@@ -9122,7 +9122,7 @@ jQuery(
 		// Clears every override on the field, which is what "follows the form style"
 		// means. Re-renders, because every control's displayed value has changed.
 		$( document ).on( 'click', '.shapeforms-choice-style__reset', function () {
-			var t = bfChoiceStyleTarget( $( this ) );
+			var t = sfChoiceStyleTarget( $( this ) );
 			if ( ! t || ! t.field ) { return; }
 			t.field.choice_styles = {};
 			t.commit( true );
@@ -9185,16 +9185,16 @@ jQuery(
 		// handler on the input would never see the press at all.
 		$( document ).on( 'mousedown', '.shapeforms-rep-opt__default', function () {
 			var input = this.querySelector( 'input[type="radio"]' );
-			if ( input ) { input.setAttribute( 'data-bf-was', input.checked ? '1' : '0' ); }
+			if ( input ) { input.setAttribute( 'data-sf-was', input.checked ? '1' : '0' ); }
 		} );
 
 		$( document ).on( 'click', '.shapeforms-rep-opt__default input[type="radio"]', function () {
-			if ( '1' === this.getAttribute( 'data-bf-was' ) ) {
+			if ( '1' === this.getAttribute( 'data-sf-was' ) ) {
 				this.checked = false;
 				$( this ).closest( '.shapeforms-rep-opt__default' ).removeClass( 'is-checked' );
 				commitSubOptions( $( this ), false );
 			}
-			this.removeAttribute( 'data-bf-was' );
+			this.removeAttribute( 'data-sf-was' );
 		} );
 
 		$( document ).on( 'click', '.shapeforms-rep-opt__add', function () {
@@ -9240,7 +9240,7 @@ jQuery(
 		// Which options list a trigger edits. Inside a repeater sub-field row it is
 		// that sub-field's; anywhere else it is the selected field's. One resolver, so
 		// a trigger behaves the same in both editors.
-		function bfOpticonTarget( $btn ) {
+		function sfOpticonTarget( $btn ) {
 			if ( $btn.closest( '.shapeforms-rep-field-row' ).length ) {
 				var t = repTarget( $btn );
 				if ( ! t || ! t.field ) { return null; }
@@ -9259,17 +9259,17 @@ jQuery(
 		// registry, so rebuilding it per click would be the most expensive thing the
 		// settings panel does. It lives on <body> rather than inside the panel so it
 		// can overhang the panel's edge and its own scroll container.
-		var $bfIconPop   = null;
-		var bfIconPopFor = null;
+		var $sfIconPop   = null;
+		var sfIconPopFor = null;
 		// Where the trigger was when the popover was placed, so a later scroll can
 		// tell "the panel moved under it" from "a scroll that was already queued".
-		var bfIconPopAt  = 0;
+		var sfIconPopAt  = 0;
 
-		function bfIconPopover() {
-			if ( $bfIconPop ) { return $bfIconPop; }
+		function sfIconPopover() {
+			if ( $sfIconPop ) { return $sfIconPop; }
 
 			var l    = shapeformsLiteBuilder.labels || {};
-			var set  = bfChoiceIconSet();
+			var set  = sfChoiceIconSet();
 			var pick = l.chooseIcon || 'Choose an icon';
 			var grid = '';
 
@@ -9279,7 +9279,7 @@ jQuery(
 					// Searched against both the human name and the key, so "cart" finds
 					// it whether the translation matches or not.
 					' data-icon-name="' + escapeHtml( ( name + ' ' + key ).toLowerCase() ) + '"' +
-					' title="' + escapeHtml( name ) + '">' + bfChoiceIconSvg( key, 18 ) + '</button>';
+					' title="' + escapeHtml( name ) + '">' + sfChoiceIconSvg( key, 18 ) + '</button>';
 			} );
 
 			// Three sources, three tabs. The built-in set is a KEY — it survives a site
@@ -9312,7 +9312,7 @@ jQuery(
 				'</div>';
 			};
 
-			$bfIconPop = $(
+			$sfIconPop = $(
 				'<div class="shapeforms-iconpop" role="dialog" aria-label="' + escapeHtml( pick ) + '" hidden>' +
 					'<div class="shapeforms-iconpop__tabs" role="tablist">' + tabs + '</div>' +
 
@@ -9334,22 +9334,22 @@ jQuery(
 				'</div>'
 			).appendTo( document.body );
 
-			return $bfIconPop;
+			return $sfIconPop;
 		}
 
-		function bfCloseIconPop() {
-			if ( $bfIconPop ) { $bfIconPop.attr( 'hidden', true ); }
-			bfIconPopFor = null;
+		function sfCloseIconPop() {
+			if ( $sfIconPop ) { $sfIconPop.attr( 'hidden', true ); }
+			sfIconPopFor = null;
 		}
 
 		// Paints one media card. Empty, it says what the tab accepts; filled, it shows
 		// the file and the name it will be recognised by, which is the only thing a
 		// thumbnail the size of a favicon cannot tell you on its own.
-		function bfPaintDropCard( $card, icon ) {
+		function sfPaintDropCard( $card, icon ) {
 			var l    = shapeformsLiteBuilder.labels || {};
 			var $fig = $card.find( '.shapeforms-iconpop__drop-figure' );
 
-			if ( bfIconIsImage( icon ) ) {
+			if ( sfIconIsImage( icon ) ) {
 				// Basename of the path, so a query string or a long upload folder does
 				// not push the actual name out of view.
 				var path = String( icon.url ).split( /[?#]/ )[ 0 ];
@@ -9363,15 +9363,15 @@ jQuery(
 			}
 
 			$card.removeClass( 'is-filled' );
-			$fig.html( bfChoiceIconSvg( 'upload', 20 ) );
+			$fig.html( sfChoiceIconSvg( 'upload', 20 ) );
 			$card.find( '.shapeforms-iconpop__drop-title' ).text( $card.attr( 'data-drop-title' ) || '' );
 			$card.find( '.shapeforms-iconpop__drop-hint' ).text( $card.attr( 'data-drop-hint' ) || '' );
 		}
 
 		// Shows one tab. Kept separate from opening so the tab buttons and the
 		// "open on the tab this option is already using" rule share it.
-		function bfIconPopTab( name ) {
-			var $pop = bfIconPopover();
+		function sfIconPopTab( name ) {
+			var $pop = sfIconPopover();
 
 			$pop.find( '.shapeforms-iconpop__tab' ).each( function () {
 				var on = $( this ).attr( 'data-icon-tab' ) === name;
@@ -9382,11 +9382,11 @@ jQuery(
 			} );
 		}
 
-		function bfOpenIconPop( $btn ) {
-			var $pop = bfIconPopover();
-			var cur  = bfTriggerIcon( $btn );
+		function sfOpenIconPop( $btn ) {
+			var $pop = sfIconPopover();
+			var cur  = sfTriggerIcon( $btn );
 
-			bfIconPopFor = $btn[ 0 ];
+			sfIconPopFor = $btn[ 0 ];
 
 			$pop.find( '.shapeforms-iconpop__search' ).val( '' );
 			$pop.find( '.shapeforms-iconpop__item' ).removeClass( 'is-hidden is-active' );
@@ -9395,22 +9395,22 @@ jQuery(
 
 			// Whatever this option already has is what the picker shows first: a
 			// built-in glyph marked in the grid, a file shown on the tab it came from.
-			var onSvgTab = bfIconIsImage( cur ) && /\.svg(\?|#|$)/i.test( cur.url );
+			var onSvgTab = sfIconIsImage( cur ) && /\.svg(\?|#|$)/i.test( cur.url );
 
 			$pop.find( '.shapeforms-iconpop__drop' ).each( function () {
 				var kind = $( this ).attr( 'data-icon-media' );
 				// The file is shown on its own tab only. The other card stays empty, so
 				// the two tabs never claim to hold the same thing.
-				bfPaintDropCard( $( this ), ( bfIconIsImage( cur ) && ( 'svg' === kind ) === onSvgTab ) ? cur : '' );
+				sfPaintDropCard( $( this ), ( sfIconIsImage( cur ) && ( 'svg' === kind ) === onSvgTab ) ? cur : '' );
 			} );
 
-			if ( bfIconIsImage( cur ) ) {
-				bfIconPopTab( onSvgTab ? 'svg' : 'image' );
+			if ( sfIconIsImage( cur ) ) {
+				sfIconPopTab( onSvgTab ? 'svg' : 'image' );
 			} else {
 				if ( cur ) {
 					$pop.find( '.shapeforms-iconpop__item[data-icon-key="' + cur.replace( /"/g, '' ) + '"]' ).addClass( 'is-active' );
 				}
-				bfIconPopTab( 'icon' );
+				sfIconPopTab( 'icon' );
 			}
 
 			$pop.removeAttr( 'hidden' );
@@ -9429,7 +9429,7 @@ jQuery(
 			}
 
 			$pop.css( { left: Math.round( left ) + 'px', top: Math.round( top ) + 'px' } );
-			bfIconPopAt = r.top;
+			sfIconPopAt = r.top;
 
 			if ( ! $pop.find( '[data-icon-panel="icon"]' ).attr( 'hidden' ) ) {
 				$pop.find( '.shapeforms-iconpop__search' ).trigger( 'focus' );
@@ -9439,8 +9439,8 @@ jQuery(
 		// Writes one icon: model, trigger and canvas, in that order. Both the grid and
 		// the media frames end here, so a built-in glyph and an uploaded file are
 		// stored and drawn by exactly the same path.
-		function bfApplyIcon( $btn, icon ) {
-			var t = $btn.length ? bfOpticonTarget( $btn ) : null;
+		function sfApplyIcon( $btn, icon ) {
+			var t = $btn.length ? sfOpticonTarget( $btn ) : null;
 			// The row's position NOW, not the index stamped into the trigger when the
 			// panel was drawn: both editors reorder by drag without re-rendering, so
 			// the attribute can point at a different option than the one clicked.
@@ -9449,33 +9449,33 @@ jQuery(
 
 			if ( ! t || isNaN( idx ) || idx < 0 ) { return false; }
 
-			bfSetOptionIcon( t.holder, idx, bfNormalizeIcon( icon ) );
+			sfSetOptionIcon( t.holder, idx, sfNormalizeIcon( icon ) );
 			// Repainted in place, not re-rendered: the settings panel is where the
 			// user is working, and rebuilding it would scroll them away from the
 			// option they just changed.
-			bfPaintOpticon( $btn, icon );
+			sfPaintOpticon( $btn, icon );
 			t.commit();
 			return true;
 		}
 
-		$( document ).on( 'click', '[data-bf-opticon]', function ( e ) {
+		$( document ).on( 'click', '[data-sf-opticon]', function ( e ) {
 			e.preventDefault();
 			e.stopPropagation();
-			if ( bfIconPopFor === this ) { bfCloseIconPop(); return; }
-			bfOpenIconPop( $( this ) );
+			if ( sfIconPopFor === this ) { sfCloseIconPop(); return; }
+			sfOpenIconPop( $( this ) );
 		} );
 
 		$( document ).on( 'click', '.shapeforms-iconpop__tab', function ( e ) {
 			e.preventDefault();
-			bfIconPopTab( $( this ).attr( 'data-icon-tab' ) );
+			sfIconPopTab( $( this ).attr( 'data-icon-tab' ) );
 			if ( 'icon' === $( this ).attr( 'data-icon-tab' ) ) {
-				bfIconPopover().find( '.shapeforms-iconpop__search' ).trigger( 'focus' );
+				sfIconPopover().find( '.shapeforms-iconpop__search' ).trigger( 'focus' );
 			}
 		} );
 
 		$( document ).on( 'input', '.shapeforms-iconpop__search', function () {
 			var q     = $.trim( ( $( this ).val() || '' ).toString().toLowerCase() );
-			var $pop  = bfIconPopover();
+			var $pop  = sfIconPopover();
 			var shown = 0;
 
 			$pop.find( '.shapeforms-iconpop__item' ).each( function () {
@@ -9489,17 +9489,17 @@ jQuery(
 
 		$( document ).on( 'click', '.shapeforms-iconpop__item', function ( e ) {
 			e.preventDefault();
-			var $btn = bfIconPopFor ? $( bfIconPopFor ) : $();
-			bfApplyIcon( $btn, $( this ).attr( 'data-icon-key' ) || '' );
-			bfCloseIconPop();
+			var $btn = sfIconPopFor ? $( sfIconPopFor ) : $();
+			sfApplyIcon( $btn, $( this ).attr( 'data-icon-key' ) || '' );
+			sfCloseIconPop();
 			$btn.trigger( 'focus' );
 		} );
 
 		$( document ).on( 'click', '.shapeforms-iconpop__none', function ( e ) {
 			e.preventDefault();
-			var $btn = bfIconPopFor ? $( bfIconPopFor ) : $();
-			bfApplyIcon( $btn, '' );
-			bfCloseIconPop();
+			var $btn = sfIconPopFor ? $( sfIconPopFor ) : $();
+			sfApplyIcon( $btn, '' );
+			sfCloseIconPop();
 			$btn.trigger( 'focus' );
 		} );
 
@@ -9509,13 +9509,13 @@ jQuery(
 		$( document ).on( 'click', '[data-icon-media]', function ( e ) {
 			e.preventDefault();
 
-			var $btn = bfIconPopFor ? $( bfIconPopFor ) : $();
+			var $btn = sfIconPopFor ? $( sfIconPopFor ) : $();
 			var kind = $( this ).attr( 'data-icon-media' );
 			var l    = shapeformsLiteBuilder.labels || {};
 
 			if ( ! $btn.length || typeof wp === 'undefined' || ! wp.media ) { return; }
 
-			bfCloseIconPop();
+			sfCloseIconPop();
 
 			var frame = wp.media( {
 				title: 'svg' === kind ? ( l.chooseSvg || 'Upload or choose an SVG' ) : ( l.chooseImage || 'Upload or choose an image' ),
@@ -9532,7 +9532,7 @@ jQuery(
 				a = a.toJSON();
 				if ( ! a.url ) { return; }
 
-				bfApplyIcon( $btn, { type: 'image', id: Number( a.id ) || 0, url: String( a.url ) } );
+				sfApplyIcon( $btn, { type: 'image', id: Number( a.id ) || 0, url: String( a.url ) } );
 				$btn.trigger( 'focus' );
 			} );
 
@@ -9542,21 +9542,21 @@ jQuery(
 		// Anything that moves the trigger out from under the popover closes it, since
 		// it is positioned once rather than tracked.
 		$( document ).on( 'mousedown', function ( e ) {
-			if ( ! bfIconPopFor ) { return; }
-			if ( $( e.target ).closest( '.shapeforms-iconpop, [data-bf-opticon]' ).length ) { return; }
-			bfCloseIconPop();
+			if ( ! sfIconPopFor ) { return; }
+			if ( $( e.target ).closest( '.shapeforms-iconpop, [data-sf-opticon]' ).length ) { return; }
+			sfCloseIconPop();
 		} );
 
 		$( document ).on( 'keydown', function ( e ) {
-			if ( bfIconPopFor && 27 === e.keyCode ) {
-				var $btn = $( bfIconPopFor );
-				bfCloseIconPop();
+			if ( sfIconPopFor && 27 === e.keyCode ) {
+				var $btn = $( sfIconPopFor );
+				sfCloseIconPop();
 				$btn.trigger( 'focus' );
 			}
 		} );
 
 		$( window ).on( 'resize', function () {
-			if ( bfIconPopFor ) { bfCloseIconPop(); }
+			if ( sfIconPopFor ) { sfCloseIconPop(); }
 		} );
 
 		// Scroll does not bubble, so a delegated handler would never see the settings
@@ -9568,9 +9568,9 @@ jQuery(
 		// after the click — closing on the event alone would shut the popover the
 		// instant it opened.
 		document.addEventListener( 'scroll', function () {
-			if ( ! bfIconPopFor ) { return; }
-			if ( Math.abs( bfIconPopFor.getBoundingClientRect().top - bfIconPopAt ) > 1 ) {
-				bfCloseIconPop();
+			if ( ! sfIconPopFor ) { return; }
+			if ( Math.abs( sfIconPopFor.getBoundingClientRect().top - sfIconPopAt ) > 1 ) {
+				sfCloseIconPop();
 			}
 		}, true );
 
@@ -9629,13 +9629,13 @@ jQuery(
 		// drag, so a cross-group move needs no special case.
 		function setupRepeaterSortables() {
 			var list = document.getElementById( 'shapeforms-rep-groups' );
-			if ( ! list || typeof Sortable === 'undefined' ) { return; }
+			if ( ! list || typeof shapeformsSortable === 'undefined' ) { return; }
 
 			// Both lists are NAMED. canAccept() only compares names when both sides
 			// have one, so a nameless list accepts anything the pointer reaches —
 			// which put the canvas (name 'shapeforms-fields') and these panel lists in
 			// the same pool, and a sub-field could be dropped into the form itself.
-			Sortable.create( list, {
+			shapeformsSortable.create( list, {
 				group: { name: 'shapeforms-rep-groups', put: true },
 				draggable: '.shapeforms-rep-group',
 				handle: '.shapeforms-rep-group__drag',
@@ -9643,7 +9643,7 @@ jQuery(
 			} );
 
 			$( '#shapeforms-rep-groups .shapeforms-rep-group__fields' ).each( function () {
-				Sortable.create( this, {
+				shapeformsSortable.create( this, {
 					group: { name: 'shapeforms-rep-fields', put: true },
 					draggable: '.shapeforms-rep-field-row',
 					handle: '.shapeforms-rep-field__drag',
@@ -9656,7 +9656,7 @@ jQuery(
 			// put every list in one pool — an option could then be dragged out of one
 			// choice field and into another, which is not a thing a form can express.
 			$( '#shapeforms-rep-groups .shapeforms-rep-opts' ).each( function ( i ) {
-				Sortable.create( this, {
+				shapeformsSortable.create( this, {
 					group: { name: 'shapeforms-rep-opts-' + i, put: true },
 					draggable: '.shapeforms-rep-opt',
 					handle: '.shapeforms-rep-opt__drag',
@@ -10066,7 +10066,7 @@ jQuery(
 				}
 				var calcEditor = document.getElementById( 'shapeforms-calc-formula' );
 				if ( calcEditor ) {
-					var calcFormulaVal = bfCalcChipsToFormula( calcEditor );
+					var calcFormulaVal = sfCalcChipsToFormula( calcEditor );
 					selected.field.calc_formula = calcFormulaVal;
 					// Live validity styling without rebuilding the editor (keeps the caret).
 					var calcInvalid = calcFormulaVal && /[^0-9\s\+\-\*\/\(\)\.\{\}a-z0-9_]/i.test( calcFormulaVal );
@@ -10467,7 +10467,7 @@ jQuery(
 		$( document ).on( 'input', '.shapeforms-row-media__range input[type="range"]', function () {
 			var $el = $( this );
 			$( '#' + $el.attr( 'id' ) + '-out' ).text( $el.val() + ( $el.attr( 'data-suffix' ) || '' ) );
-			$el.css( '--bf-range-p', rangePercent( $el.val(), $el.attr( 'min' ), $el.attr( 'max' ) ) );
+			$el.css( '--sf-range-p', rangePercent( $el.val(), $el.attr( 'min' ), $el.attr( 'max' ) ) );
 		} );
 
 		// ── Per-screen colours ───────────────────────────────────────────────
@@ -10475,23 +10475,23 @@ jQuery(
 		// one answer in this file to "what is this screen?".
 		//
 		// Scoped to .shapeforms-screen-colour throughout. The Style tab's handlers
-		// key off .shapeforms-adv-field and write through the --bf-* variable
+		// key off .shapeforms-adv-field and write through the --sf-* variable
 		// system; these are flat cv_* keys on a row or field and must not be
 		// caught by them.
 
 		/** Repaints one control in place, without rebuilding the panel. */
 		function syncScreenColour( $field, value, inherited ) {
-			$field.css( '--bf-sw', value || inherited );
+			$field.css( '--sf-sw', value || inherited );
 			$field.closest( '.shapeforms-screen-colour' ).toggleClass( 'is-custom', !! value );
-			$field.find( '.bf-adv-color-reset' ).prop( 'disabled', ! value );
+			$field.find( '.sf-adv-color-reset' ).prop( 'disabled', ! value );
 		}
 
 		/** What this colour falls back to: the form's value, or the swatch's own. */
 		function screenColourInherited( $field ) {
-			return $field.find( '.bf-adv-colorpick' ).val() || '#000000';
+			return $field.find( '.sf-adv-colorpick' ).val() || '#000000';
 		}
 
-		$( document ).on( 'input', '.shapeforms-screen-colour .bf-adv-colorpick', function () {
+		$( document ).on( 'input', '.shapeforms-screen-colour .sf-adv-colorpick', function () {
 			var target = currentScreenTarget();
 			if ( ! target ) { return; }
 
@@ -10499,7 +10499,7 @@ jQuery(
 			target[ $( this ).data( 'cv-key' ) ] = value;
 			// Picking a colour IS the override, so the hex box stops showing its
 			// "Default" placeholder and starts showing the value.
-			$( this ).closest( '.shapeforms-color-field' ).find( '.bf-screen-hex' ).val( value );
+			$( this ).closest( '.shapeforms-color-field' ).find( '.sf-screen-hex' ).val( value );
 			syncScreenColour( $( this ).closest( '.shapeforms-color-field' ), value, value );
 			markDirty();
 		} );
@@ -10508,14 +10508,14 @@ jQuery(
 		// fires `input` continuously while the wheel is dragged, and re-rendering
 		// under it would tear the picker away on the first movement — the same
 		// reason the media ranges never re-render.
-		$( document ).on( 'change', '.shapeforms-screen-colour .bf-adv-colorpick', function () {
+		$( document ).on( 'change', '.shapeforms-screen-colour .sf-adv-colorpick', function () {
 			renderAll();
 		} );
 
 		// Typing a hex. Emptying the box is a reset — the same gesture the Style
 		// tab's colour fields answer to, and the reason the box is left empty
 		// rather than pre-filled when a screen is inheriting.
-		$( document ).on( 'input', '.shapeforms-screen-colour .bf-screen-hex', function () {
+		$( document ).on( 'input', '.shapeforms-screen-colour .sf-screen-hex', function () {
 			var target = currentScreenTarget();
 			if ( ! target ) { return; }
 
@@ -10535,12 +10535,12 @@ jQuery(
 			}
 
 			target[ $( this ).data( 'cv-key' ) ] = typed;
-			$field.find( '.bf-adv-colorpick' ).val( typed );
+			$field.find( '.sf-adv-colorpick' ).val( typed );
 			syncScreenColour( $field, typed, typed );
 			markDirty();
 		} );
 
-		$( document ).on( 'click', '.shapeforms-screen-colour .bf-adv-color-reset', function ( event ) {
+		$( document ).on( 'click', '.shapeforms-screen-colour .sf-adv-color-reset', function ( event ) {
 			event.preventDefault();
 			var target = currentScreenTarget();
 			if ( ! target ) { return; }
@@ -10617,7 +10617,7 @@ jQuery(
 			var editor = document.getElementById( 'shapeforms-calc-formula' );
 			if ( !editor ) return;
 			editor.focus();
-			bfCalcInsertChip( editor, val );
+			sfCalcInsertChip( editor, val );
 			$( editor ).trigger( 'input' ); // Sync model + canvas + validity.
 			$( this ).val( '' ); // Reset dropdown.
 		} );
@@ -10855,9 +10855,9 @@ jQuery(
 		} );
 
 		// Color picker → update swatch background + hex text input.
-		// Excludes advanced (.bf-adv-colorpick) pickers — those have their own
+		// Excludes advanced (.sf-adv-colorpick) pickers — those have their own
 		// alpha-aware handler that composes rgba() and paints the swatch overlay.
-		$( document ).on( 'input', '.shapeforms-color-swatch input[type="color"]:not(.bf-adv-colorpick)', function () {
+		$( document ).on( 'input', '.shapeforms-color-swatch input[type="color"]:not(.sf-adv-colorpick)', function () {
 			var val = $( this ).val();
 			$( this ).closest( '.shapeforms-color-swatch' ).css( 'background', val );
 			$( '[data-color-for="' + $( this ).attr( 'id' ) + '"]' ).val( val );
@@ -10880,7 +10880,7 @@ jQuery(
 
 		// Design theme card click.
 		$( document ).on( 'click', '.shapeforms-theme-card', function () {
-			bfApplyThemeWithConflictCheck( $( this ).data( 'theme' ) );
+			sfApplyThemeWithConflictCheck( $( this ).data( 'theme' ) );
 		} );
 
 		// Choice card click — ensure radio toggles reliably on all browsers.
@@ -11034,15 +11034,15 @@ jQuery(
 							escapeHtml( shapeformsLiteBuilder.labels && shapeformsLiteBuilder.labels.previewUnsavedBody ? shapeformsLiteBuilder.labels.previewUnsavedBody : 'The preview shows your saved form. Save your changes first to preview your latest work.' ) +
 						'</p>' +
 						'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">' +
-							'<button type="button" class="button" data-bf-prev="cancel">' +
+							'<button type="button" class="button" data-sf-prev="cancel">' +
 								escapeHtml( shapeformsLiteBuilder.labels && shapeformsLiteBuilder.labels.cancel ? shapeformsLiteBuilder.labels.cancel : 'Cancel' ) +
 							'</button>' +
 							( canPreviewSaved
-								? '<button type="button" class="button" data-bf-prev="saved">' +
+								? '<button type="button" class="button" data-sf-prev="saved">' +
 									escapeHtml( shapeformsLiteBuilder.labels && shapeformsLiteBuilder.labels.previewSaved ? shapeformsLiteBuilder.labels.previewSaved : 'Preview last saved' ) +
 									'</button>'
 								: '' ) +
-							'<button type="button" class="button button-primary" data-bf-prev="save">' +
+							'<button type="button" class="button button-primary" data-sf-prev="save">' +
 								escapeHtml( shapeformsLiteBuilder.labels && shapeformsLiteBuilder.labels.savePreview ? shapeformsLiteBuilder.labels.savePreview : 'Save & Preview' ) +
 							'</button>' +
 						'</div>' +
@@ -11056,7 +11056,7 @@ jQuery(
 			}
 
 			$overlay.on( 'click', function ( e ) {
-				var action = $( e.target ).closest( '[data-bf-prev]' ).attr( 'data-bf-prev' );
+				var action = $( e.target ).closest( '[data-sf-prev]' ).attr( 'data-sf-prev' );
 				if ( e.target === $overlay[ 0 ] ) {
 					action = 'cancel'; // clicked the backdrop
 				}
@@ -11080,7 +11080,7 @@ jQuery(
 			} );
 
 			$( 'body' ).append( $overlay );
-			$overlay.find( '[data-bf-prev="save"]' ).trigger( 'focus' );
+			$overlay.find( '[data-sf-prev="save"]' ).trigger( 'focus' );
 		}
 
 		$( '#shapeforms-preview-form' ).on(

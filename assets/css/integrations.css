@@ -3,19 +3,19 @@
    ========================================================================== */
 
 /* ── Pane wrapper ─────────────────────────────────────────────────────────── */
-.bf-int-pane {
+.sf-int-pane {
 	padding: 4px 0 16px;
 }
 
 /* ── Service cards grid ───────────────────────────────────────────────────── */
-.bf-int-grid {
+.sf-int-grid {
 	display: grid;
 	grid-template-columns: repeat( 3, 1fr );
 	gap: 8px;
 	margin-bottom: 20px;
 }
 
-.bf-int-card {
+.sf-int-card {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -31,35 +31,35 @@
 	font-size: 0;
 }
 
-.bf-int-card:hover {
+.sf-int-card:hover {
 	border-color: #6d28d9;
 	box-shadow: 0 2px 8px rgba(99, 102, 241, 0.12);
 }
 
-.bf-int-card.is-active {
-	border-color: var( --bf-int-color, #6d28d9 );
-	background: color-mix( in srgb, var( --bf-int-color, #6d28d9 ) 6%, #fff );
+.sf-int-card.is-active {
+	border-color: var( --sf-int-color, #6d28d9 );
+	background: color-mix( in srgb, var( --sf-int-color, #6d28d9 ) 6%, #fff );
 }
 
-.bf-int-card__icon {
+.sf-int-card__icon {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	width: 36px;
 	height: 36px;
 	border-radius: 8px;
-	background: var( --bf-int-color, #6d28d9 );
+	background: var( --sf-int-color, #6d28d9 );
 	flex-shrink: 0;
 }
 
-.bf-int-card__icon .dashicons {
+.sf-int-card__icon .dashicons {
 	font-size: 18px;
 	width: 18px;
 	height: 18px;
-	color: var( --bf-int-icon-color, #fff );
+	color: var( --sf-int-icon-color, #fff );
 }
 
-.bf-int-card__label {
+.sf-int-card__label {
 	font-size: 11px;
 	font-weight: 600;
 	color: #374151;
@@ -67,11 +67,11 @@
 	word-break: break-word;
 }
 
-.bf-int-card.is-active .bf-int-card__label {
-	color: color-mix( in srgb, var( --bf-int-color, #6d28d9 ) 70%, #111827 );
+.sf-int-card.is-active .sf-int-card__label {
+	color: color-mix( in srgb, var( --sf-int-color, #6d28d9 ) 70%, #111827 );
 }
 
-.bf-int-card__badge {
+.sf-int-card__badge {
 	position: absolute;
 	top: 5px;
 	right: 5px;
@@ -85,12 +85,12 @@
 	text-transform: uppercase;
 }
 
-.bf-int-card__badge--on {
+.sf-int-card__badge--on {
 	background: #10b981;
 }
 
 /* ── Integration config form ──────────────────────────────────────────────── */
-.bf-int-form {
+.sf-int-form {
 	background: #f9fafb;
 	border: 1px solid #e5e7eb;
 	border-radius: 10px;
@@ -98,7 +98,7 @@
 	overflow: hidden;
 }
 
-.bf-int-form__head {
+.sf-int-form__head {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -107,7 +107,7 @@
 	border-bottom: 1px solid #e5e7eb;
 }
 
-.bf-int-form__title {
+.sf-int-form__title {
 	flex: 1;
 	display: flex;
 	align-items: center;
@@ -117,14 +117,14 @@
 	color: #111827;
 }
 
-.bf-int-form__title .dashicons {
+.sf-int-form__title .dashicons {
 	font-size: 16px;
 	width: 16px;
 	height: 16px;
 	flex-shrink: 0;
 }
 
-.bf-int-form__remove {
+.sf-int-form__remove {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -142,12 +142,12 @@
 	transition: color 0.12s, border-color 0.12s;
 }
 
-.bf-int-form__remove:hover {
+.sf-int-form__remove:hover {
 	color: #ef4444;
 	border-color: #ef4444;
 }
 
-.bf-int-form__body {
+.sf-int-form__body {
 	padding: 14px;
 	display: flex;
 	flex-direction: column;
@@ -155,7 +155,7 @@
 }
 
 /* ── Toggle switch ────────────────────────────────────────────────────────── */
-.bf-int-toggle {
+.sf-int-toggle {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -163,14 +163,14 @@
 	flex-shrink: 0;
 }
 
-.bf-int-toggle input[type="checkbox"] {
+.sf-int-toggle input[type="checkbox"] {
 	position: absolute;
 	opacity: 0;
 	width: 0;
 	height: 0;
 }
 
-.bf-int-toggle__track {
+.sf-int-toggle__track {
 	display: block;
 	width: 34px;
 	height: 18px;
@@ -180,7 +180,7 @@
 	position: relative;
 }
 
-.bf-int-toggle__track::after {
+.sf-int-toggle__track::after {
 	content: '';
 	position: absolute;
 	top: 2px;
@@ -193,33 +193,33 @@
 	transition: transform 0.15s;
 }
 
-.bf-int-toggle input:checked + .bf-int-toggle__track {
+.sf-int-toggle input:checked + .sf-int-toggle__track {
 	background: #10b981;
 }
 
-.bf-int-toggle input:checked + .bf-int-toggle__track::after {
+.sf-int-toggle input:checked + .sf-int-toggle__track::after {
 	transform: translateX( 16px );
 }
 
 /* ── Form rows ────────────────────────────────────────────────────────────── */
-.bf-int-row {
+.sf-int-row {
 	display: flex;
 	flex-direction: column;
 	gap: 5px;
 }
 
-.bf-int-row--2col {
+.sf-int-row--2col {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 10px;
 }
 
-.bf-int-row--check {
+.sf-int-row--check {
 	flex-direction: row;
 	align-items: center;
 }
 
-.bf-int-label {
+.sf-int-label {
 	font-size: 11px;
 	font-weight: 600;
 	color: #374151;
@@ -227,19 +227,19 @@
 	text-transform: uppercase;
 }
 
-.bf-int-hint {
+.sf-int-hint {
 	font-weight: 400;
 	color: #9ca3af;
 	text-transform: none;
 	letter-spacing: 0;
 }
 
-.bf-int-required {
+.sf-int-required {
 	color: #ef4444;
 }
 
-.bf-int-input,
-.bf-int-select {
+.sf-int-input,
+.sf-int-select {
 	width: 100%;
 	height: 32px;
 	padding: 0 8px;
@@ -252,25 +252,25 @@
 	transition: border-color 0.12s, box-shadow 0.12s;
 }
 
-.bf-int-input:focus,
-.bf-int-select:focus {
+.sf-int-input:focus,
+.sf-int-select:focus {
 	outline: none;
 	border-color: #6d28d9;
 	box-shadow: 0 0 0 2px rgba(109,40,217,0.12);
 }
 
 /* API key row */
-.bf-int-api-row {
+.sf-int-api-row {
 	display: flex;
 	gap: 6px;
 }
 
-.bf-int-api-row .bf-int-input {
+.sf-int-api-row .sf-int-input {
 	flex: 1;
 	min-width: 0;
 }
 
-.bf-int-fetch-btn {
+.sf-int-fetch-btn {
 	flex-shrink: 0;
 	height: 32px;
 	padding: 0 12px;
@@ -285,17 +285,17 @@
 	white-space: nowrap;
 }
 
-.bf-int-fetch-btn:hover {
+.sf-int-fetch-btn:hover {
 	background: #5b21b6;
 }
 
-.bf-int-fetch-btn:disabled {
+.sf-int-fetch-btn:disabled {
 	opacity: 0.6;
 	cursor: not-allowed;
 }
 
 /* Check-label */
-.bf-int-check-label {
+.sf-int-check-label {
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -305,7 +305,7 @@
 }
 
 /* Hint messages (loading / error / info) */
-.bf-int-hint-msg {
+.sf-int-hint-msg {
 	font-size: 11px;
 	color: #6b7280;
 	margin: 0;
@@ -314,26 +314,26 @@
 	gap: 6px;
 }
 
-.bf-int-hint-msg.is-error {
+.sf-int-hint-msg.is-error {
 	color: #ef4444;
 }
 
-.bf-int-hint-msg.is-loading {
+.sf-int-hint-msg.is-loading {
 	color: #6d28d9;
 }
 
 /* Spinner */
-.bf-int-spinner {
+.sf-int-spinner {
 	display: inline-block;
 	width: 12px;
 	height: 12px;
 	border: 2px solid currentColor;
 	border-top-color: transparent;
 	border-radius: 50%;
-	animation: bf-int-spin 0.7s linear infinite;
+	animation: sf-int-spin 0.7s linear infinite;
 }
 
-@keyframes bf-int-spin {
+@keyframes sf-int-spin {
 	to { transform: rotate(360deg); }
 }
 
@@ -341,12 +341,12 @@
    Assign panel (builder form-settings tab)
    ========================================================================== */
 
-.bf-assign-pane {
+.sf-assign-pane {
 	padding: 4px 0 16px;
 }
 
 /* Empty state */
-.bf-assign-empty {
+.sf-assign-empty {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -356,26 +356,26 @@
 	color: #9ca3af;
 }
 
-.bf-assign-empty .dashicons {
+.sf-assign-empty .dashicons {
 	font-size: 32px;
 	width: 32px;
 	height: 32px;
 }
 
-.bf-assign-empty p {
+.sf-assign-empty p {
 	margin: 0;
 	font-size: 13px;
 }
 
 /* ── Connection list ─────────────────────────────────────────────────────── */
-.bf-assign-list {
+.sf-assign-list {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 	margin-bottom: 16px;
 }
 
-.bf-assign-item {
+.sf-assign-item {
 	background: #fff;
 	border: 1px solid #e5e7eb;
 	border-radius: 8px;
@@ -383,18 +383,18 @@
 	transition: border-color 0.12s;
 }
 
-.bf-assign-item.is-on {
+.sf-assign-item.is-on {
 	border-color: #10b981;
 }
 
-.bf-assign-item__row {
+.sf-assign-item__row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 	padding: 10px 12px;
 }
 
-.bf-assign-item__info {
+.sf-assign-item__info {
 	flex: 1;
 	min-width: 0;
 	display: flex;
@@ -402,7 +402,7 @@
 	gap: 1px;
 }
 
-.bf-assign-item__name {
+.sf-assign-item__name {
 	font-size: 12px;
 	font-weight: 600;
 	color: #111827;
@@ -411,7 +411,7 @@
 	text-overflow: ellipsis;
 }
 
-.bf-assign-item__type {
+.sf-assign-item__type {
 	font-size: 10px;
 	color: #9ca3af;
 	text-transform: uppercase;
@@ -419,7 +419,7 @@
 }
 
 /* Gear button */
-.bf-assign-gear {
+.sf-assign-gear {
 	flex-shrink: 0;
 	display: flex;
 	align-items: center;
@@ -435,45 +435,45 @@
 	transition: background 0.12s, color 0.12s, border-color 0.12s;
 }
 
-.bf-assign-gear:hover,
-.bf-assign-gear.is-active {
+.sf-assign-gear:hover,
+.sf-assign-gear.is-active {
 	background: #ede9fe;
 	border-color: #6d28d9;
 	color: #6d28d9;
 }
 
-.bf-assign-gear .dashicons {
+.sf-assign-gear .dashicons {
 	font-size: 15px;
 	width: 15px;
 	height: 15px;
 }
 
-.bf-assign-gear-placeholder {
+.sf-assign-gear-placeholder {
 	flex-shrink: 0;
 	width: 28px;
 	height: 28px;
 }
 
 /* Field mapping panel (collapsible) */
-.bf-assign-map-panel {
+.sf-assign-map-panel {
 	padding: 10px 12px 12px;
 	background: #f9fafb;
 	border-top: 1px solid #e5e7eb;
 }
 
-.bf-assign-map__rows {
+.sf-assign-map__rows {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 }
 
-.bf-assign-map__row {
+.sf-assign-map__row {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 }
 
-.bf-assign-map__label {
+.sf-assign-map__label {
 	width: 80px;
 	flex-shrink: 0;
 	font-size: 11px;
@@ -483,11 +483,11 @@
 	letter-spacing: 0.02em;
 }
 
-.bf-assign-map__req {
+.sf-assign-map__req {
 	color: #ef4444;
 }
 
-.bf-assign-map__select {
+.sf-assign-map__select {
 	flex: 1;
 	height: 30px;
 	padding: 0 6px;
@@ -499,20 +499,20 @@
 	box-sizing: border-box;
 }
 
-.bf-assign-map__select:focus {
+.sf-assign-map__select:focus {
 	outline: none;
 	border-color: #6d28d9;
 	box-shadow: 0 0 0 2px rgba(109,40,217,0.1);
 }
 
 /* Footer manage link */
-.bf-assign-footer {
+.sf-assign-footer {
 	padding-top: 12px;
 	border-top: 1px solid #f3f4f6;
 	text-align: center;
 }
 
-.bf-assign-manage-link {
+.sf-assign-manage-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -521,19 +521,19 @@
 	text-decoration: none;
 }
 
-.bf-assign-manage-link:hover {
+.sf-assign-manage-link:hover {
 	color: #5b21b6;
 	text-decoration: underline;
 }
 
-.bf-assign-manage-link .dashicons {
+.sf-assign-manage-link .dashicons {
 	font-size: 13px;
 	width: 13px;
 	height: 13px;
 }
 
 /* Count badge on nav tab */
-.bf-int-count-badge {
+.sf-int-count-badge {
 	display: inline-block;
 	background: #6d28d9;
 	color: #fff;
@@ -551,31 +551,31 @@
    assign row but with a lock in place of the toggle and an "Upgrade" pill in
    place of the gear; the whole row opens the integration upgrade dialog. */
 
-.bf-assign-item.is-locked {
+.sf-assign-item.is-locked {
 	border-style: dashed;
 	background: #f9fafb;
 }
 
-.bf-assign-locked {
+.sf-assign-locked {
 	cursor: pointer;
 }
 
-.bf-assign-locked:hover {
+.sf-assign-locked:hover {
 	background: #f3f4ff;
 }
 
-.bf-assign-locked:focus-visible {
+.sf-assign-locked:focus-visible {
 	outline: 2px solid #6d28d9;
 	outline-offset: -2px;
 	border-radius: 8px;
 }
 
 /* Muted name/type, to read as unavailable rather than active. */
-.bf-assign-item.is-locked .bf-assign-item__name {
+.sf-assign-item.is-locked .sf-assign-item__name {
 	color: #6b7280;
 }
 
-.bf-assign-lock {
+.sf-assign-lock {
 	flex-shrink: 0;
 	display: flex;
 	align-items: center;
@@ -584,18 +584,18 @@
 	height: 20px;
 }
 
-.bf-assign-lock .dashicons {
+.sf-assign-lock .dashicons {
 	width: 16px;
 	height: 16px;
 	font-size: 16px;
 	color: #9ca3af;
 }
 
-.bf-assign-locked:hover .bf-assign-lock .dashicons {
+.sf-assign-locked:hover .sf-assign-lock .dashicons {
 	color: #6d28d9;
 }
 
-.bf-assign-upgrade-pill {
+.sf-assign-upgrade-pill {
 	flex-shrink: 0;
 	padding: 3px 9px;
 	border-radius: 999px;

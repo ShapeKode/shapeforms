@@ -91,14 +91,14 @@
 }
 
 /* ── Grid ─────────────────────────────────────────────────────────────────── */
-.bf-int-grid {
+.sf-int-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 	gap: 12px;
 }
 
 /* ── Card ─────────────────────────────────────────────────────────────────── */
-.bf-int-card {
+.sf-int-card {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -111,18 +111,18 @@
 	transition: border-color 0.14s, box-shadow 0.14s;
 }
 
-.bf-int-card:hover {
+.sf-int-card:hover {
 	border-color: #d0d5dd;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.bf-int-card.is-on {
+.sf-int-card.is-on {
 	border-color: #6d28d9;
 	background: #f5f3ff;
 }
 
 /* Icon */
-.bf-int-card__icon {
+.sf-int-card__icon {
 	width: 42px;
 	height: 42px;
 	border-radius: 10px;
@@ -133,14 +133,14 @@
 	margin-bottom: 10px;
 }
 
-.bf-int-card__icon .dashicons {
+.sf-int-card__icon .dashicons {
 	font-size: 20px;
 	width: 20px;
 	height: 20px;
 }
 
 /* Name */
-.bf-int-card__name {
+.sf-int-card__name {
 	display: block;
 	font-size: 13px;
 	font-weight: 700;
@@ -150,7 +150,7 @@
 }
 
 /* Description */
-.bf-int-card__desc {
+.sf-int-card__desc {
 	display: block;
 	font-size: 11px;
 	color: #98a2b3;
@@ -160,7 +160,7 @@
 }
 
 /* Actions row */
-.bf-int-card__actions {
+.sf-int-card__actions {
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -170,7 +170,7 @@
 }
 
 /* Static pro-available note */
-.bf-int-card__pro-note {
+.sf-int-card__pro-note {
 	font-size: 11px;
 	color: #6b7280;
 	font-style: italic;
@@ -178,11 +178,11 @@
 
 /* Pro is installed but its license isn't active — same amber "Locked" treatment
    as ShapeForms Pro's own Features tab, so the two screens read as one product. */
-.bf-int-card.is-locked {
+.sf-int-card.is-locked {
 	opacity: 0.75;
 }
 
-.bf-int-card__locked-badge {
+.sf-int-card__locked-badge {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -198,12 +198,12 @@
 	text-decoration: none;
 }
 
-a.bf-int-card__locked-badge:hover {
+a.sf-int-card__locked-badge:hover {
 	background: #fbe7bb;
 	color: #6b4d0c;
 }
 
-.bf-int-card__locked-badge .dashicons {
+.sf-int-card__locked-badge .dashicons {
 	font-size: 12px;
 	width: 12px;
 	height: 12px;
@@ -211,7 +211,7 @@ a.bf-int-card__locked-badge:hover {
 }
 
 /* Settings button — hidden until enabled */
-.bf-int-card__settings {
+.sf-int-card__settings {
 	display: none;
 	align-items: center;
 	justify-content: center;
@@ -226,11 +226,11 @@ a.bf-int-card__locked-badge:hover {
 	padding: 0;
 }
 
-.bf-int-card.is-on .bf-int-card__settings {
+.sf-int-card.is-on .sf-int-card__settings {
 	display: flex;
 }
 
-.bf-int-card__settings .dashicons {
+.sf-int-card__settings .dashicons {
 	font-size: 16px;
 	width: 16px;
 	height: 16px;
@@ -238,17 +238,17 @@ a.bf-int-card__locked-badge:hover {
 	transition: color 0.14s;
 }
 
-.bf-int-card__settings:hover {
+.sf-int-card__settings:hover {
 	border-color: #6d28d9;
 	background: #f5f3ff;
 }
 
-.bf-int-card__settings:hover .dashicons {
+.sf-int-card__settings:hover .dashicons {
 	color: #6d28d9;
 }
 
 /* ── Toggle switch ───────────────────────────────────────────────────────── */
-.bf-int-toggle {
+.sf-int-toggle {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -256,14 +256,14 @@ a.bf-int-card__locked-badge:hover {
 	flex-shrink: 0;
 }
 
-.bf-int-toggle input[type="checkbox"] {
+.sf-int-toggle input[type="checkbox"] {
 	position: absolute;
 	opacity: 0;
 	width: 0;
 	height: 0;
 }
 
-.bf-int-toggle__track {
+.sf-int-toggle__track {
 	display: block;
 	width: 36px;
 	height: 20px;
@@ -273,7 +273,7 @@ a.bf-int-card__locked-badge:hover {
 	position: relative;
 }
 
-.bf-int-toggle__track::after {
+.sf-int-toggle__track::after {
 	content: '';
 	position: absolute;
 	top: 2px;
@@ -286,21 +286,21 @@ a.bf-int-card__locked-badge:hover {
 	transition: transform 0.15s;
 }
 
-.bf-int-toggle input:checked + .bf-int-toggle__track {
+.sf-int-toggle input:checked + .sf-int-toggle__track {
 	background: #6d28d9;
 }
 
-.bf-int-toggle input:checked + .bf-int-toggle__track::after {
+.sf-int-toggle input:checked + .sf-int-toggle__track::after {
 	transform: translateX(16px);
 }
 
-.bf-int-toggle input:disabled + .bf-int-toggle__track {
+.sf-int-toggle input:disabled + .sf-int-toggle__track {
 	opacity: 0.5;
 	cursor: wait;
 }
 
 /* ── Modal ────────────────────────────────────────────────────────────────── */
-.bf-conn-modal {
+.sf-conn-modal {
 	position: fixed;
 	inset: 0;
 	z-index: 100100;
@@ -309,11 +309,11 @@ a.bf-int-card__locked-badge:hover {
 	justify-content: center;
 }
 
-.bf-conn-modal[hidden] {
+.sf-conn-modal[hidden] {
 	display: none;
 }
 
-.bf-conn-modal__backdrop {
+.sf-conn-modal__backdrop {
 	position: absolute;
 	inset: 0;
 	background: rgba(15, 23, 42, 0.55);
@@ -321,7 +321,7 @@ a.bf-int-card__locked-badge:hover {
 	backdrop-filter: blur(2px);
 }
 
-.bf-conn-modal__dialog {
+.sf-conn-modal__dialog {
 	position: relative;
 	z-index: 1;
 	background: #fff;
@@ -333,15 +333,15 @@ a.bf-int-card__locked-badge:hover {
 	flex-direction: column;
 	box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28), 0 4px 12px rgba(15, 23, 42, 0.1);
 	overflow: hidden;
-	animation: bf-modal-in 0.18s ease;
+	animation: sf-modal-in 0.18s ease;
 }
 
-@keyframes bf-modal-in {
+@keyframes sf-modal-in {
 	from { opacity: 0; transform: translateY(10px) scale(0.985); }
 	to   { opacity: 1; transform: none; }
 }
 
-.bf-conn-modal__head {
+.sf-conn-modal__head {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -350,7 +350,7 @@ a.bf-int-card__locked-badge:hover {
 	background: #fff;
 }
 
-.bf-conn-modal__title {
+.sf-conn-modal__title {
 	flex: 1;
 	font-size: 16px;
 	font-weight: 700;
@@ -358,7 +358,7 @@ a.bf-int-card__locked-badge:hover {
 	letter-spacing: -0.01em;
 }
 
-.bf-conn-modal__close {
+.sf-conn-modal__close {
 	width: 30px;
 	height: 30px;
 	display: flex;
@@ -375,12 +375,12 @@ a.bf-int-card__locked-badge:hover {
 	transition: background 0.14s, color 0.14s;
 }
 
-.bf-conn-modal__close:hover {
+.sf-conn-modal__close:hover {
 	background: #e2e8f0;
 	color: #1e293b;
 }
 
-.bf-conn-modal__body {
+.sf-conn-modal__body {
 	padding: 22px 24px;
 	overflow-y: auto;
 	flex: 1;
@@ -389,7 +389,7 @@ a.bf-int-card__locked-badge:hover {
 	gap: 16px;
 }
 
-.bf-conn-modal__foot {
+.sf-conn-modal__foot {
 	padding: 16px 24px;
 	border-top: 1px solid #e2e8f0;
 	display: flex;
@@ -398,29 +398,29 @@ a.bf-int-card__locked-badge:hover {
 	background: #f8fafc;
 }
 
-.bf-conn-modal__status {
+.sf-conn-modal__status {
 	flex: 1;
 	font-size: 12px;
 	color: #64748b;
 }
 
-.bf-conn-modal__status.is-ok {
+.sf-conn-modal__status.is-ok {
 	color: #15803d;
 	font-weight: 600;
 }
 
-.bf-conn-modal__status.is-error {
+.sf-conn-modal__status.is-error {
 	color: #d63638;
 }
 
-.bf-conn-modal__actions {
+.sf-conn-modal__actions {
 	display: flex;
 	gap: 8px;
 	flex-shrink: 0;
 }
 
 /* Footer buttons: round to match the modal; keep WP primary/secondary colors. */
-.bf-conn-modal__foot .button {
+.sf-conn-modal__foot .button {
 	min-height: 36px;
 	height: auto;
 	padding: 5px 16px;
@@ -436,34 +436,34 @@ a.bf-int-card__locked-badge:hover {
 }
 
 /* ── Modal form rows ──────────────────────────────────────────────────────── */
-.bf-modal-row {
+.sf-modal-row {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 }
 
-.bf-modal-row--inline {
+.sf-modal-row--inline {
 	flex-direction: row;
 	align-items: center;
 	gap: 10px;
 }
 
-.bf-modal-label {
+.sf-modal-label {
 	font-size: 12.5px;
 	font-weight: 600;
 	color: #475569;
 }
 
-.bf-modal-req {
+.sf-modal-req {
 	color: #dc2626;
 }
 
-.bf-modal-hint {
+.sf-modal-hint {
 	font-weight: 400;
 	color: #94a3b8;
 }
 
-.bf-modal-check-label {
+.sf-modal-check-label {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -472,7 +472,7 @@ a.bf-int-card__locked-badge:hover {
 	cursor: pointer;
 }
 
-.bf-modal-section-title {
+.sf-modal-section-title {
 	font-size: 11px;
 	font-weight: 700;
 	color: #94a3b8;
@@ -483,23 +483,23 @@ a.bf-int-card__locked-badge:hover {
 	margin-top: 4px;
 }
 
-.bf-modal-hint-text {
+.sf-modal-hint-text {
 	font-size: 12px;
 	color: #94a3b8;
 	margin: 0;
 	line-height: 1.5;
 }
 
-.bf-modal-hint-text.is-error {
+.sf-modal-hint-text.is-error {
 	color: #d63638;
 }
 
 /* Modal inputs */
-.bf-conn-modal__body .regular-text,
-.bf-conn-modal__body .large-text,
-.bf-conn-modal__body input[type="text"],
-.bf-conn-modal__body input[type="password"],
-.bf-conn-modal__body select {
+.sf-conn-modal__body .regular-text,
+.sf-conn-modal__body .large-text,
+.sf-conn-modal__body input[type="text"],
+.sf-conn-modal__body input[type="password"],
+.sf-conn-modal__body select {
 	width: 100%;
 	max-width: unset;
 	box-sizing: border-box;
@@ -513,7 +513,7 @@ a.bf-int-card__locked-badge:hover {
 	transition: border-color 0.14s, box-shadow 0.14s;
 }
 
-.bf-conn-modal__body select {
+.sf-conn-modal__body select {
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	appearance: none;
@@ -525,18 +525,18 @@ a.bf-int-card__locked-badge:hover {
 	cursor: pointer;
 }
 
-.bf-conn-modal__body .regular-text:focus,
-.bf-conn-modal__body .large-text:focus,
-.bf-conn-modal__body input[type="text"]:focus,
-.bf-conn-modal__body input[type="password"]:focus,
-.bf-conn-modal__body select:focus {
+.sf-conn-modal__body .regular-text:focus,
+.sf-conn-modal__body .large-text:focus,
+.sf-conn-modal__body input[type="text"]:focus,
+.sf-conn-modal__body input[type="password"]:focus,
+.sf-conn-modal__body select:focus {
 	border-color: #6d28d9;
 	box-shadow: 0 0 0 3px rgba(,,, 0.14);
 	outline: none;
 }
 
 /* Loading */
-.bf-loading-msg {
+.sf-loading-msg {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -544,33 +544,33 @@ a.bf-int-card__locked-badge:hover {
 	color: #6d28d9;
 }
 
-.bf-spinner {
+.sf-spinner {
 	display: inline-block;
 	width: 12px;
 	height: 12px;
 	border: 2px solid currentColor;
 	border-top-color: transparent;
 	border-radius: 50%;
-	animation: bf-spin 0.7s linear infinite;
+	animation: sf-spin 0.7s linear infinite;
 	flex-shrink: 0;
 }
 
-@keyframes bf-spin {
+@keyframes sf-spin {
 	to { transform: rotate(360deg); }
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 782px) {
-	.bf-int-grid {
+	.sf-int-grid {
 		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 		gap: 8px;
 	}
 
-	.bf-int-card {
+	.sf-int-card {
 		padding: 16px 10px 12px;
 	}
 
-	.bf-conn-modal__dialog {
+	.sf-conn-modal__dialog {
 		width: calc(100vw - 24px);
 	}
 }

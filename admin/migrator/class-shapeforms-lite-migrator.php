@@ -56,11 +56,6 @@ class ShapeForms_Lite_Migrator {
 	 */
 	public function init() {
 		add_action( 'admin_init', array( $this, 'handle_import' ) );
-
-		// Old [boldform] shortcodes and BoldForm blocks keep rendering (as their
-		// imported ShapeForms form) after BoldForm is deactivated.
-		$this->load_default_sources();
-		add_action( 'init', array( 'ShapeForms_Lite_Source_BoldForm', 'register_legacy_embeds' ), 99 );
 	}
 
 	/**
@@ -85,7 +80,7 @@ class ShapeForms_Lite_Migrator {
 		 *
 		 * @param array<int, ShapeForms_Lite_Migration_Source> $sources Source objects.
 		 */
-		$registered = apply_filters( 'shapeforms_migration_sources', array( new ShapeForms_Lite_Source_BoldForm(), new ShapeForms_Lite_Source_CF7() ) );
+		$registered = apply_filters( 'shapeforms_migration_sources', array( new ShapeForms_Lite_Source_CF7() ) );
 
 		$this->sources = array();
 
@@ -642,7 +637,7 @@ class ShapeForms_Lite_Migrator {
 			$this->mark_imported( $slug, $source_id, $result->form_id );
 		}
 
-		// Optional per-source follow-up (e.g. BoldForm copies the form's entries).
+		// Optional per-source follow-up (e.g. copying the form's entries).
 		if ( method_exists( $source, 'after_import' ) ) {
 			$extra = $source->after_import( $source_id, $result->form_id );
 
@@ -853,6 +848,5 @@ class ShapeForms_Lite_Migrator {
 	 */
 	private function load_default_sources() {
 		require_once SHAPEFORMS_LITE_PATH . 'admin/migrator/sources/class-shapeforms-lite-source-cf7.php';
-		require_once SHAPEFORMS_LITE_PATH . 'admin/migrator/sources/class-shapeforms-lite-source-boldform.php';
 	}
 }

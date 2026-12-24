@@ -472,7 +472,7 @@
 		} );
 	};
 
-	window.Sortable = {
+	window.shapeformsSortable = {
 		create: function ( el, options ) {
 			return new Sortable( el, options );
 		}

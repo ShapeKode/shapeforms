@@ -378,7 +378,7 @@
 				return;
 			}
 
-			var id = 'bf_' + stamp + '_' + index;
+			var id = 'sf_' + stamp + '_' + index;
 
 			if ( field.ref ) {
 				idByRef[ field.ref ] = id;

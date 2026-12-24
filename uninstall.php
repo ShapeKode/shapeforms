@@ -35,8 +35,6 @@ $shapeforms_lite_uninstall_site = static function () use ( $wpdb ) {
 	delete_option( 'shapeforms_lite_ai_provider' ); // Which AI provider is selected.
 	delete_option( 'shapeforms_lite_ai_models' );   // Optional per-provider model overrides.
 	delete_option( 'shapeforms_migration_map' );    // Form Migrator: source form => ShapeForms form.
-	delete_option( 'shapeforms_migration_boldform_entries' );        // BoldForm import: entries copied so far.
-	delete_option( 'shapeforms_migration_boldform_settings_noted' ); // BoldForm import: one-time settings note shown.
 
 	/*
 	 * The AI model catalogue is cached per provider, and generations are rate
@@ -50,6 +48,17 @@ $shapeforms_lite_uninstall_site = static function () use ( $wpdb ) {
 		 WHERE option_name LIKE '\\_transient\\_shapeforms_ai\\_%'
 			OR option_name LIKE '\\_transient\\_timeout\\_shapeforms_ai\\_%'"
 	);
+
+	// Appsero usage-statistics choices and its weekly event.
+	delete_option( 'shapeforms_allow_tracking' );
+	delete_option( 'shapeforms_tracking_notice' );
+	delete_option( 'shapeforms_tracking_last_send' );
+	delete_option( 'shapeforms_tracking_skipped' );
+	wp_clear_scheduled_hook( 'shapeforms_tracker_send_event' );
+
+	// Cached form lists for the block and Elementor pickers.
+	delete_transient( 'shapeforms_lite_block_form_options' );
+	delete_transient( 'shapeforms_lite_elementor_form_options' );
 
 	// Clear any pending integration-dispatch cron events for this site.
 	wp_clear_scheduled_hook( 'shapeforms_integration_dispatch' );

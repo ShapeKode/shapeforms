@@ -93,11 +93,11 @@
 	// Toggle (enable/disable)
 	// =====================================================================
 
-	$( document ).on( 'change', '.bf-toggle-input', function () {
+	$( document ).on( 'change', '.sf-toggle-input', function () {
 		var $cb   = $( this );
 		var type  = String( $cb.data( 'type' ) );
 		var on    = $cb.is( ':checked' );
-		var $row  = $cb.closest( '.bf-int-card' );
+		var $row  = $cb.closest( '.sf-int-card' );
 
 		$cb.prop( 'disabled', true );
 
@@ -122,7 +122,7 @@
 				if ( res && res.data && 'needs_setup' === res.data.code ) {
 					// Remember the admin wanted this ON so Save can enable it for them.
 					pendingEnableType = type;
-					$( '.bf-settings-btn[data-type="' + type + '"]' ).trigger( 'click' );
+					$( '.sf-settings-btn[data-type="' + type + '"]' ).trigger( 'click' );
 				}
 			}
 		} )
@@ -138,7 +138,7 @@
 	// Settings button → open modal
 	// =====================================================================
 
-	$( document ).on( 'click', '.bf-settings-btn', function () {
+	$( document ).on( 'click', '.sf-settings-btn', function () {
 		var type = String( $( this ).data( 'type' ) );
 		var def  = typeDefBySlug( type );
 		if ( ! def ) return;
@@ -148,9 +148,9 @@
 		fetchedLists = [];
 
 		var title = escHtml( def.label ) + ' Settings';
-		$( '#bf-conn-modal-title' ).html( title );
-		$( '#bf-conn-modal-status' ).text( '' ).removeClass( 'is-error is-ok' );
-		$( '#bf-conn-modal-body' ).html( buildModalBody( def, editingConn ) );
+		$( '#sf-conn-modal-title' ).html( title );
+		$( '#sf-conn-modal-status' ).text( '' ).removeClass( 'is-error is-ok' );
+		$( '#sf-conn-modal-body' ).html( buildModalBody( def, editingConn ) );
 
 		// Pre-load lists if a key is already stored (fetched server-side by conn
 		// ID), or for keyless dropdown integrations (e.g. FluentCRM) that need no
@@ -160,8 +160,8 @@
 			doFetchLists( false );
 		}
 
-		$( '#bf-conn-modal' ).removeAttr( 'hidden' );
-		$( '#bf-conn-modal-body input' ).first().trigger( 'focus' );
+		$( '#sf-conn-modal' ).removeAttr( 'hidden' );
+		$( '#sf-conn-modal-body input' ).first().trigger( 'focus' );
 	} );
 
 	// =====================================================================
@@ -169,7 +169,7 @@
 	// =====================================================================
 
 	function closeModal() {
-		$( '#bf-conn-modal' ).attr( 'hidden', true );
+		$( '#sf-conn-modal' ).attr( 'hidden', true );
 		editingType       = null;
 		editingConn       = null;
 		fetchedLists      = [];
@@ -192,9 +192,9 @@
 
 				if ( field.type === 'checkbox' ) {
 					html +=
-						'<div class="bf-modal-row bf-modal-row--inline">' +
-							'<label class="bf-modal-check-label">' +
-								'<input type="checkbox" id="bf-conn-' + escHtml( field.key ) + '" data-field-key="' + escHtml( field.key ) + '"' + ( conn[ field.key ] ? ' checked' : '' ) + '>' +
+						'<div class="sf-modal-row sf-modal-row--inline">' +
+							'<label class="sf-modal-check-label">' +
+								'<input type="checkbox" id="sf-conn-' + escHtml( field.key ) + '" data-field-key="' + escHtml( field.key ) + '"' + ( conn[ field.key ] ? ' checked' : '' ) + '>' +
 								' ' + escHtml( field.label ) +
 							'</label>' +
 						'</div>';
@@ -211,25 +211,25 @@
 					? ( i18n.keepKey || 'Saved — leave blank to keep current key' )
 					: ( field.placeholder || '' );
 				html +=
-					'<div class="bf-modal-row">' +
-						'<label class="bf-modal-label" for="bf-conn-' + escHtml( field.key ) + '">' +
+					'<div class="sf-modal-row">' +
+						'<label class="sf-modal-label" for="sf-conn-' + escHtml( field.key ) + '">' +
 							escHtml( field.label ) +
-							( field.required ? ' <span class="bf-modal-req">*</span>' : '' ) +
+							( field.required ? ' <span class="sf-modal-req">*</span>' : '' ) +
 						'</label>' +
 						( field.type === 'textarea'
-							? '<textarea id="bf-conn-' + escHtml( field.key ) + '" data-field-key="' + escHtml( field.key ) + '" class="large-text" rows="4" placeholder="' + escHtml( placeholder ) + '">' + escHtml( fieldValue ) + '</textarea>'
-							: '<input type="' + inputType + '" id="bf-conn-' + escHtml( field.key ) + '" data-field-key="' + escHtml( field.key ) + '" class="regular-text" value="' + escHtml( fieldValue ) + '" placeholder="' + escHtml( placeholder ) + '" autocomplete="' + ( isPassword ? 'new-password' : 'off' ) + '">'
+							? '<textarea id="sf-conn-' + escHtml( field.key ) + '" data-field-key="' + escHtml( field.key ) + '" class="large-text" rows="4" placeholder="' + escHtml( placeholder ) + '">' + escHtml( fieldValue ) + '</textarea>'
+							: '<input type="' + inputType + '" id="sf-conn-' + escHtml( field.key ) + '" data-field-key="' + escHtml( field.key ) + '" class="regular-text" value="' + escHtml( fieldValue ) + '" placeholder="' + escHtml( placeholder ) + '" autocomplete="' + ( isPassword ? 'new-password' : 'off' ) + '">'
 						) +
 					'</div>';
 			} );
 		} else {
-			html += '<p class="bf-modal-hint-text">No configuration fields available for this integration.</p>';
+			html += '<p class="sf-modal-hint-text">No configuration fields available for this integration.</p>';
 		}
 
 		// Field mapping note.
 		html +=
-			'<div class="bf-modal-section-title">Field Mapping</div>' +
-			'<p class="bf-modal-hint-text">Email, first name, and last name are mapped per-form in the form builder\'s Integrations panel.</p>';
+			'<div class="sf-modal-section-title">Field Mapping</div>' +
+			'<p class="sf-modal-hint-text">Email, first name, and last name are mapped per-form in the form builder\'s Integrations panel.</p>';
 
 		return html;
 	}
@@ -242,17 +242,17 @@
 		// Keyless types (e.g. FluentCRM) auto-load on open, so show the spinner.
 		if ( ! conn.has_key && ! keyless ) {
 			return (
-				'<div class="bf-modal-row" id="bf-list-row">' +
-					'<label class="bf-modal-label">' + escHtml( listLabel ) + '</label>' +
-					'<p class="bf-modal-hint-text">Enter your API key and click <strong>Test Connection</strong> to load lists.</p>' +
+				'<div class="sf-modal-row" id="sf-list-row">' +
+					'<label class="sf-modal-label">' + escHtml( listLabel ) + '</label>' +
+					'<p class="sf-modal-hint-text">Enter your API key and click <strong>Test Connection</strong> to load lists.</p>' +
 				'</div>'
 			);
 		}
 
 		return (
-			'<div class="bf-modal-row" id="bf-list-row">' +
-				'<label class="bf-modal-label">' + escHtml( listLabel ) + ' <span class="bf-modal-req">*</span></label>' +
-				'<span class="bf-loading-msg"><span class="bf-spinner"></span> Loading…</span>' +
+			'<div class="sf-modal-row" id="sf-list-row">' +
+				'<label class="sf-modal-label">' + escHtml( listLabel ) + ' <span class="sf-modal-req">*</span></label>' +
+				'<span class="sf-loading-msg"><span class="sf-spinner"></span> Loading…</span>' +
 			'</div>'
 		);
 	}
@@ -262,9 +262,9 @@
 		var listLabel = def ? ( def.list_label || 'List' ) : 'List';
 
 		if ( ! lists || ! lists.length ) {
-			$( '#bf-list-row' ).html(
-				'<label class="bf-modal-label">' + escHtml( listLabel ) + '</label>' +
-				'<p class="bf-modal-hint-text is-error">No lists found.</p>'
+			$( '#sf-list-row' ).html(
+				'<label class="sf-modal-label">' + escHtml( listLabel ) + '</label>' +
+				'<p class="sf-modal-hint-text is-error">No lists found.</p>'
 			);
 			return;
 		}
@@ -274,9 +274,9 @@
 				return '<option value="' + escHtml( l.id ) + '"' + ( String( l.id ) === String( savedId || '' ) ? ' selected' : '' ) + '>' + escHtml( l.name ) + '</option>';
 			} ).join( '' );
 
-		$( '#bf-list-row' ).html(
-			'<label class="bf-modal-label">' + escHtml( listLabel ) + ' <span class="bf-modal-req">*</span></label>' +
-			'<select id="bf-conn-list_id" data-field-key="list_id">' + opts + '</select>'
+		$( '#sf-list-row' ).html(
+			'<label class="sf-modal-label">' + escHtml( listLabel ) + ' <span class="sf-modal-req">*</span></label>' +
+			'<select id="sf-conn-list_id" data-field-key="list_id">' + opts + '</select>'
 		);
 	}
 
@@ -287,10 +287,10 @@
 	function doFetchLists( fromTestBtn ) {
 		if ( fromTestBtn ) {
 			setStatus( i18n.testing || 'Testing…', '' );
-			$( '#bf-conn-test-btn' ).prop( 'disabled', true ).text( i18n.testing || 'Testing…' );
+			$( '#sf-conn-test-btn' ).prop( 'disabled', true ).text( i18n.testing || 'Testing…' );
 		}
 
-		var typedKey = $.trim( $( '#bf-conn-api_key' ).val() || '' );
+		var typedKey = $.trim( $( '#sf-conn-api_key' ).val() || '' );
 		var keyless  = isKeylessType( typeDefBySlug( editingType ) );
 
 		var onDone = function ( res ) {
@@ -306,7 +306,7 @@
 		};
 		var onFail   = function () { setStatus( 'Request failed.', 'is-error' ); };
 		var onAlways = function () {
-			$( '#bf-conn-test-btn' ).prop( 'disabled', false ).text( i18n.test || 'Test Connection' );
+			$( '#sf-conn-test-btn' ).prop( 'disabled', false ).text( i18n.test || 'Test Connection' );
 		};
 
 		if ( typedKey || keyless ) {
@@ -335,7 +335,7 @@
 	function doSave() {
 		var data = collectFormData();
 
-		$( '#bf-conn-save-btn' ).prop( 'disabled', true ).text( i18n.saving || 'Saving…' );
+		$( '#sf-conn-save-btn' ).prop( 'disabled', true ).text( i18n.saving || 'Saving…' );
 		setStatus( '', '' );
 
 		$.post( ajaxUrl, {
@@ -349,7 +349,7 @@
 				connections[ saved.id ] = saved;
 
 				// Update row attr.
-				var $row = $( '.bf-int-card[data-type="' + saved.type + '"]' );
+				var $row = $( '.sf-int-card[data-type="' + saved.type + '"]' );
 				$row.attr( 'data-conn-id', saved.id );
 
 				// If the admin reached this modal by clicking Enable on an
@@ -360,7 +360,7 @@
 				closeModal();
 
 				if ( enableNow ) {
-					var $cb = $row.find( '.bf-toggle-input' );
+					var $cb = $row.find( '.sf-toggle-input' );
 					if ( $cb.length && ! $cb.is( ':checked' ) ) {
 						$cb.prop( 'checked', true ).trigger( 'change' );
 					}
@@ -371,7 +371,7 @@
 		} )
 		.fail( function () { setStatus( 'Request failed.', 'is-error' ); } )
 		.always( function () {
-			$( '#bf-conn-save-btn' ).prop( 'disabled', false ).text( i18n.save || 'Save' );
+			$( '#sf-conn-save-btn' ).prop( 'disabled', false ).text( i18n.save || 'Save' );
 		} );
 	}
 
@@ -385,7 +385,7 @@
 			list_id: '',
 		};
 
-		$( '#bf-conn-modal-body [data-field-key]' ).each( function () {
+		$( '#sf-conn-modal-body [data-field-key]' ).each( function () {
 			var key = $( this ).data( 'field-key' );
 			if ( ! key ) return;
 			data[ key ] = $( this ).is( ':checkbox' ) ? $( this ).is( ':checked' ) : ( $( this ).val() || '' );
@@ -396,7 +396,7 @@
 
 	function collectExtraFields() {
 		var extra = {};
-		$( '#bf-conn-modal-body [data-field-key]' ).each( function () {
+		$( '#sf-conn-modal-body [data-field-key]' ).each( function () {
 			var key = $( this ).data( 'field-key' );
 			if ( key && key !== 'api_key' && key !== 'list_id' ) {
 				extra[ key ] = $( this ).val() || '';
@@ -406,17 +406,17 @@
 	}
 
 	function setStatus( msg, cls ) {
-		$( '#bf-conn-modal-status' ).text( msg ).removeClass( 'is-error is-ok' ).addClass( cls || '' );
+		$( '#sf-conn-modal-status' ).text( msg ).removeClass( 'is-error is-ok' ).addClass( cls || '' );
 	}
 
 	// =====================================================================
 	// Event delegation
 	// =====================================================================
 
-	$( document ).on( 'click', '#bf-conn-modal-close, #bf-conn-modal-cancel, #bf-conn-modal-backdrop', closeModal );
-	$( document ).on( 'click', '.bf-conn-modal__dialog', function ( e ) { e.stopPropagation(); } );
+	$( document ).on( 'click', '#sf-conn-modal-close, #sf-conn-modal-cancel, #sf-conn-modal-backdrop', closeModal );
+	$( document ).on( 'click', '.sf-conn-modal__dialog', function ( e ) { e.stopPropagation(); } );
 	$( document ).on( 'keydown', function ( e ) { if ( e.key === 'Escape' ) closeModal(); } );
-	$( document ).on( 'click', '#bf-conn-test-btn', function () { doFetchLists( true ); } );
-	$( document ).on( 'click', '#bf-conn-save-btn', doSave );
+	$( document ).on( 'click', '#sf-conn-test-btn', function () { doFetchLists( true ); } );
+	$( document ).on( 'click', '#sf-conn-save-btn', doSave );
 
 }( jQuery ) );

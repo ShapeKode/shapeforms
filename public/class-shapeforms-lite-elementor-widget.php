@@ -361,7 +361,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 					'em' => array( 'min' => 0, 'max' => 4, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-subfield-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-subfield-gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -385,7 +385,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-form__field input:not([type="checkbox"]):not([type="radio"]), {{WRAPPER}} .shapeforms-lite-form__field textarea, {{WRAPPER}} .shapeforms-lite-form__field select, {{WRAPPER}} .shapeforms-lite-form__field .bf-select__trigger' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .shapeforms-lite-form__field input:not([type="checkbox"]):not([type="radio"]), {{WRAPPER}} .shapeforms-lite-form__field textarea, {{WRAPPER}} .shapeforms-lite-form__field select, {{WRAPPER}} .shapeforms-lite-form__field .sf-select__trigger' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -470,7 +470,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Sub-label Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-sublabel-color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-sublabel-color: {{VALUE}};',
 				),
 			)
 		);
@@ -520,7 +520,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 30, 'max' => 80 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-form__field input:not([type="checkbox"]):not([type="radio"]), {{WRAPPER}} .shapeforms-lite-form .bf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select' => 'height: {{SIZE}}{{UNIT}}; min-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .shapeforms-lite-form__field input:not([type="checkbox"]):not([type="radio"]), {{WRAPPER}} .shapeforms-lite-form .sf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select' => 'height: {{SIZE}}{{UNIT}}; min-height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -742,7 +742,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 12, 'max' => 60 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-choice-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-choice-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -797,7 +797,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Border Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-choice-border: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-choice-border: {{VALUE}};',
 				),
 			)
 		);
@@ -807,7 +807,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Background', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-choice-bg: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-choice-bg: {{VALUE}};',
 				),
 			)
 		);
@@ -820,7 +820,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Border Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-choice-hover-border: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-choice-hover-border: {{VALUE}};',
 				),
 			)
 		);
@@ -830,7 +830,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Background', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-choice-hover-bg: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-choice-hover-bg: {{VALUE}};',
 				),
 			)
 		);
@@ -843,7 +843,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Fill Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-choice-accent: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-choice-accent: {{VALUE}};',
 				),
 			)
 		);
@@ -853,7 +853,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Check/Dot Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-choice-icon: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-choice-icon: {{VALUE}};',
 				),
 			)
 		);
@@ -880,7 +880,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Placeholder Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__placeholder' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__placeholder' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -891,7 +891,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Arrow Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__arrow' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__arrow' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -900,7 +900,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'select_typography',
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select',
 			)
 		);
 
@@ -911,7 +911,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -923,7 +923,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -946,7 +946,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'name'     => 'select_background',
 				'label'    => __( 'Background', 'shapeforms' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select',
 			)
 		);
 		$this->add_control(
@@ -955,8 +955,8 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__trigger' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__value' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__trigger' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__value' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .shapeforms-lite-form select' => 'color: {{VALUE}};',
 				),
 			)
@@ -965,14 +965,14 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Border::get_type(),
 			array(
 				'name'     => 'select_border',
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select',
 			)
 		);
 		$this->add_group_control(
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'select_box_shadow',
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select',
 			)
 		);
 		$this->end_controls_tab();
@@ -984,7 +984,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Border Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-select-hover-border: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-select-hover-border: {{VALUE}};',
 				),
 			)
 		);
@@ -997,7 +997,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Border Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select.is-open .bf-select__trigger' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select.is-open .sf-select__trigger' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1007,7 +1007,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Background Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select.is-open .bf-select__trigger' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select.is-open .sf-select__trigger' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1017,7 +1017,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Ring Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select.is-open .bf-select__trigger' => 'box-shadow: 0 0 0 3px {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select.is-open .sf-select__trigger' => 'box-shadow: 0 0 0 3px {{VALUE}};',
 				),
 			)
 		);
@@ -1025,7 +1025,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'select_box_shadow_focus',
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select.is-open .bf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select:focus',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select.is-open .sf-select__trigger, {{WRAPPER}} .shapeforms-lite-form select:focus',
 			)
 		);
 		$this->end_controls_tab();
@@ -1049,7 +1049,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'name'     => 'select_dropdown_background',
 				'label'    => __( 'Panel Background', 'shapeforms' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__panel',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__panel',
 			)
 		);
 
@@ -1059,8 +1059,8 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Panel Border Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__panel' => 'border-color: {{VALUE}};',
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__search-wrap' => 'border-bottom-color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__panel' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__search-wrap' => 'border-bottom-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1072,7 +1072,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1081,7 +1081,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'select_panel_shadow',
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__panel',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__panel',
 			)
 		);
 
@@ -1102,7 +1102,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'name'     => 'select_search_background',
 				'label'    => __( 'Search Background', 'shapeforms' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__search-wrap, {{WRAPPER}} .shapeforms-lite-form .bf-select__panel-search',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__search-wrap, {{WRAPPER}} .shapeforms-lite-form .sf-select__panel-search',
 			)
 		);
 
@@ -1112,7 +1112,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Search Text Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__panel-search' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__panel-search' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1123,7 +1123,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Search Placeholder Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__panel-search::placeholder' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__panel-search::placeholder' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1143,7 +1143,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'select_option_typography',
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__option',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__option',
 			)
 		);
 
@@ -1153,7 +1153,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Checkmark Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__option.is-active .bf-select__check' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__option.is-active .sf-select__check' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1167,7 +1167,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'name'     => 'select_option_background',
 				'label'    => __( 'Background', 'shapeforms' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__option',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__option',
 			)
 		);
 		$this->add_control(
@@ -1176,8 +1176,8 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__option' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__option-text' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__option' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__option-text' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1190,7 +1190,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'name'     => 'select_option_hover_background',
 				'label'    => __( 'Background', 'shapeforms' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__option:hover',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__option:hover',
 			)
 		);
 		$this->add_control(
@@ -1199,7 +1199,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__option:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__option:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1212,7 +1212,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'name'     => 'select_option_active_background',
 				'label'    => __( 'Background', 'shapeforms' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .shapeforms-lite-form .bf-select__option.is-active',
+				'selector' => '{{WRAPPER}} .shapeforms-lite-form .sf-select__option.is-active',
 			)
 		);
 		$this->add_control(
@@ -1221,7 +1221,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form .bf-select__option.is-active' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form .sf-select__option.is-active' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1290,7 +1290,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-terms-link-hover: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-terms-link-hover: {{VALUE}};',
 				),
 			)
 		);
@@ -1439,7 +1439,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Border Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-terms-box-hover-border: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-terms-box-hover-border: {{VALUE}};',
 				),
 			)
 		);
@@ -1449,7 +1449,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Background', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-terms-box-hover-bg: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-terms-box-hover-bg: {{VALUE}};',
 				),
 			)
 		);
@@ -1472,7 +1472,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Check Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-form' => '--bf-terms-box-icon: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form' => '--sf-terms-box-icon: {{VALUE}};',
 				),
 			)
 		);
@@ -1510,7 +1510,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 16, 'max' => 60 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-star-rating' => '--bf-star-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .shapeforms-lite-star-rating' => '--sf-star-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -1533,7 +1533,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-star-rating' => '--bf-star-color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-star-rating' => '--sf-star-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1546,7 +1546,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-star-rating' => '--bf-star-hover: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-star-rating' => '--sf-star-hover: {{VALUE}};',
 				),
 			)
 		);
@@ -1566,7 +1566,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 		);
 
 		// NOTE: the slider markup carries the per-field builder values as INLINE
-		// custom properties (style="--bf-slider-color/-height"), and inline styles
+		// custom properties (style="--sf-slider-color/-height"), and inline styles
 		// outrank a stylesheet rule. So these two declarations use !important to let
 		// an explicitly-set Elementor value override the form's baked-in default.
 		// When left unset, Elementor emits no rule and the field default still wins.
@@ -1576,7 +1576,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Slider Color', 'shapeforms' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .shapeforms-lite-slider' => '--bf-slider-color: {{VALUE}} !important;',
+					'{{WRAPPER}} .shapeforms-lite-slider' => '--sf-slider-color: {{VALUE}} !important;',
 				),
 			)
 		);
@@ -1589,7 +1589,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 2, 'max' => 24 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .shapeforms-lite-slider' => '--bf-slider-height: {{SIZE}}{{UNIT}} !important;',
+					'{{WRAPPER}} .shapeforms-lite-slider' => '--sf-slider-height: {{SIZE}}{{UNIT}} !important;',
 				),
 			)
 		);
@@ -2103,7 +2103,7 @@ class ShapeForms_Lite_Elementor_Widget extends \Elementor\Widget_Base {
 				'selectors' => array(
 					'{{WRAPPER}} .shapeforms-lite-form__field-error'   => 'color: {{VALUE}};',
 					'{{WRAPPER}} .shapeforms-lite-form__required'      => 'color: {{VALUE}};',
-					'{{WRAPPER}} .shapeforms-lite-form__field.is-invalid input, {{WRAPPER}} .shapeforms-lite-form__field.is-invalid textarea, {{WRAPPER}} .shapeforms-lite-form__field.is-invalid select, {{WRAPPER}} .shapeforms-lite-form__field.is-invalid .bf-select__trigger' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .shapeforms-lite-form__field.is-invalid input, {{WRAPPER}} .shapeforms-lite-form__field.is-invalid textarea, {{WRAPPER}} .shapeforms-lite-form__field.is-invalid select, {{WRAPPER}} .shapeforms-lite-form__field.is-invalid .sf-select__trigger' => 'border-color: {{VALUE}};',
 				),
 			)
 		);

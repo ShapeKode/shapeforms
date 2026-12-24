@@ -41,3 +41,6 @@ phpcs.xml.dist
 README.md
 /RELEASE-COMPARISON-1.0.2-to-1.1.0.md
 /RELEASE-COMPARISON-1.1.0-to-1.1.1.md
+
+# Dev notes
+/ROADMAP.md

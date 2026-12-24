@@ -121,7 +121,7 @@ msgstr ""
 #: admin/class-shapeforms-lite-admin.php:2807
 #: admin/class-shapeforms-lite-integrations-page.php:324
 #: admin/class-shapeforms-lite-integrations-page.php:367
-#: shapeforms.php:316
+#: shapeforms.php:315
 msgid "Settings"
 msgstr ""
 
@@ -296,7 +296,7 @@ msgstr ""
 
 #: admin/admin-builder.php:380
 #: admin/class-shapeforms-lite-admin.php:2915
-#: shapeforms.php:311
+#: shapeforms.php:310
 msgid "Mobile"
 msgstr ""
 
@@ -327,7 +327,7 @@ msgstr ""
 #: admin/admin-builder.php:558
 #: admin/admin-builder.php:586
 #: admin/class-shapeforms-lite-admin.php:2281
-#: includes/class-shapeforms-lite-ai-builder.php:2043
+#: includes/class-shapeforms-lite-ai-builder.php:2050
 msgid "Close"
 msgstr ""
 
@@ -648,12 +648,12 @@ msgid "Option 1, Option 2"
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:833
-#: includes/class-shapeforms-lite-ai-builder.php:1887
+#: includes/class-shapeforms-lite-ai-builder.php:1894
 msgid "Option 1"
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:834
-#: includes/class-shapeforms-lite-ai-builder.php:1888
+#: includes/class-shapeforms-lite-ai-builder.php:1895
 msgid "Option 2"
 msgstr ""
 
@@ -811,7 +811,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:884
 #: admin/class-shapeforms-lite-integrations-page.php:345
-#: includes/class-shapeforms-lite-ai-builder.php:2042
+#: includes/class-shapeforms-lite-ai-builder.php:2049
 msgid "Cancel"
 msgstr ""
 
@@ -888,7 +888,7 @@ msgid "SVG"
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:908
-#: shapeforms.php:305
+#: shapeforms.php:304
 msgid "Image"
 msgstr ""
 
@@ -1374,7 +1374,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:1082
 #: public/class-shapeforms-lite-elementor-widget.php:740
-#: shapeforms.php:322
+#: shapeforms.php:321
 msgid "Size"
 msgstr ""
 
@@ -1414,7 +1414,7 @@ msgstr ""
 #: admin/class-shapeforms-lite-admin.php:1087
 #: admin/class-shapeforms-lite-admin.php:6067
 #: admin/migrator/sources/class-shapeforms-lite-source-cf7.php:846
-#: shapeforms.php:319
+#: shapeforms.php:318
 msgid "Text"
 msgstr ""
 
@@ -2147,7 +2147,7 @@ msgid "Permanently delete %d selected entries? This cannot be undone."
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:1509
-#: includes/class-shapeforms-lite-ai-builder.php:2045
+#: includes/class-shapeforms-lite-ai-builder.php:2052
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -2426,7 +2426,7 @@ msgstr ""
 #: admin/class-shapeforms-lite-admin.php:3387
 #: admin/class-shapeforms-lite-admin.php:3890
 #: admin/class-shapeforms-lite-integrations-page.php:369
-#: shapeforms.php:315
+#: shapeforms.php:314
 msgid "Tools"
 msgstr ""
 
@@ -2586,7 +2586,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:2760
 #: admin/class-shapeforms-lite-admin.php:2803
-#: shapeforms.php:318
+#: shapeforms.php:317
 msgid "Edit"
 msgstr ""
 
@@ -2749,7 +2749,7 @@ msgid "Select entry"
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:3288
-#: shapeforms.php:274
+#: shapeforms.php:273
 msgid "Star"
 msgstr ""
 
@@ -3295,7 +3295,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:6077
 #: admin/migrator/sources/class-shapeforms-lite-source-cf7.php:847
-#: shapeforms.php:289
+#: shapeforms.php:288
 msgid "Email"
 msgstr ""
 
@@ -3331,7 +3331,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:6122
 #: admin/migrator/sources/class-shapeforms-lite-source-cf7.php:849
-#: shapeforms.php:290
+#: shapeforms.php:289
 msgid "Phone"
 msgstr ""
 
@@ -3767,7 +3767,7 @@ msgstr ""
 
 #: admin/class-shapeforms-lite-integrations-page.php:718
 #: admin/class-shapeforms-lite-integrations-page.php:952
-#: shapeforms.php:308
+#: shapeforms.php:307
 msgid "Folder"
 msgstr ""
 
@@ -3818,7 +3818,7 @@ msgid "Create leads in Freshsales CRM."
 msgstr ""
 
 #: admin/class-shapeforms-lite-integrations-page.php:804
-#: shapeforms.php:341
+#: shapeforms.php:340
 msgid "View"
 msgstr ""
 
@@ -3935,85 +3935,85 @@ msgstr ""
 msgid "Invalid API key."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:132
+#: admin/migrator/class-shapeforms-lite-migrator.php:127
 msgid "Import your forms into ShapeForms"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:134
+#: admin/migrator/class-shapeforms-lite-migrator.php:129
 msgid "Already built forms in another plugin? Bring them over in a few clicks — fields, options, and basic settings are mapped for you. Activate one of the supported plugins below and its forms will appear here, ready to import."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:139
+#: admin/migrator/class-shapeforms-lite-migrator.php:134
 msgid "Supported sources"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:145
+#: admin/migrator/class-shapeforms-lite-migrator.php:140
 msgid "Not detected"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:153
+#: admin/migrator/class-shapeforms-lite-migrator.php:148
 msgid "More form plugins are being added over time."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:171
+#: admin/migrator/class-shapeforms-lite-migrator.php:166
 msgid "Import from another form plugin"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:173
+#: admin/migrator/class-shapeforms-lite-migrator.php:168
 msgid "Bring your existing forms into ShapeForms. Select a source below, then import the forms you want — fields and basic settings are mapped automatically."
 msgstr ""
 
 #. translators: %s: source plugin name, e.g. Contact Form 7.
-#: admin/migrator/class-shapeforms-lite-migrator.php:212
+#: admin/migrator/class-shapeforms-lite-migrator.php:207
 #, php-format
 msgid "No %s forms were found to import."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:231
+#: admin/migrator/class-shapeforms-lite-migrator.php:226
 msgid "Re-importing a form updates the one you imported before instead of creating a duplicate, and overwrites its fields with the source version."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:239
+#: admin/migrator/class-shapeforms-lite-migrator.php:234
 msgid "Select all forms"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:241
+#: admin/migrator/class-shapeforms-lite-migrator.php:236
 msgid "Form Name"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:242
-#: admin/migrator/class-shapeforms-lite-migrator.php:264
+#: admin/migrator/class-shapeforms-lite-migrator.php:237
+#: admin/migrator/class-shapeforms-lite-migrator.php:259
 msgid "Imported"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:243
+#: admin/migrator/class-shapeforms-lite-migrator.php:238
 msgid "Action"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:271
+#: admin/migrator/class-shapeforms-lite-migrator.php:266
 msgid "Re-import"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:271
+#: admin/migrator/class-shapeforms-lite-migrator.php:266
 msgid "Import Form"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:282
+#: admin/migrator/class-shapeforms-lite-migrator.php:277
 msgid "Import Selected"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:285
+#: admin/migrator/class-shapeforms-lite-migrator.php:280
 msgid "Import All Forms"
 msgstr ""
 
 #. translators: 1: number of forms created, 2: number updated.
-#: admin/migrator/class-shapeforms-lite-migrator.php:347
+#: admin/migrator/class-shapeforms-lite-migrator.php:342
 #, php-format
 msgid "Import complete — %1$d form(s) created, %2$d updated."
 msgstr ""
 
 #. translators: %d: number of entries copied.
-#: admin/migrator/class-shapeforms-lite-migrator.php:357
+#: admin/migrator/class-shapeforms-lite-migrator.php:352
 #, php-format
 msgid "%d entry copied."
 msgid_plural "%d entries copied."
@@ -4021,84 +4021,52 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of forms that failed to import.
-#: admin/migrator/class-shapeforms-lite-migrator.php:367
+#: admin/migrator/class-shapeforms-lite-migrator.php:362
 #, php-format
 msgid "%d form could not be imported."
 msgid_plural "%d forms could not be imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:390
+#: admin/migrator/class-shapeforms-lite-migrator.php:385
 msgid "Edit form"
 msgstr ""
 
 #. translators: %d: number of entries copied for this form.
-#: admin/migrator/class-shapeforms-lite-migrator.php:394
+#: admin/migrator/class-shapeforms-lite-migrator.php:389
 #, php-format
 msgid "(%d entry copied)"
 msgid_plural "(%d entries copied)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:409
+#: admin/migrator/class-shapeforms-lite-migrator.php:404
 msgid "Check:"
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:443
+#: admin/migrator/class-shapeforms-lite-migrator.php:438
 msgid "That import source is not available."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:451
+#: admin/migrator/class-shapeforms-lite-migrator.php:446
 msgid "Select at least one form to import."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:519
+#: admin/migrator/class-shapeforms-lite-migrator.php:514
 msgid "Import failed."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:584
+#: admin/migrator/class-shapeforms-lite-migrator.php:579
 msgid "No fields could be imported from this form."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:595
-#: admin/migrator/class-shapeforms-lite-migrator.php:637
+#: admin/migrator/class-shapeforms-lite-migrator.php:590
+#: admin/migrator/class-shapeforms-lite-migrator.php:632
 msgid "The form could not be saved."
 msgstr ""
 
-#: admin/migrator/class-shapeforms-lite-migrator.php:617
+#: admin/migrator/class-shapeforms-lite-migrator.php:612
 msgid "The form could not be updated."
-msgstr ""
-
-#: admin/migrator/sources/class-shapeforms-lite-source-boldform.php:72
-msgid "BoldForm"
-msgstr ""
-
-#: admin/migrator/sources/class-shapeforms-lite-source-boldform.php:131
-msgid "That BoldForm form could not be found."
-msgstr ""
-
-#: admin/migrator/sources/class-shapeforms-lite-source-boldform.php:165
-msgid "Its entries could not be copied."
-msgstr ""
-
-#: admin/migrator/sources/class-shapeforms-lite-source-boldform.php:290
-msgid "BoldForm's global settings (email, SMTP, captcha, integrations) were copied to ShapeForms."
-msgstr ""
-
-#: admin/migrator/sources/class-shapeforms-lite-source-boldform.php:300
-msgid "ShapeForms already has its own global settings, so BoldForm's were left as they are."
-msgstr ""
-
-#. translators: 1: field label, 2: field type.
-#: admin/migrator/sources/class-shapeforms-lite-source-boldform.php:369
-#, php-format
-msgid "\"%1$s\" (%2$s field) was not imported — this field type needs ShapeForms Pro."
-msgstr ""
-
-#. translators: %d: BoldForm form ID.
-#: admin/migrator/sources/class-shapeforms-lite-source-boldform.php:421
-#, php-format
-msgid "BoldForm #%d"
 msgstr ""
 
 #: admin/migrator/sources/class-shapeforms-lite-source-cf7.php:41
@@ -4197,8 +4165,12 @@ msgstr ""
 msgid "%1$s — %2$s"
 msgstr ""
 
+#: includes/appsero/Insights.php:744
+msgid "Once Weekly"
+msgstr ""
+
 #: includes/class-shapeforms-lite-ai-builder.php:244
-#: includes/class-shapeforms-lite-ai-builder.php:2044
+#: includes/class-shapeforms-lite-ai-builder.php:2051
 msgid "Describe the form you want before generating."
 msgstr ""
 
@@ -4210,97 +4182,97 @@ msgstr ""
 msgid "You have generated a lot of forms in a short time. Try again in a little while."
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:814
+#: includes/class-shapeforms-lite-ai-builder.php:821
 msgid "Add your AI provider API key under ShapeForms → Settings → AI to generate forms."
 msgstr ""
 
 #. translators: %s: the model id the admin selected.
-#: includes/class-shapeforms-lite-ai-builder.php:1191
+#: includes/class-shapeforms-lite-ai-builder.php:1198
 #, php-format
 msgid "%s did not return a usable form. Not every model can follow a strict JSON schema, whatever its listing claims — pick a different one under Model in Settings."
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:1196
-#: includes/class-shapeforms-lite-ai-builder.php:1315
+#: includes/class-shapeforms-lite-ai-builder.php:1203
+#: includes/class-shapeforms-lite-ai-builder.php:1322
 msgid "The AI service returned something unexpected. Please try again."
 msgstr ""
 
 #. translators: %s: the model id the admin selected.
-#: includes/class-shapeforms-lite-ai-builder.php:1268
+#: includes/class-shapeforms-lite-ai-builder.php:1275
 #, php-format
 msgid "%s took too long to answer. Some models are much slower than others — pick a faster one under Model in Settings, or try again when it is less busy."
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:1271
+#: includes/class-shapeforms-lite-ai-builder.php:1278
 msgid "The AI service took too long to answer. Please try again."
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:1278
+#: includes/class-shapeforms-lite-ai-builder.php:1285
 msgid "Could not reach the AI service. Check your connection and try again."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: includes/class-shapeforms-lite-ai-builder.php:1305
+#: includes/class-shapeforms-lite-ai-builder.php:1312
 #, php-format
 msgid "The AI service returned an error (HTTP %d)."
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2028
+#: includes/class-shapeforms-lite-ai-builder.php:2035
 msgid "A contact form with name, email and message"
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2029
+#: includes/class-shapeforms-lite-ai-builder.php:2036
 msgid "A job application with a CV upload"
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2030
+#: includes/class-shapeforms-lite-ai-builder.php:2037
 msgid "An event registration form"
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2031
+#: includes/class-shapeforms-lite-ai-builder.php:2038
 msgid "A customer feedback survey with a rating"
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2034
+#: includes/class-shapeforms-lite-ai-builder.php:2041
 msgid "Create with AI"
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2035
+#: includes/class-shapeforms-lite-ai-builder.php:2042
 msgid "Describe the form you need and let AI build it for you."
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2036
+#: includes/class-shapeforms-lite-ai-builder.php:2043
 msgid "Describe your form"
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2037
+#: includes/class-shapeforms-lite-ai-builder.php:2044
 msgid "Tell us what the form is for. The more specific you are, the better the result."
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2038
+#: includes/class-shapeforms-lite-ai-builder.php:2045
 msgid "e.g. A job application form for a barista role, with name, email, phone, CV upload and availability."
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2039
+#: includes/class-shapeforms-lite-ai-builder.php:2046
 msgid "Need a starting point?"
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2040
+#: includes/class-shapeforms-lite-ai-builder.php:2047
 msgid "Generate form"
 msgstr ""
 
-#: includes/class-shapeforms-lite-ai-builder.php:2041
+#: includes/class-shapeforms-lite-ai-builder.php:2048
 msgid "Building your form…"
 msgstr ""
 
 #. translators: %d: number of fields that could not be built.
-#: includes/class-shapeforms-lite-ai-builder.php:2047
+#: includes/class-shapeforms-lite-ai-builder.php:2054
 #, php-format
 msgid "%d field could not be built on this site and was skipped."
 msgstr ""
 
 #. translators: %d: number of fields that could not be built.
-#: includes/class-shapeforms-lite-ai-builder.php:2049
+#: includes/class-shapeforms-lite-ai-builder.php:2056
 #, php-format
 msgid "%d fields could not be built on this site and were skipped."
 msgstr ""
@@ -4500,7 +4472,7 @@ msgid "Checkmark Color"
 msgstr ""
 
 #: public/class-shapeforms-lite-elementor-widget.php:1265
-#: shapeforms.php:344
+#: shapeforms.php:343
 msgid "Link"
 msgstr ""
 
@@ -4730,7 +4702,7 @@ msgid "Search&hellip;"
 msgstr ""
 
 #: public/class-shapeforms-lite-shortcode.php:1828
-#: shapeforms.php:340
+#: shapeforms.php:339
 msgid "Search"
 msgstr ""
 
@@ -5585,239 +5557,239 @@ msgstr ""
 msgid "Zimbabwe"
 msgstr ""
 
-#: shapeforms.php:268
+#: shapeforms.php:267
 msgid "Check"
 msgstr ""
 
-#: shapeforms.php:269
+#: shapeforms.php:268
 msgid "Cross"
 msgstr ""
 
-#: shapeforms.php:270
+#: shapeforms.php:269
 msgid "Plus"
 msgstr ""
 
-#: shapeforms.php:271
+#: shapeforms.php:270
 msgid "Minus"
 msgstr ""
 
-#: shapeforms.php:272
+#: shapeforms.php:271
 msgid "Circle"
 msgstr ""
 
-#: shapeforms.php:273
+#: shapeforms.php:272
 msgid "Square"
 msgstr ""
 
-#: shapeforms.php:275
+#: shapeforms.php:274
 msgid "Heart"
 msgstr ""
 
-#: shapeforms.php:276
+#: shapeforms.php:275
 msgid "Thumbs up"
 msgstr ""
 
-#: shapeforms.php:277
+#: shapeforms.php:276
 msgid "Smile"
 msgstr ""
 
-#: shapeforms.php:278
+#: shapeforms.php:277
 msgid "Award"
 msgstr ""
 
-#: shapeforms.php:279
+#: shapeforms.php:278
 msgid "Flag"
 msgstr ""
 
-#: shapeforms.php:280
+#: shapeforms.php:279
 msgid "Bookmark"
 msgstr ""
 
-#: shapeforms.php:281
+#: shapeforms.php:280
 msgid "Bell"
 msgstr ""
 
-#: shapeforms.php:282
+#: shapeforms.php:281
 msgid "Info"
 msgstr ""
 
-#: shapeforms.php:283
+#: shapeforms.php:282
 msgid "Question"
 msgstr ""
 
-#: shapeforms.php:284
+#: shapeforms.php:283
 msgid "Warning"
 msgstr ""
 
-#: shapeforms.php:287
+#: shapeforms.php:286
 msgid "Person"
 msgstr ""
 
-#: shapeforms.php:288
+#: shapeforms.php:287
 msgid "People"
 msgstr ""
 
-#: shapeforms.php:291
+#: shapeforms.php:290
 msgid "Location"
 msgstr ""
 
-#: shapeforms.php:292
+#: shapeforms.php:291
 msgid "Globe"
 msgstr ""
 
-#: shapeforms.php:293
+#: shapeforms.php:292
 msgid "Home"
 msgstr ""
 
-#: shapeforms.php:294
+#: shapeforms.php:293
 msgid "Business"
 msgstr ""
 
-#: shapeforms.php:297
+#: shapeforms.php:296
 msgid "Cart"
 msgstr ""
 
-#: shapeforms.php:298
+#: shapeforms.php:297
 msgid "Tag"
 msgstr ""
 
-#: shapeforms.php:299
+#: shapeforms.php:298
 msgid "Card"
 msgstr ""
 
-#: shapeforms.php:300
+#: shapeforms.php:299
 msgid "Gift"
 msgstr ""
 
-#: shapeforms.php:301
+#: shapeforms.php:300
 msgid "Package"
 msgstr ""
 
-#: shapeforms.php:302
+#: shapeforms.php:301
 msgid "Delivery"
 msgstr ""
 
-#: shapeforms.php:306
+#: shapeforms.php:305
 msgid "Camera"
 msgstr ""
 
-#: shapeforms.php:307
+#: shapeforms.php:306
 msgid "Document"
 msgstr ""
 
-#: shapeforms.php:309
+#: shapeforms.php:308
 msgid "Print"
 msgstr ""
 
-#: shapeforms.php:310
+#: shapeforms.php:309
 msgid "Screen"
 msgstr ""
 
-#: shapeforms.php:312
+#: shapeforms.php:311
 msgid "Wireless"
 msgstr ""
 
-#: shapeforms.php:317
+#: shapeforms.php:316
 msgid "Cut"
 msgstr ""
 
-#: shapeforms.php:320
+#: shapeforms.php:319
 msgid "Layers"
 msgstr ""
 
-#: shapeforms.php:321
+#: shapeforms.php:320
 msgid "Grid"
 msgstr ""
 
-#: shapeforms.php:325
+#: shapeforms.php:324
 msgid "Calendar"
 msgstr ""
 
-#: shapeforms.php:326
+#: shapeforms.php:325
 msgid "Clock"
 msgstr ""
 
-#: shapeforms.php:327
+#: shapeforms.php:326
 msgid "Sun"
 msgstr ""
 
-#: shapeforms.php:328
+#: shapeforms.php:327
 msgid "Moon"
 msgstr ""
 
-#: shapeforms.php:329
+#: shapeforms.php:328
 msgid "Cloud"
 msgstr ""
 
-#: shapeforms.php:330
+#: shapeforms.php:329
 msgid "Water"
 msgstr ""
 
-#: shapeforms.php:331
+#: shapeforms.php:330
 msgid "Weather"
 msgstr ""
 
-#: shapeforms.php:332
+#: shapeforms.php:331
 msgid "Power"
 msgstr ""
 
-#: shapeforms.php:333
+#: shapeforms.php:332
 msgid "Anchor"
 msgstr ""
 
-#: shapeforms.php:334
+#: shapeforms.php:333
 msgid "Compass"
 msgstr ""
 
-#: shapeforms.php:337
+#: shapeforms.php:336
 msgid "Chart"
 msgstr ""
 
-#: shapeforms.php:338
+#: shapeforms.php:337
 msgid "Growth"
 msgstr ""
 
-#: shapeforms.php:339
+#: shapeforms.php:338
 msgid "Target"
 msgstr ""
 
-#: shapeforms.php:342
+#: shapeforms.php:341
 msgid "Lock"
 msgstr ""
 
-#: shapeforms.php:343
+#: shapeforms.php:342
 msgid "Shield"
 msgstr ""
 
-#: shapeforms.php:345
+#: shapeforms.php:344
 msgid "Send"
 msgstr ""
 
-#: shapeforms.php:346
+#: shapeforms.php:345
 msgid "Download"
 msgstr ""
 
-#: shapeforms.php:347
+#: shapeforms.php:346
 msgid "Upload"
 msgstr ""
 
-#: shapeforms.php:348
+#: shapeforms.php:347
 msgid "Refresh"
 msgstr ""
 
-#: shapeforms.php:349
+#: shapeforms.php:348
 msgid "Arrow"
 msgstr ""
 
-#: shapeforms.php:350
+#: shapeforms.php:349
 msgid "Navigation"
 msgstr ""
 
-#: shapeforms.php:351
+#: shapeforms.php:350
 msgid "Book"
 msgstr ""
 
-#: shapeforms.php:352
+#: shapeforms.php:351
 msgid "Food & drink"
 msgstr ""
 

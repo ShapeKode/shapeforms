@@ -5,102 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShapeForms &mdash; Developer Guide</title>
 <style>
-:root{--bf-primary:#0f766e;--bf-dark:#0f172a;--bf-text:#334155;--bf-muted:#64748b;--bf-border:#e2e8f0;--bf-bg:#f8fafc;--bf-code-bg:#f1f5f9;--bf-link:#2563eb;--bf-sidebar-w:260px}
+:root{--sf-primary:#0f766e;--sf-dark:#0f172a;--sf-text:#334155;--sf-muted:#64748b;--sf-border:#e2e8f0;--sf-bg:#f8fafc;--sf-code-bg:#f1f5f9;--sf-link:#2563eb;--sf-sidebar-w:260px}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--bf-text);line-height:1.7;background:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--sf-text);line-height:1.7;background:#fff}
 /* Smooth-scroll for in-page hash links; offset targets from the top edge */
 html{scroll-behavior:smooth}
 :where(h1,h2,h3,h4,[id]){scroll-margin-top:24px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-a{color:var(--bf-link);text-decoration:none}
+a{color:var(--sf-link);text-decoration:none}
 a:hover{text-decoration:underline}
-.bf-docs{display:flex;min-height:100vh}
-.bf-sidebar{position:fixed;top:0;left:0;width:var(--bf-sidebar-w);height:100vh;overflow-y:auto;background:var(--bf-dark);color:#fff;padding:24px 0;z-index:10}
-.bf-sidebar::-webkit-scrollbar{width:5px}
-.bf-sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
-.bf-main{margin-left:var(--bf-sidebar-w);flex:1;max-width:900px;padding:40px 48px 80px}
-.bf-sidebar__brand{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px;font-size:17px;font-weight:700;letter-spacing:-.02em}
-.bf-sidebar__brand span{color:var(--bf-primary);font-weight:400}
-.bf-sidebar__group{padding:8px 20px 4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:8px}
-.bf-sidebar__link{display:block;padding:6px 20px 6px 28px;font-size:13px;color:rgba(255,255,255,.7);transition:all .12s}
-.bf-sidebar__link:hover,.bf-sidebar__link.is-active{background:rgba(255,255,255,.06);color:#fff;text-decoration:none}
-.bf-sidebar__link.is-active{border-left:3px solid var(--bf-primary);padding-left:25px}
-h1{font-size:28px;font-weight:800;color:var(--bf-dark);margin-bottom:8px;letter-spacing:-.03em}
-h2{font-size:22px;font-weight:700;color:var(--bf-dark);margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--bf-border)}
-h3{font-size:17px;font-weight:700;color:var(--bf-dark);margin:32px 0 10px}
-h4{font-size:14px;font-weight:700;color:var(--bf-dark);margin:20px 0 8px}
+.sf-docs{display:flex;min-height:100vh}
+.sf-sidebar{position:fixed;top:0;left:0;width:var(--sf-sidebar-w);height:100vh;overflow-y:auto;background:var(--sf-dark);color:#fff;padding:24px 0;z-index:10}
+.sf-sidebar::-webkit-scrollbar{width:5px}
+.sf-sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+.sf-main{margin-left:var(--sf-sidebar-w);flex:1;max-width:900px;padding:40px 48px 80px}
+.sf-sidebar__brand{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.sf-sidebar__brand span{color:var(--sf-primary);font-weight:400}
+.sf-sidebar__group{padding:8px 20px 4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:8px}
+.sf-sidebar__link{display:block;padding:6px 20px 6px 28px;font-size:13px;color:rgba(255,255,255,.7);transition:all .12s}
+.sf-sidebar__link:hover,.sf-sidebar__link.is-active{background:rgba(255,255,255,.06);color:#fff;text-decoration:none}
+.sf-sidebar__link.is-active{border-left:3px solid var(--sf-primary);padding-left:25px}
+h1{font-size:28px;font-weight:800;color:var(--sf-dark);margin-bottom:8px;letter-spacing:-.03em}
+h2{font-size:22px;font-weight:700;color:var(--sf-dark);margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--sf-border)}
+h3{font-size:17px;font-weight:700;color:var(--sf-dark);margin:32px 0 10px}
+h4{font-size:14px;font-weight:700;color:var(--sf-dark);margin:20px 0 8px}
 p{margin-bottom:14px}
-.bf-subtitle{font-size:15px;color:var(--bf-muted);margin-bottom:32px}
+.sf-subtitle{font-size:15px;color:var(--sf-muted);margin-bottom:32px}
 ul,ol{margin:0 0 16px 24px}
 li{margin-bottom:6px}
 li ul{margin-top:6px}
 table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:13px}
-th,td{padding:10px 14px;text-align:left;border:1px solid var(--bf-border)}
-th{background:var(--bf-bg);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--bf-muted)}
-tr:nth-child(even) td{background:var(--bf-bg)}
-code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;background:var(--bf-code-bg);padding:2px 6px;border-radius:4px;color:#0f172a}
-pre{background:var(--bf-dark);color:#e2e8f0;padding:18px 20px;border-radius:8px;overflow-x:auto;margin:12px 0 20px;font-size:13px;line-height:1.6}
+th,td{padding:10px 14px;text-align:left;border:1px solid var(--sf-border)}
+th{background:var(--sf-bg);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sf-muted)}
+tr:nth-child(even) td{background:var(--sf-bg)}
+code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;background:var(--sf-code-bg);padding:2px 6px;border-radius:4px;color:#0f172a}
+pre{background:var(--sf-dark);color:#e2e8f0;padding:18px 20px;border-radius:8px;overflow-x:auto;margin:12px 0 20px;font-size:13px;line-height:1.6}
 pre code{background:none;padding:0;color:inherit}
-.bf-tip,.bf-note,.bf-warn{padding:14px 18px;border-radius:8px;margin:16px 0 20px;font-size:13px;line-height:1.6}
-.bf-tip{background:#f0fdfa;border-left:4px solid #0f766e;color:#134e4a}
-.bf-note{background:#eff6ff;border-left:4px solid #3b82f6;color:#1e3a5f}
-.bf-warn{background:#fef3c7;border-left:4px solid #f59e0b;color:#78350f}
-.bf-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.bf-badge--pro{background:#fef3c7;color:#92400e}
+.sf-tip,.sf-note,.sf-warn{padding:14px 18px;border-radius:8px;margin:16px 0 20px;font-size:13px;line-height:1.6}
+.sf-tip{background:#f0fdfa;border-left:4px solid #0f766e;color:#134e4a}
+.sf-note{background:#eff6ff;border-left:4px solid #3b82f6;color:#1e3a5f}
+.sf-warn{background:#fef3c7;border-left:4px solid #f59e0b;color:#78350f}
+.sf-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.sf-badge--pro{background:#fef3c7;color:#92400e}
 @media(max-width:900px){
-  .bf-sidebar{position:relative;width:100%;height:auto}
-  .bf-main{margin-left:0;padding:24px 20px 60px}
-  .bf-docs{flex-direction:column}
+  .sf-sidebar{position:relative;width:100%;height:auto}
+  .sf-main{margin-left:0;padding:24px 20px 60px}
+  .sf-docs{flex-direction:column}
 }
 </style>
 </head>
 <body>
 
-<div class="bf-docs">
+<div class="sf-docs">
 
 <!-- ─── Sidebar ─────────────────────────────────────────────────────── -->
-<nav class="bf-sidebar">
-  <div class="bf-sidebar__brand">ShapeForms <span>Dev Guide</span></div>
-  <div class="bf-sidebar__nav">
-    <div class="bf-sidebar__group">Overview</div>
-    <a href="#introduction" class="bf-sidebar__link">Introduction</a>
-    <a href="#architecture" class="bf-sidebar__link">Architecture</a>
-    <a href="#pro-architecture" class="bf-sidebar__link">Pro Architecture</a>
-    <a href="#database" class="bf-sidebar__link">Database Schema</a>
+<nav class="sf-sidebar">
+  <div class="sf-sidebar__brand">ShapeForms <span>Dev Guide</span></div>
+  <div class="sf-sidebar__nav">
+    <div class="sf-sidebar__group">Overview</div>
+    <a href="#introduction" class="sf-sidebar__link">Introduction</a>
+    <a href="#architecture" class="sf-sidebar__link">Architecture</a>
+    <a href="#pro-architecture" class="sf-sidebar__link">Pro Architecture</a>
+    <a href="#database" class="sf-sidebar__link">Database Schema</a>
 
-    <div class="bf-sidebar__group">Hooks &amp; Filters</div>
-    <a href="#hook-reference" class="bf-sidebar__link">Complete Hook Reference</a>
-    <a href="#form-rendering" class="bf-sidebar__link">Form Rendering (Detailed)</a>
-    <a href="#conversational-hooks" class="bf-sidebar__link">Conversational Forms</a>
-    <a href="#field-types" class="bf-sidebar__link">Custom Field Types</a>
-    <a href="#submission-flow" class="bf-sidebar__link">Submission Flow</a>
-    <a href="#email-hooks" class="bf-sidebar__link">Email Notifications</a>
-    <a href="#builder-hooks" class="bf-sidebar__link">Builder &amp; Admin</a>
-    <a href="#block-elementor" class="bf-sidebar__link">Block &amp; Elementor</a>
-    <a href="#integration-hooks" class="bf-sidebar__link">Integrations</a>
+    <div class="sf-sidebar__group">Hooks &amp; Filters</div>
+    <a href="#hook-reference" class="sf-sidebar__link">Complete Hook Reference</a>
+    <a href="#form-rendering" class="sf-sidebar__link">Form Rendering (Detailed)</a>
+    <a href="#conversational-hooks" class="sf-sidebar__link">Conversational Forms</a>
+    <a href="#field-types" class="sf-sidebar__link">Custom Field Types</a>
+    <a href="#submission-flow" class="sf-sidebar__link">Submission Flow</a>
+    <a href="#email-hooks" class="sf-sidebar__link">Email Notifications</a>
+    <a href="#builder-hooks" class="sf-sidebar__link">Builder &amp; Admin</a>
+    <a href="#block-elementor" class="sf-sidebar__link">Block &amp; Elementor</a>
+    <a href="#integration-hooks" class="sf-sidebar__link">Integrations</a>
 
-    <div class="bf-sidebar__group">Extending</div>
-    <a href="#add-field-type" class="bf-sidebar__link">Adding a Field Type</a>
-    <a href="#add-integration" class="bf-sidebar__link">Adding an Integration</a>
-    <a href="#add-template" class="bf-sidebar__link">Adding a Template</a>
-    <a href="#custom-validation" class="bf-sidebar__link">Custom Validation</a>
-    <a href="#addon-tutorial" class="bf-sidebar__link">End-to-End Tutorial</a>
+    <div class="sf-sidebar__group">Extending</div>
+    <a href="#add-field-type" class="sf-sidebar__link">Adding a Field Type</a>
+    <a href="#add-integration" class="sf-sidebar__link">Adding an Integration</a>
+    <a href="#add-template" class="sf-sidebar__link">Adding a Template</a>
+    <a href="#custom-validation" class="sf-sidebar__link">Custom Validation</a>
+    <a href="#addon-tutorial" class="sf-sidebar__link">End-to-End Tutorial</a>
 
-    <div class="bf-sidebar__group">Reference &amp; Policy</div>
-    <a href="#hook-stability" class="bf-sidebar__link">Hook Stability Policy</a>
-    <a href="#js-events" class="bf-sidebar__link">JavaScript Events &amp; Guide</a>
-    <a href="#css-variables" class="bf-sidebar__link">CSS Variables</a>
-    <a href="#rest-ajax" class="bf-sidebar__link">AJAX Endpoints</a>
-    <a href="#file-structure" class="bf-sidebar__link">File Structure</a>
+    <div class="sf-sidebar__group">Reference &amp; Policy</div>
+    <a href="#hook-stability" class="sf-sidebar__link">Hook Stability Policy</a>
+    <a href="#js-events" class="sf-sidebar__link">JavaScript Events &amp; Guide</a>
+    <a href="#css-variables" class="sf-sidebar__link">CSS Variables</a>
+    <a href="#rest-ajax" class="sf-sidebar__link">AJAX Endpoints</a>
+    <a href="#file-structure" class="sf-sidebar__link">File Structure</a>
   </div>
 </nav>
 
 <!-- ─── Main Content ───────────────────────────────────────────────── -->
-<main class="bf-main">
+<main class="sf-main">
 
 <h1 id="introduction">ShapeForms &mdash; Developer Guide</h1>
-<p class="bf-subtitle">Extend, customize, and integrate with ShapeForms using hooks, filters, and the plugin's architecture.</p>
-<p style="font-size:12px;color:var(--bf-muted);margin-bottom:24px">Applies to Lite v1.0.0 · Pro v1.0.0 · Updated 2026-09-16</p>
+<p class="sf-subtitle">Extend, customize, and integrate with ShapeForms using hooks, filters, and the plugin's architecture.</p>
+<p style="font-size:12px;color:var(--sf-muted);margin-bottom:24px">Applies to Lite v1.0.0 · Pro v1.0.0 · Updated 2026-09-16</p>
 
 <p>ShapeForms is designed with extensibility in mind. Every major operation &mdash; rendering, saving, validation, email &mdash; passes through WordPress filters and actions. This guide covers the public API surface available to developers.</p>
 
@@ -231,7 +231,7 @@ can gate form output before render.</p>
   <li><strong>Email Routing</strong> — Conditional Email Routing; picks the admin recipient from the answers via <code>shapeforms_lite_admin_email_to</code> (fills the <code>.shapeforms-email-routing-slot</code>)</li>
   <li><strong>PDF Attachment</strong> — generates a per-submission PDF and attaches it to either email via <code>shapeforms_lite_admin_email_attachments</code> / <code>shapeforms_lite_user_email_attachments</code> (fills the <code>.shapeforms-email-attachment-slot</code>); also a Download PDF button per entry</li>
 </ul>
-<p class="bf-note">Several of these modules plug into Lite via the extension hooks documented below — e.g. Entry Notes
+<p class="sf-note">Several of these modules plug into Lite via the extension hooks documented below — e.g. Entry Notes
 uses <code>shapeforms_entry_detail_sidebar</code> / <code>shapeforms_entry_detail_enqueue_assets</code>, and every Pro
 field type registers through <code>shapeforms_allowed_field_types</code> + <code>shapeforms_field_control_html</code>.</p>
 
@@ -249,8 +249,8 @@ field type registers through <code>shapeforms_allowed_field_types</code> + <code
 <h3>Pro JavaScript Events</h3>
 <p>Pro modules re-initialize on these frontend events (see <a href="#js-events">JavaScript Events &amp; Extension Guide</a> for the full picture of which are fired by Lite vs. Pro):</p>
 <ul>
-  <li><code>shapeforms_frontend_init</code> <span class="bf-badge bf-badge--pro">Pro</span> — convention signal (fired by Pro / 3rd-party) to initialize Pro widgets; not fired by Lite</li>
-  <li><code>shapeforms_step_loaded</code> <span class="bf-badge bf-badge--pro">Pro</span> — fired by the Pro multi-page module to re-init calculation/repeater on a new step</li>
+  <li><code>shapeforms_frontend_init</code> <span class="sf-badge sf-badge--pro">Pro</span> — convention signal (fired by Pro / 3rd-party) to initialize Pro widgets; not fired by Lite</li>
+  <li><code>shapeforms_step_loaded</code> <span class="sf-badge sf-badge--pro">Pro</span> — fired by the Pro multi-page module to re-init calculation/repeater on a new step</li>
   <li><code>shapeforms_form_reset</code> — fired by <strong>Lite</strong> after a successful submission; Pro listens to clean up its state</li>
 </ul>
 
@@ -290,7 +290,7 @@ field type registers through <code>shapeforms_allowed_field_types</code> + <code
   KEY submission_key (submission_key)
 );</code></pre>
 
-<div class="bf-note"><strong>Multisite:</strong> On multisite, each sub-site gets its own tables (e.g. <code>wp_2_shapeforms_forms</code>). Tables are created on network activation, new site creation, and via a <code>plugins_loaded</code> safety net.</div>
+<div class="sf-note"><strong>Multisite:</strong> On multisite, each sub-site gets its own tables (e.g. <code>wp_2_shapeforms_forms</code>). Tables are created on network activation, new site creation, and via a <code>plugins_loaded</code> safety net.</div>
 
 <!-- Complete Hook Reference -->
 <h2 id="hook-reference">Complete Hook Reference (All ~61 Hooks)</h2>
@@ -561,7 +561,7 @@ instead of duplicating it. A source only needs to describe how to read its own f
     return is_front_page() ? false : $enabled;
 }, 10, 3 );</code></pre>
 
-<div class="bf-callout bf-callout--info">
+<div class="sf-callout sf-callout--info">
   <strong>Conversational mode is embedded-only.</strong> ShapeForms registers no rewrite rules and no front-end URLs of its own &mdash; a conversational form renders in place, wherever the shortcode, block or widget sits. Nothing is added to your permalink structure and no path is claimed at your site root.
 </div>
 
@@ -707,7 +707,7 @@ add_filter( 'shapeforms_lite_admin_email_content', function( $message, $form_rec
     return $message;
 }, 10, 3 );</code></pre>
 
-<h3>Checking a hook exists <span class="bf-badge" style="background:var(--bf-accent,#2563eb);color:#fff">1.1.5</span></h3>
+<h3>Checking a hook exists <span class="sf-badge" style="background:var(--sf-accent,#2563eb);color:#fff">1.1.5</span></h3>
 <p>Before hooking a newer extension point, ask ShapeForms whether it provides it &mdash; rather than comparing
 <code>SHAPEFORMS_LITE_VERSION</code>. That constant marks the last <em>released</em> version, so between releases it
 names a build that lacks a seam it actually has.</p>
@@ -719,7 +719,7 @@ names a build that lacks a seam it actually has.</p>
 which correctly reads as "no capabilities". Capability names are permanent once published.</p>
 <p>Capabilities in this release: <code>admin_email_recipient</code>, <code>admin_email_attachments</code>, <code>user_email_attachments</code>.</p>
 
-<h3>Admin notification: recipient <span class="bf-badge" style="background:var(--bf-accent,#2563eb);color:#fff">1.1.5</span></h3>
+<h3>Admin notification: recipient <span class="sf-badge" style="background:var(--sf-accent,#2563eb);color:#fff">1.1.5</span></h3>
 <p>Choose who the admin notification goes to, after the form's own settings have been applied &mdash; so a
 submission can be routed to different people based on what was answered. Return a single address, or several
 separated by commas.</p>
@@ -744,7 +744,7 @@ The same validation is applied to any <code>Cc</code>/<code>Bcc</code> line adde
 notification is never lost. Note that the display-name form (<code>Sales &lt;sales@example.com&gt;</code>) is
 rejected &mdash; bare addresses only.</p>
 
-<h3>Admin notification: attachments <span class="bf-badge" style="background:var(--bf-accent,#2563eb);color:#fff">1.1.5</span></h3>
+<h3>Admin notification: attachments <span class="sf-badge" style="background:var(--sf-accent,#2563eb);color:#fff">1.1.5</span></h3>
 <p>Add files to the admin notification &mdash; a generated PDF of the submission, an invoice, a copy of a contract.
 The filter receives the visitor's uploaded files, which ShapeForms attaches already, so add to the array rather than
 replacing it. Return absolute paths to files that <strong>already exist on disk</strong>; <code>wp_mail()</code>
@@ -829,7 +829,7 @@ add_filter( 'shapeforms_lite_user_email_content', function( $message, $form_reco
     return $items;
 } );</code></pre>
 
-<h3>shapeforms_entry_detail_sidebar <span class="bf-badge" style="background:var(--bf-accent,#2563eb);color:#fff">1.1.3</span></h3>
+<h3>shapeforms_entry_detail_sidebar <span class="sf-badge" style="background:var(--sf-accent,#2563eb);color:#fff">1.1.3</span></h3>
 <p>Render a custom card in the single-entry sidebar, after the built-in Details card. The full entry row object is
 passed, so an add-on can display extra data (e.g. a private admin-notes panel) without overriding the entry template.
 Pair it with <code>shapeforms_entry_detail_enqueue_assets</code> to load any CSS/JS the card needs.</p>
@@ -1149,8 +1149,8 @@ extension that works in both Lite and Pro forms.</p>
     <tr><td><code>shapeforms_form_reset</code></td><td>Lite (frontend)</td><td><code>document</code></td><td>Fired after a successful AJAX submission and form reset; args <code>[ $form ]</code>. Use to clean up custom state.</td></tr>
     <tr><td><code>shapeforms:form_settings_rendered</code></td><td>Lite (builder)</td><td><code>document</code></td><td><code>formSettings</code> object — fired when the Settings panel renders; used to inject Pro setting tabs. Builder only.</td></tr>
     <tr><td><code>shapeforms:before_save</code></td><td>Lite (builder)</td><td><code>document</code></td><td><code>formSettings</code> object — builder only; attach handlers to inject extra keys before save.</td></tr>
-    <tr><td><code>shapeforms_frontend_init</code> <span class="bf-badge bf-badge--pro">Pro</span></td><td>Pro / 3rd&#8209;party</td><td><code>document</code></td><td>Convention signal that a form was (re)injected into the DOM. Pro field modules listen to (re)initialize widgets. Not fired by Lite.</td></tr>
-    <tr><td><code>shapeforms_step_loaded</code> <span class="bf-badge bf-badge--pro">Pro</span></td><td>Pro (multi&#8209;page)</td><td><code>document</code></td><td>Convention signal that a multi-step form advanced to a new page. Fired by the Pro multi-page module, not by Lite.</td></tr>
+    <tr><td><code>shapeforms_frontend_init</code> <span class="sf-badge sf-badge--pro">Pro</span></td><td>Pro / 3rd&#8209;party</td><td><code>document</code></td><td>Convention signal that a form was (re)injected into the DOM. Pro field modules listen to (re)initialize widgets. Not fired by Lite.</td></tr>
+    <tr><td><code>shapeforms_step_loaded</code> <span class="sf-badge sf-badge--pro">Pro</span></td><td>Pro (multi&#8209;page)</td><td><code>document</code></td><td>Convention signal that a multi-step form advanced to a new page. Fired by the Pro multi-page module, not by Lite.</td></tr>
   </tbody>
 </table>
 
@@ -1199,30 +1199,30 @@ initializer so it only runs once per form element:</p>
 <p>ShapeForms uses CSS variables on the <code>.shapeforms-lite-form</code> element. Override these in your theme:</p>
 
 <pre><code>/* Field styling */
---bf-field-padding-y: 10px;
---bf-field-padding-x: 14px;
---bf-field-border-width: 1.5px;
---bf-field-border-style: solid;
---bf-field-border: #d1d5db;
---bf-field-radius: 8px;
---bf-field-bg: #fff;
---bf-field-text: #111827;
---bf-field-font-size: 14px;
+--sf-field-padding-y: 10px;
+--sf-field-padding-x: 14px;
+--sf-field-border-width: 1.5px;
+--sf-field-border-style: solid;
+--sf-field-border: #d1d5db;
+--sf-field-radius: 8px;
+--sf-field-bg: #fff;
+--sf-field-text: #111827;
+--sf-field-font-size: 14px;
 
 /* Focus state */
---bf-focus-color: #0f766e;
+--sf-focus-color: #0f766e;
 
 /* Error state */
---bf-error-color: #dc2626;
---bf-required-color: var(--bf-error-color);
+--sf-error-color: #dc2626;
+--sf-required-color: var(--sf-error-color);
 
 /* Button */
---bf-button-padding-y: 10px;
---bf-button-padding-x: 24px;
---bf-button-radius: 6px;
---bf-button-bg: #2f80ed;
---bf-button-text: #fff;
---bf-button-font-size: 14px;
+--sf-button-padding-y: 10px;
+--sf-button-padding-x: 24px;
+--sf-button-radius: 6px;
+--sf-button-bg: #2f80ed;
+--sf-button-text: #fff;
+--sf-button-font-size: 14px;
 
 /* Gutenberg block overrides (on .shapeforms-block-wrap) */
 --bfb-form-max-width, --bfb-form-padding, --bfb-form-bg
@@ -1303,15 +1303,15 @@ initializer so it only runs once per form element:</p>
     user-guide.html     # User documentation
     developer-guide.html  # This file</code></pre>
 
-<hr style="margin:48px 0 24px;border:none;border-top:1px solid var(--bf-border)">
-<p style="font-size:13px;color:var(--bf-muted)">ShapeForms v1.1.8 &mdash; Developer Guide &mdash; &copy; Shapekode</p>
+<hr style="margin:48px 0 24px;border:none;border-top:1px solid var(--sf-border)">
+<p style="font-size:13px;color:var(--sf-muted)">ShapeForms v1.1.8 &mdash; Developer Guide &mdash; &copy; Shapekode</p>
 
 </main>
 </div>
 
 <script>
 (function(){
-  var links=document.querySelectorAll('.bf-sidebar__link');
+  var links=document.querySelectorAll('.sf-sidebar__link');
   var sections=[];
   links.forEach(function(l){var h=l.getAttribute('href');if(h&&h.charAt(0)==='#'){var el=document.getElementById(h.slice(1));if(el)sections.push({link:l,el:el})}});
   function update(){var st=window.scrollY+80;sections.forEach(function(s){s.link.classList.remove('is-active')});for(var i=sections.length-1;i>=0;i--){if(sections[i].el.offsetTop<=st){sections[i].link.classList.add('is-active');break}}}

@@ -757,7 +757,7 @@ class ShapeForms_Lite_Ajax_Save {
 	/**
 	 * Normalizes the advanced (responsive) style settings written by the Style tab.
 	 *
-	 * Shape: { desktop: { "--bf-*": value, … }, tablet: {…}, mobile: {…} }. Each
+	 * Shape: { desktop: { "--sf-*": value, … }, tablet: {…}, mobile: {…} }. Each
 	 * device map holds finished CSS custom-property values keyed by the literal
 	 * property name. Every value is validated against a strict safe grammar
 	 * (see sanitize_css_value()); anything unrecognised is dropped. Var names must
@@ -785,7 +785,7 @@ class ShapeForms_Lite_Ajax_Save {
 			}
 
 			foreach ( $payload[ $device ] as $css_var => $value ) {
-				if ( ! is_string( $css_var ) || ! preg_match( '/^--bf-[a-z0-9-]+$/', $css_var ) ) {
+				if ( ! is_string( $css_var ) || ! preg_match( '/^--sf-[a-z0-9-]+$/', $css_var ) ) {
 					continue;
 				}
 

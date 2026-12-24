@@ -704,7 +704,7 @@ class ShapeForms_Lite_Shortcode {
 					continue;
 				}
 
-				// The same string the field wrapper puts in data-bf-field-id,
+				// The same string the field wrapper puts in data-sf-field-id,
 				// derived the same way, so the engine can pair them.
 				$field_id = ! empty( $field['id'] ) ? sanitize_html_class( (string) $field['id'] ) : 'field_' . (int) $index;
 
@@ -718,9 +718,9 @@ class ShapeForms_Lite_Shortcode {
 				$out .= str_replace(
 					'<figure class="shapeforms-lite-form__row-media"',
 					'<figure hidden class="shapeforms-lite-form__row-media shapeforms-lite-form__row-media--field"'
-						. ' data-bf-media-for="' . esc_attr( 'shapeforms_' . $field_id ) . '"'
-						. ' data-bf-media-class="' . esc_attr( trim( $media['class'] ) ) . '"'
-						. ' data-bf-media-style="' . esc_attr( $style ) . '"',
+						. ' data-sf-media-for="' . esc_attr( 'shapeforms_' . $field_id ) . '"'
+						. ' data-sf-media-class="' . esc_attr( trim( $media['class'] ) ) . '"'
+						. ' data-sf-media-style="' . esc_attr( $style ) . '"',
 					$media['figure']
 				);
 			}
@@ -875,7 +875,7 @@ class ShapeForms_Lite_Shortcode {
 			'cv_welcome_text'     => isset( $decoded['cv_welcome_text'] ) ? wp_kses_post( (string) $decoded['cv_welcome_text'] ) : '',
 			'cv_welcome_btn'      => isset( $decoded['cv_welcome_btn'] ) ? sanitize_text_field( (string) $decoded['cv_welcome_btn'] ) : '',
 			'cv_media_hide_mobile' => isset( $decoded['cv_media_hide_mobile'] ) ? ! empty( $decoded['cv_media_hide_mobile'] ) : true,
-			// ── Advanced (responsive) per-control style overrides → --bf-* CSS vars ──
+			// ── Advanced (responsive) per-control style overrides → --sf-* CSS vars ──
 			'style'                   => isset( $decoded['style'] ) ? $this->sanitize_render_style_settings( $decoded['style'] ) : array(),
 		);
 	}
@@ -884,7 +884,7 @@ class ShapeForms_Lite_Shortcode {
 	 * Sanitize the advanced per-device style overrides for front-end output.
 	 *
 	 * Defense-in-depth mirror of the admin save-side validation: only the
-	 * desktop|tablet|mobile legs, only `--bf-…` custom-property names, and scalar
+	 * desktop|tablet|mobile legs, only `--sf-…` custom-property names, and scalar
 	 * values constrained to a strict CSS charset with url()/expression()/@import
 	 * and comment vectors rejected outright.
 	 *
@@ -906,7 +906,7 @@ class ShapeForms_Lite_Shortcode {
 			$layer = array();
 
 			foreach ( $style[ $device ] as $css_var => $value ) {
-				if ( ! is_string( $css_var ) || ! preg_match( '/^--bf-[a-z0-9-]+$/', $css_var ) ) {
+				if ( ! is_string( $css_var ) || ! preg_match( '/^--sf-[a-z0-9-]+$/', $css_var ) ) {
 					continue;
 				}
 				if ( ! is_scalar( $value ) ) {
@@ -1310,7 +1310,7 @@ class ShapeForms_Lite_Shortcode {
 					'logic'      => isset( $cond_data['logic'] ) && 'OR' === $cond_data['logic'] ? 'OR' : 'AND',
 					'conditions' => $conditions_out,
 				);
-				$cond_attrs .= ' data-bf-conditions="' . esc_attr( wp_json_encode( $cond_payload ) ) . '"';
+				$cond_attrs .= ' data-sf-conditions="' . esc_attr( wp_json_encode( $cond_payload ) ) . '"';
 			} elseif ( ! empty( $cond_data['field_id'] ) ) {
 				// Legacy single-rule fallback.
 				$cond_attrs .= ' data-cond-action="' . esc_attr( $cond_data['action'] ?? 'show' ) . '"';
@@ -1348,7 +1348,7 @@ class ShapeForms_Lite_Shortcode {
 			}
 		}
 		?>
-		<div class="shapeforms-lite-form__field shapeforms-lite-form__field--<?php echo esc_attr( $type ); ?> shapeforms-lite-label-<?php echo esc_attr( $label_pos ); ?><?php echo esc_attr( $field_css ); ?>" data-bf-field-id="<?php echo esc_attr( $field_name ); ?>"<?php $cv_screen_style = $this->build_cv_colour_style( $field ); echo '' !== $cv_screen_style ? ' data-bf-screen-style="' . esc_attr( $cv_screen_style ) . '"' : ''; ?><?php $choice_style = shapeforms_lite_choice_style_declarations( $field ); echo '' !== $choice_style ? ' style="' . esc_attr( $choice_style ) . '"' : ''; ?><?php echo $error_msg ? ' data-error="' . esc_attr( $error_msg ) . '"' : ''; ?><?php echo $cond_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attribute string; values pre-escaped with esc_attr(), tags stripped with wp_strip_all_tags(). ?>>
+		<div class="shapeforms-lite-form__field shapeforms-lite-form__field--<?php echo esc_attr( $type ); ?> shapeforms-lite-label-<?php echo esc_attr( $label_pos ); ?><?php echo esc_attr( $field_css ); ?>" data-sf-field-id="<?php echo esc_attr( $field_name ); ?>"<?php $cv_screen_style = $this->build_cv_colour_style( $field ); echo '' !== $cv_screen_style ? ' data-sf-screen-style="' . esc_attr( $cv_screen_style ) . '"' : ''; ?><?php $choice_style = shapeforms_lite_choice_style_declarations( $field ); echo '' !== $choice_style ? ' style="' . esc_attr( $choice_style ) . '"' : ''; ?><?php echo $error_msg ? ' data-error="' . esc_attr( $error_msg ) . '"' : ''; ?><?php echo $cond_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attribute string; values pre-escaped with esc_attr(), tags stripped with wp_strip_all_tags(). ?>>
 			<?php if ( '' !== $label && 'hidden' !== $label_pos ) : ?>
 				<label id="<?php echo esc_attr( $field_name . $this->current_instance . '-label' ); ?>" class="shapeforms-lite-form__label" for="<?php echo esc_attr( $field_name . $this->current_instance ); ?>">
 					<?php echo esc_html( $label ); ?>
@@ -1655,7 +1655,7 @@ class ShapeForms_Lite_Shortcode {
 	 */
 	/**
 	 * Renders a ShapeForms custom dropdown: the hidden native <select> (for submit)
-	 * plus the `.bf-select` widget markup that Lite's frontend JS upgrades.
+	 * plus the `.sf-select` widget markup that Lite's frontend JS upgrades.
 	 *
 	 * This is the single source of truth for the custom select so add-ons (ShapeForms
 	 * Pro — payment "product" selects, repeater sub-selects) render an identical,
@@ -1768,7 +1768,7 @@ class ShapeForms_Lite_Shortcode {
 		$html .= '</select>';
 
 		// Custom select UI (PHP-rendered so it works in Gutenberg SSR / Elementor editor / frontend).
-		$wrap_class = 'bf-select' . ( $is_multiple ? ' bf-select--multi' : '' );
+		$wrap_class = 'sf-select' . ( $is_multiple ? ' sf-select--multi' : '' );
 		$data_attrs = ' data-shapeforms-custom-select="1"';
 		if ( $is_multiple ) {
 			$data_attrs .= ' data-multiple="1"';
@@ -1780,7 +1780,7 @@ class ShapeForms_Lite_Shortcode {
 		$listbox_id = $id . '_listbox';
 		$html      .= '<div class="' . esc_attr( $wrap_class ) . '"' . $data_attrs . '>';
 
-		$arrow            = '<span class="bf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
+		$arrow            = '<span class="sf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
 		$placeholder_text = '' !== $placeholder ? $placeholder : ( $is_multiple ? esc_html__( 'Select options&hellip;', 'shapeforms' ) : esc_html__( 'Select&hellip;', 'shapeforms' ) );
 
 		if ( '' !== (string) $args['labelledby'] ) {
@@ -1802,12 +1802,12 @@ class ShapeForms_Lite_Shortcode {
 				}
 			);
 			if ( empty( $selected_opts ) ) {
-				$html .= '<div class="bf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $trigger_aria_attrs . '><span class="bf-select__placeholder">' . esc_html( $placeholder_text ) . '</span>' . $arrow . '</div>';
+				$html .= '<div class="sf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $trigger_aria_attrs . '><span class="sf-select__placeholder">' . esc_html( $placeholder_text ) . '</span>' . $arrow . '</div>';
 			} else {
-				$html .= '<div class="bf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $trigger_aria_attrs . '><span class="bf-select__tags">';
+				$html .= '<div class="sf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $trigger_aria_attrs . '><span class="sf-select__tags">';
 				foreach ( $selected_opts as $v ) {
 					$tag_label = isset( $opt_labels[ $v ] ) ? $opt_labels[ $v ] : $v;
-					$html     .= '<span class="bf-select__tag">' . esc_html( $tag_label ) . '<button type="button" class="bf-select__tag-x" data-val="' . esc_attr( $v ) . '" aria-label="' . esc_attr__( 'Remove', 'shapeforms' ) . '">&times;</button></span>';
+					$html     .= '<span class="sf-select__tag">' . esc_html( $tag_label ) . '<button type="button" class="sf-select__tag-x" data-val="' . esc_attr( $v ) . '" aria-label="' . esc_attr__( 'Remove', 'shapeforms' ) . '">&times;</button></span>';
 				}
 				$html .= '</span>' . $arrow . '</div>';
 			}
@@ -1815,38 +1815,38 @@ class ShapeForms_Lite_Shortcode {
 			$selected_val = ! empty( $default_values[0] ) && in_array( $default_values[0], $opt_values, true ) ? $default_values[0] : '';
 			if ( $selected_val ) {
 				$selected_label = isset( $opt_labels[ $selected_val ] ) ? $opt_labels[ $selected_val ] : $selected_val;
-				$html          .= '<div class="bf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $trigger_aria_attrs . '><span class="bf-select__value">' . esc_html( $selected_label ) . '</span>' . $arrow . '</div>';
+				$html          .= '<div class="sf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $trigger_aria_attrs . '><span class="sf-select__value">' . esc_html( $selected_label ) . '</span>' . $arrow . '</div>';
 			} else {
-				$html .= '<div class="bf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $trigger_aria_attrs . '><span class="bf-select__placeholder">' . esc_html( $placeholder_text ) . '</span>' . $arrow . '</div>';
+				$html .= '<div class="sf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $trigger_aria_attrs . '><span class="sf-select__placeholder">' . esc_html( $placeholder_text ) . '</span>' . $arrow . '</div>';
 			}
 		}
 
-		$html .= '<div class="bf-select__panel">';
+		$html .= '<div class="sf-select__panel">';
 
 		if ( $is_searchable ) {
 			$search_svg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
-			$html      .= '<div class="bf-select__search-wrap">' . $search_svg . '<input type="text" class="bf-select__panel-search" placeholder="' . esc_attr__( 'Search&hellip;', 'shapeforms' ) . '" autocomplete="off" aria-label="' . esc_attr__( 'Search', 'shapeforms' ) . '"></div>';
+			$html      .= '<div class="sf-select__search-wrap">' . $search_svg . '<input type="text" class="sf-select__panel-search" placeholder="' . esc_attr__( 'Search&hellip;', 'shapeforms' ) . '" autocomplete="off" aria-label="' . esc_attr__( 'Search', 'shapeforms' ) . '"></div>';
 		}
 
 		$check_svg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
-		$html .= '<div class="bf-select__list" role="listbox" id="' . esc_attr( $listbox_id ) . '">';
+		$html .= '<div class="sf-select__list" role="listbox" id="' . esc_attr( $listbox_id ) . '">';
 		foreach ( $opts as $o ) {
 			$is_active    = in_array( $o['value'], $default_values, true );
 			$active_class = $is_active ? ' is-active' : '';
-			$html        .= '<div class="bf-select__option' . $active_class . '" role="option" aria-selected="' . ( $is_active ? 'true' : 'false' ) . '" data-val="' . esc_attr( $o['value'] ) . '">';
+			$html        .= '<div class="sf-select__option' . $active_class . '" role="option" aria-selected="' . ( $is_active ? 'true' : 'false' ) . '" data-val="' . esc_attr( $o['value'] ) . '">';
 			if ( $is_multiple ) {
-				$html .= '<span class="bf-select__check">' . ( $is_active ? $check_svg : '' ) . '</span>';
+				$html .= '<span class="sf-select__check">' . ( $is_active ? $check_svg : '' ) . '</span>';
 			}
-			$html .= '<span class="bf-select__option-text">' . esc_html( $o['label'] ) . '</span>';
+			$html .= '<span class="sf-select__option-text">' . esc_html( $o['label'] ) . '</span>';
 			if ( ! $is_multiple && $is_active ) {
-				$html .= '<span class="bf-select__active-mark">' . $check_svg . '</span>';
+				$html .= '<span class="sf-select__active-mark">' . $check_svg . '</span>';
 			}
 			$html .= '</div>';
 		}
-		$html .= '</div>'; // .bf-select__list
-		$html .= '</div>'; // .bf-select__panel
-		$html .= '</div>'; // .bf-select
+		$html .= '</div>'; // .sf-select__list
+		$html .= '</div>'; // .sf-select__panel
+		$html .= '</div>'; // .sf-select
 
 		return $html;
 	}
@@ -2348,7 +2348,7 @@ class ShapeForms_Lite_Shortcode {
 			$html .= '</select>';
 
 			// Custom select UI rendered in PHP.
-			$arrow     = '<span class="bf-select__arrow"></span>';
+			$arrow     = '<span class="sf-select__arrow"></span>';
 			$check_svg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 			$search_svg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 
@@ -2367,29 +2367,29 @@ class ShapeForms_Lite_Shortcode {
 				$country_label = isset( $field['label'] ) ? (string) $field['label'] : '';
 				$country_required_attr .= ' aria-label="' . ( '' !== $country_label ? esc_attr( $country_label ) : esc_attr__( 'Select a country', 'shapeforms' ) ) . '"';
 			}
-			$html .= '<div class="bf-select" data-shapeforms-custom-select="1" data-searchable="1">';
+			$html .= '<div class="sf-select" data-shapeforms-custom-select="1" data-searchable="1">';
 			if ( $selected_name ) {
-				$html .= '<div class="bf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $country_required_attr . '><span class="bf-select__value">' . esc_html( $selected_name ) . '</span>' . $arrow . '</div>';
+				$html .= '<div class="sf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $country_required_attr . '><span class="sf-select__value">' . esc_html( $selected_name ) . '</span>' . $arrow . '</div>';
 			} else {
-				$html .= '<div class="bf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $country_required_attr . '><span class="bf-select__placeholder">' . esc_html( $placeholder_text ) . '</span>' . $arrow . '</div>';
+				$html .= '<div class="sf-select__trigger" tabindex="0" role="combobox" aria-expanded="false"' . $country_required_attr . '><span class="sf-select__placeholder">' . esc_html( $placeholder_text ) . '</span>' . $arrow . '</div>';
 			}
 
-			$html .= '<div class="bf-select__panel">';
-			$html .= '<div class="bf-select__search-wrap">' . $search_svg . '<input type="text" class="bf-select__panel-search" placeholder="' . esc_attr__( 'Search&hellip;', 'shapeforms' ) . '" autocomplete="off"></div>';
-			$html .= '<div class="bf-select__list" role="listbox">';
+			$html .= '<div class="sf-select__panel">';
+			$html .= '<div class="sf-select__search-wrap">' . $search_svg . '<input type="text" class="sf-select__panel-search" placeholder="' . esc_attr__( 'Search&hellip;', 'shapeforms' ) . '" autocomplete="off"></div>';
+			$html .= '<div class="sf-select__list" role="listbox">';
 			foreach ( $countries as $code => $name ) {
 				$is_active    = $default === $code;
 				$active_class = $is_active ? ' is-active' : '';
-				$html .= '<div class="bf-select__option' . $active_class . '" role="option" aria-selected="' . ( $is_active ? 'true' : 'false' ) . '" data-val="' . esc_attr( $code ) . '">';
-				$html .= '<span class="bf-select__option-text">' . esc_html( $name ) . '</span>';
+				$html .= '<div class="sf-select__option' . $active_class . '" role="option" aria-selected="' . ( $is_active ? 'true' : 'false' ) . '" data-val="' . esc_attr( $code ) . '">';
+				$html .= '<span class="sf-select__option-text">' . esc_html( $name ) . '</span>';
 				if ( $is_active ) {
-					$html .= '<span class="bf-select__active-mark">' . $check_svg . '</span>';
+					$html .= '<span class="sf-select__active-mark">' . $check_svg . '</span>';
 				}
 				$html .= '</div>';
 			}
-			$html .= '</div>'; // .bf-select__list
-			$html .= '</div>'; // .bf-select__panel
-			$html .= '</div>'; // .bf-select
+			$html .= '</div>'; // .sf-select__list
+			$html .= '</div>'; // .sf-select__panel
+			$html .= '</div>'; // .sf-select
 
 			return $html;
 		}
@@ -2400,15 +2400,15 @@ class ShapeForms_Lite_Shortcode {
 			$star_color    = ! empty( $field['star_color'] ) && sanitize_hex_color( (string) $field['star_color'] ) ? sanitize_hex_color( (string) $field['star_color'] ) : '';
 			$star_inactive = ! empty( $field['star_inactive_color'] ) && sanitize_hex_color( (string) $field['star_inactive_color'] ) ? sanitize_hex_color( (string) $field['star_inactive_color'] ) : '';
 			$star_size     = ! empty( $field['star_size'] ) ? (int) $field['star_size'] : 20;
-			// Emit each --bf-star-* only for a custom value; otherwise the CSS falls back
-			// (active → theme accent --bf-button-bg, inactive → a tint of the active, and
+			// Emit each --sf-star-* only for a custom value; otherwise the CSS falls back
+			// (active → theme accent --sf-button-bg, inactive → a tint of the active, and
 			// hover → the active colour since no separate hover var is emitted).
-			$star_style = '--bf-star-size:' . $star_size . 'px';
+			$star_style = '--sf-star-size:' . $star_size . 'px';
 			if ( '' !== $star_color ) {
-				$star_style = '--bf-star-color:' . esc_attr( $star_color ) . ';' . $star_style;
+				$star_style = '--sf-star-color:' . esc_attr( $star_color ) . ';' . $star_style;
 			}
 			if ( '' !== $star_inactive ) {
-				$star_style = '--bf-star-inactive:' . esc_attr( $star_inactive ) . ';' . $star_style;
+				$star_style = '--sf-star-inactive:' . esc_attr( $star_inactive ) . ';' . $star_style;
 			}
 			// `required` is intentionally omitted from this hidden input: a hidden
 			// control with `required` is invalid HTML and makes browsers abort submit
@@ -2443,10 +2443,10 @@ class ShapeForms_Lite_Shortcode {
 			$slider_h     = ! empty( $field['slider_height'] ) ? (int) $field['slider_height'] : '';
 			$sl_style     = '';
 			if ( $slider_color ) {
-				$sl_style .= '--bf-slider-color:' . esc_attr( $slider_color ) . ';';
+				$sl_style .= '--sf-slider-color:' . esc_attr( $slider_color ) . ';';
 			}
 			if ( $slider_h ) {
-				$sl_style .= '--bf-slider-height:' . $slider_h . 'px;';
+				$sl_style .= '--sf-slider-height:' . $slider_h . 'px;';
 			}
 
 			// Dual-handle: two thumbs (min + max). The submitted value lives in a
@@ -2710,65 +2710,65 @@ class ShapeForms_Lite_Shortcode {
 		}
 
 		if ( '' !== $field_style ) {
-			$variables[] = '--bf-field-border-style:' . ( 'none' === $field_style ? 'none' : $field_style );
+			$variables[] = '--sf-field-border-style:' . ( 'none' === $field_style ? 'none' : $field_style );
 		}
 		if ( isset( $settings['field_border_width'] ) && '' !== $settings['field_border_width'] ) {
-			$variables[] = '--bf-field-border-width:' . (int) $settings['field_border_width'] . 'px';
+			$variables[] = '--sf-field-border-width:' . (int) $settings['field_border_width'] . 'px';
 		}
 		if ( isset( $settings['field_border_radius'] ) && '' !== $settings['field_border_radius'] ) {
-			$variables[] = '--bf-field-radius:' . (int) $settings['field_border_radius'] . 'px';
+			$variables[] = '--sf-field-radius:' . (int) $settings['field_border_radius'] . 'px';
 		}
 		if ( ! empty( $settings['field_background_color'] ) ) {
-			$variables[] = '--bf-field-bg:' . (string) $settings['field_background_color'];
+			$variables[] = '--sf-field-bg:' . (string) $settings['field_background_color'];
 		}
 		if ( ! empty( $settings['field_border_color'] ) ) {
-			$variables[] = '--bf-field-border:' . (string) $settings['field_border_color'];
+			$variables[] = '--sf-field-border:' . (string) $settings['field_border_color'];
 		}
 		if ( ! empty( $settings['field_text_color'] ) ) {
-			$variables[] = '--bf-field-text:' . (string) $settings['field_text_color'];
+			$variables[] = '--sf-field-text:' . (string) $settings['field_text_color'];
 		}
 		if ( ! empty( $settings['field_focus_color'] ) ) {
-			$variables[] = '--bf-focus-color:' . ( 'blue' === ( $settings['field_focus_color'] ?? '' ) ? '#2563eb' : ( 'green' === ( $settings['field_focus_color'] ?? '' ) ? '#16a34a' : ( 'dark' === ( $settings['field_focus_color'] ?? '' ) ? '#334155' : '#0f766e' ) ) );
+			$variables[] = '--sf-focus-color:' . ( 'blue' === ( $settings['field_focus_color'] ?? '' ) ? '#2563eb' : ( 'green' === ( $settings['field_focus_color'] ?? '' ) ? '#16a34a' : ( 'dark' === ( $settings['field_focus_color'] ?? '' ) ? '#334155' : '#0f766e' ) ) );
 		}
 		if ( ! empty( $settings['label_color'] ) ) {
-			$variables[] = '--bf-label-color:' . (string) $settings['label_color'];
+			$variables[] = '--sf-label-color:' . (string) $settings['label_color'];
 		}
 		if ( ! empty( $settings['label_subtext_color'] ) ) {
-			$variables[] = '--bf-subtext-color:' . (string) $settings['label_subtext_color'];
+			$variables[] = '--sf-subtext-color:' . (string) $settings['label_subtext_color'];
 		}
 		if ( ! empty( $settings['error_color'] ) ) {
-			$variables[] = '--bf-error-color:' . (string) $settings['error_color'];
+			$variables[] = '--sf-error-color:' . (string) $settings['error_color'];
 		}
 		if ( $label_scale ) {
-			$variables[] = '--bf-label-font-size:' . $label_scale['label_font'];
+			$variables[] = '--sf-label-font-size:' . $label_scale['label_font'];
 		}
 		if ( $field_scale ) {
-			$variables[] = '--bf-field-padding-y:' . $field_scale['field_y'];
-			$variables[] = '--bf-field-padding-x:' . $field_scale['field_x'];
-			$variables[] = '--bf-field-font-size:' . $field_scale['field_font'];
+			$variables[] = '--sf-field-padding-y:' . $field_scale['field_y'];
+			$variables[] = '--sf-field-padding-x:' . $field_scale['field_x'];
+			$variables[] = '--sf-field-font-size:' . $field_scale['field_font'];
 		}
 		if ( ! empty( $settings['button_border_style'] ) ) {
-			$variables[] = '--bf-button-border-style:' . (string) $settings['button_border_style'];
+			$variables[] = '--sf-button-border-style:' . (string) $settings['button_border_style'];
 		}
 		if ( isset( $settings['button_border_width'] ) && '' !== $settings['button_border_width'] ) {
-			$variables[] = '--bf-button-border-width:' . (int) $settings['button_border_width'] . 'px';
+			$variables[] = '--sf-button-border-width:' . (int) $settings['button_border_width'] . 'px';
 		}
 		if ( isset( $settings['button_border_radius'] ) && '' !== $settings['button_border_radius'] ) {
-			$variables[] = '--bf-button-radius:' . (int) $settings['button_border_radius'] . 'px';
+			$variables[] = '--sf-button-radius:' . (int) $settings['button_border_radius'] . 'px';
 		}
 		if ( ! empty( $settings['button_background_color'] ) ) {
-			$variables[] = '--bf-button-bg:' . (string) $settings['button_background_color'];
+			$variables[] = '--sf-button-bg:' . (string) $settings['button_background_color'];
 		}
 		if ( ! empty( $settings['button_border_color'] ) ) {
-			$variables[] = '--bf-button-border:' . (string) $settings['button_border_color'];
+			$variables[] = '--sf-button-border:' . (string) $settings['button_border_color'];
 		}
 		if ( ! empty( $settings['button_text_color'] ) ) {
-			$variables[] = '--bf-button-text:' . (string) $settings['button_text_color'];
+			$variables[] = '--sf-button-text:' . (string) $settings['button_text_color'];
 		}
 		if ( $button_scale ) {
-			$variables[] = '--bf-button-padding-y:' . $button_scale['button_y'];
-			$variables[] = '--bf-button-padding-x:' . $button_scale['button_x'];
-			$variables[] = '--bf-button-font-size:' . $button_scale['button_font'];
+			$variables[] = '--sf-button-padding-y:' . $button_scale['button_y'];
+			$variables[] = '--sf-button-padding-x:' . $button_scale['button_x'];
+			$variables[] = '--sf-button-font-size:' . $button_scale['button_font'];
 		}
 
 		return empty( $variables ) ? '' : implode( ';', $variables ) . ';';
@@ -2834,8 +2834,8 @@ class ShapeForms_Lite_Shortcode {
 
 		$vars = array();
 		foreach ( $settings['style'][ $device ] as $css_var => $value ) {
-			// Keys are stored as the literal custom-property name (e.g. "--bf-form-bg").
-			if ( ! is_string( $css_var ) || 0 !== strpos( $css_var, '--bf-' ) ) {
+			// Keys are stored as the literal custom-property name (e.g. "--sf-form-bg").
+			if ( ! is_string( $css_var ) || 0 !== strpos( $css_var, '--sf-' ) ) {
 				continue;
 			}
 			if ( '' === $value || ! is_scalar( $value ) ) {

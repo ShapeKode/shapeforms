@@ -1,14 +1,14 @@
 === ShapeForms - Drag & Drop Form Builder, Contact Form, Survey & Multi-Step Forms ===
-Contributors: shapekode, maha25
+Contributors: shapekode
 Tags: contact form, form builder, forms, drag and drop, gutenberg
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Lightweight drag-and-drop WordPress form builder — contact forms and more with a shortcode, Gutenberg block, Elementor widget, and email integrations.
+Lightweight drag-and-drop form builder for contact forms and more — embed with a shortcode, Gutenberg block or Elementor widget.
 
 == Description ==
 
@@ -22,7 +22,7 @@ Lightweight drag-and-drop WordPress form builder — contact forms and more with
 * **Conversational forms, free** — any form becomes one-question-at-a-time with a single switch. No rebuild, no add-on.
 * **Lightweight by design** — assets load only where a form appears, and each form is queried once per request.
 * **No lock-in** — export and import forms, entries and settings as JSON at any time.
-* **Switch over easily** — import your forms from BoldForm (with their entries and settings) or Contact Form 7 under Settings > Tools > Migrator.
+* **Switch over easily** — import your forms from Contact Form 7 under Settings > Tools > Migrator.
 * **Yours to control** — submissions live in your own database, with tools to export or erase personal data on request.
 * **Extend anywhere** — a documented action/filter API covers every stage of the form lifecycle.
 
@@ -147,15 +147,11 @@ Yes. Every submission is saved to a custom table, so you always have a permanent
 
 = How do I protect my forms from spam? =
 
-Go to **ShapeForms → Settings → Captcha** and choose a provider. Honeypot protection is always active with no setup. You can also enable Math Captcha (no keys needed), Google reCAPTCHA v2, or hCaptcha (both require your own API keys).
+Go to **ShapeForms → Settings → Captcha** and choose a provider. Honeypot protection is always active with no setup. You can also enable Math Captcha (no keys needed), Google reCAPTCHA v2, hCaptcha or Cloudflare Turnstile (these need your own API keys).
 
 = Can I connect forms to Mailchimp or Brevo? =
 
 Yes. Add a connection under **ShapeForms → Settings → Integrations**, then assign it to a form and map the email, first-name, and last-name fields. Subscribers are added automatically on submission.
-
-= How do I enable spam protection? =
-
-Go to **ShapeForms > Settings > Captcha**. Choose your preferred provider (Honeypot is always active). Enter API keys for reCAPTCHA, hCaptcha, or Cloudflare Turnstile if you select those.
 
 = Is ShapeForms multisite compatible? =
 
@@ -175,7 +171,7 @@ Only the description you type into the "Describe your form" box, plus a list of 
 
 = Is there a Pro version? =
 
-Yes — **ShapeForms Pro** adds payments (Stripe, PayPal), multi-page forms, advanced field types, webhooks, and 30+ integrations. See the **Meet ShapeForms Pro** section above, or visit [shapekode.com/plugins/shapeforms](https://shapekode.com/).
+Yes — **ShapeForms Pro** adds payments (Stripe, PayPal), multi-page forms, advanced field types, webhooks, and 30+ integrations. See the **Meet ShapeForms Pro** section above, or visit [shapekode.com](https://shapekode.com/).
 
 == Screenshots ==
 
@@ -190,17 +186,10 @@ Yes — **ShapeForms Pro** adds payments (Stripe, PayPal), multi-page forms, adv
 
 == Bundled Libraries ==
 
-All JavaScript and CSS is bundled locally. Nothing is loaded from a CDN or any remote server, apart from the external services documented below.
+All scripts and styles are bundled locally; nothing loads from a CDN.
 
-**Bundled third-party libraries:**
-
-* **Flatpickr** (`assets/js/flatpickr.min.js`, `assets/css/flatpickr.min.css`) — MIT License — https://github.com/flatpickr/flatpickr — local copy used for the date and time picker fields.
-
-**First-party scripts:**
-
-* `assets/js/sortable.js` — a small drag-and-drop helper written for this plugin (field ordering in the builder). Original ShapeForms code, not the third-party SortableJS library, GPL-licensed with the rest of the plugin.
-
-The Reports chart uses the browser's native HTML5 Canvas API. No charting library is loaded.
+* **Flatpickr** (`assets/js/flatpickr.min.js`, `assets/css/flatpickr.min.css`) — MIT License — https://github.com/flatpickr/flatpickr — date and time picker.
+* `assets/js/sortable.js` — original ShapeForms code (not SortableJS), GPL.
 
 == External Services ==
 
@@ -309,6 +298,15 @@ OpenRouter is an aggregator: your description is passed on to whichever upstream
 * Terms of Service: https://openrouter.ai/terms
 * Privacy Policy: https://openrouter.ai/privacy
 
+= Appsero (optional usage statistics) =
+
+* Data sent: Site URL and name, admin name and email, WordPress, PHP and server versions, active plugins and theme, user counts, and the deactivation reason if you give one
+* When: Once a week, and when the plugin is deactivated
+* Condition: Only after an administrator clicks "Allow" in the ShapeForms admin notice. Clicking "No thanks" sends nothing
+* Service provider: Appsero (weDevs)
+* Terms of Service: https://appsero.com/terms/
+* Privacy Policy: https://appsero.com/privacy-policy/
+
 == Privacy ==
 
 The AI Form Builder is the one feature that sends anything without a visitor being involved. It is off until you save your own API key, and what leaves the site is the sentence you type into the "Describe your form" box — never your forms, your entries, or anything about your visitors. The description is sent to the provider you chose, is not stored by the plugin, and is not sent anywhere else. See External Services above for each provider's terms.
@@ -323,13 +321,7 @@ Entries are retained until you delete them. You can remove individual entries (o
 
 ShapeForms integrates with WordPress's built-in privacy tools: under **Tools > Export Personal Data** and **Tools > Erase Personal Data**, an administrator can export or erase the form entries associated with a given email address to help fulfil data-subject requests.
 
-ShapeForms – Drag &amp; Drop Form Builder uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
-
-Appsero SDK **does not gather any data by default.** The SDK only starts gathering basic telemetry data **when a user allows it via the admin notice**. We collect the data to ensure a great user experience for all our users.
-
-Integrating Appsero SDK **DOES NOT IMMEDIATELY** start gathering data, **without confirmation from users in any case.**
-
-Learn more about how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
+ShapeForms uses the Appsero SDK for optional usage statistics. Nothing is sent unless an administrator clicks "Allow" in the admin notice; see Appsero under External Services above.
 
 == Changelog ==
 

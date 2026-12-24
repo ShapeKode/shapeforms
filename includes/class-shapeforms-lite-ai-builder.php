@@ -577,6 +577,13 @@ class ShapeForms_Lite_AI_Builder {
 			return array();
 		}
 
+		// Only contact the provider once the admin has chosen it and saved a key
+		// for it, as the readme's External Services section promises. Until then
+		// the settings screen shows a plain text box for the model.
+		if ( self::selected_provider() !== $provider || '' === self::api_key_for( $provider ) ) {
+			return array();
+		}
+
 		$cache_key = 'shapeforms_ai_models_' . $provider;
 		$cached    = get_transient( $cache_key );
 

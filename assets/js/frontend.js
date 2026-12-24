@@ -2,13 +2,13 @@ jQuery(
 	function ( $ ) {
 		// Monotonic counter giving every error message <div> a unique id, so the
 		// aria-describedby link is unambiguous even when a form is embedded more than
-		// once on a page (wrappers share their data-bf-field-id across embeds).
-		var bfErrorSeq = 0;
+		// once on a page (wrappers share their data-sf-field-id across embeds).
+		var sfErrorSeq = 0;
 
 		/**
 		 * Returns the operable control(s) inside a field wrapper that should carry
 		 * aria-invalid / aria-describedby. For custom selects the native <select> is
-		 * display:none (not focusable), so the visible .bf-select__trigger is used;
+		 * display:none (not focusable), so the visible .sf-select__trigger is used;
 		 * the star rating exposes its role="radiogroup" container; composite name /
 		 * address / choice groups expose all their visible inputs.
 		 *
@@ -16,7 +16,7 @@ jQuery(
 		 * @return {jQuery} The control element(s) to annotate.
 		 */
 		function getInvalidControls( $wrapper ) {
-			var $trigger = $wrapper.find( '.bf-select__trigger' );
+			var $trigger = $wrapper.find( '.sf-select__trigger' );
 			if ( $trigger.length ) {
 				return $trigger;
 			}
@@ -31,7 +31,7 @@ jQuery(
 		// Strip the error association from a wrapper: remove aria-invalid and unlink
 		// the aria-describedby pointer we added (leaving any pre-existing tokens alone).
 		function clearFieldErrorState( $wrapper ) {
-			var errorId = $wrapper.data( 'bf-error-id' );
+			var errorId = $wrapper.data( 'sf-error-id' );
 			getInvalidControls( $wrapper ).each( function () {
 				var $c = $( this );
 				$c.removeAttr( 'aria-invalid' );
@@ -46,7 +46,7 @@ jQuery(
 					}
 				}
 			} );
-			$wrapper.removeData( 'bf-error-id' ).removeAttr( 'data-bf-error-id' );
+			$wrapper.removeData( 'sf-error-id' ).removeAttr( 'data-sf-error-id' );
 		}
 
 		function clearFieldErrors( $form ) {
@@ -79,8 +79,8 @@ jQuery(
 			// Unique id for the message so the control can reference it via
 			// aria-describedby. role="alert" (an assertive live region) makes SRs
 			// announce the freshly-inserted text.
-			var errorId = 'shapeforms-error-' + ( ++bfErrorSeq );
-			$wrapper.data( 'bf-error-id', errorId );
+			var errorId = 'shapeforms-error-' + ( ++sfErrorSeq );
+			$wrapper.data( 'sf-error-id', errorId );
 			$wrapper.append(
 				'<div class="shapeforms-lite-form__field-error" id="' + errorId + '" role="alert">' + $( '<span />' ).text( message ).html() + '</div>'
 			);
@@ -533,7 +533,7 @@ jQuery(
 			 * @param {string} s
 			 * @return {boolean}
 			 */
-			function bfIsNumeric( s ) {
+			function sfIsNumeric( s ) {
 				return '' !== s && ! isNaN( s ) && ! isNaN( parseFloat( s ) );
 			}
 
@@ -558,8 +558,8 @@ jQuery(
 					// raw to be at least as long as the value before comparing the tail.
 					case 'ends_with':    return '' !== cv && raw.length >= cv.length && raw.toLowerCase().slice( -cv.length ) === cv.toLowerCase();
 					// Match PHP: both sides must be numeric (is_numeric), else false.
-					case 'greater_than': return bfIsNumeric( raw ) && bfIsNumeric( cv ) && parseFloat( raw ) > parseFloat( cv );
-					case 'less_than':    return bfIsNumeric( raw ) && bfIsNumeric( cv ) && parseFloat( raw ) < parseFloat( cv );
+					case 'greater_than': return sfIsNumeric( raw ) && sfIsNumeric( cv ) && parseFloat( raw ) > parseFloat( cv );
+					case 'less_than':    return sfIsNumeric( raw ) && sfIsNumeric( cv ) && parseFloat( raw ) < parseFloat( cv );
 					case 'not_empty':    return raw.length > 0;
 					case 'empty':        return raw.length === 0;
 					default:             return false;
@@ -567,11 +567,11 @@ jQuery(
 			}
 
 			// ── Multi-condition engine ─────────────────────────────────────────
-			$( '.shapeforms-lite-form__field[data-bf-conditions]' ).each( function () {
+			$( '.shapeforms-lite-form__field[data-sf-conditions]' ).each( function () {
 				var $self  = $( this );
 				var $form  = $self.closest( 'form' );
 				var ruleset;
-				try { ruleset = JSON.parse( $self.attr( 'data-bf-conditions' ) ); } catch ( e ) { return; }
+				try { ruleset = JSON.parse( $self.attr( 'data-sf-conditions' ) ); } catch ( e ) { return; }
 				if ( ! ruleset || ! ruleset.conditions ) return;
 
 				var conditions = ruleset.conditions;
@@ -741,7 +741,7 @@ jQuery(
 		 */
 		function initDualSlider( el ) {
 			var $w = $( el );
-			if ( $w.data( 'bfDualReady' ) ) {
+			if ( $w.data( 'sfDualReady' ) ) {
 				return;
 			}
 			var $min    = $w.find( '.shapeforms-lite-slider__input--min' );
@@ -753,7 +753,7 @@ jQuery(
 			if ( ! $min.length || ! $max.length ) {
 				return;
 			}
-			$w.data( 'bfDualReady', true );
+			$w.data( 'sfDualReady', true );
 
 			var rMin = parseFloat( $min.attr( 'min' ) );
 			var rMax = parseFloat( $min.attr( 'max' ) );
@@ -809,7 +809,7 @@ jQuery(
 		if ( window.MutationObserver ) {
 			// Debounced so a burst of DOM mutations triggers at most one rescan per
 			// 200ms instead of running querySelectorAll on every mutation batch.
-			// initDualSlider is idempotent (bfDualReady guard), so re-scanning every
+			// initDualSlider is idempotent (sfDualReady guard), so re-scanning every
 			// dual slider only initialises the newly-added ones.
 			var dualObserverTimer = null;
 			var dualObserver = new MutationObserver( function () {
@@ -855,12 +855,12 @@ jQuery(
 		} );
 
 		// Custom select & multiselect dropdown.
-		// The .bf-select HTML is rendered by PHP. JS only attaches behaviour.
+		// The .sf-select HTML is rendered by PHP. JS only attaches behaviour.
 		function initShapeformsSelects( $scope ) {
 			var $container = $scope || $( document );
-			$container.find( '.bf-select[data-shapeforms-custom-select]' ).each( function () {
-				if ( $( this ).data( 'bf-select-init' ) ) return;
-				$( this ).data( 'bf-select-init', true );
+			$container.find( '.sf-select[data-shapeforms-custom-select]' ).each( function () {
+				if ( $( this ).data( 'sf-select-init' ) ) return;
+				$( this ).data( 'sf-select-init', true );
 				bindSelectBehaviour( $( this ) );
 			} );
 		}
@@ -871,15 +871,15 @@ jQuery(
 		 * mirror every choice back to the native control so the form submits the
 		 * real value. Keeps the visible trigger and the native value in sync.
 		 *
-		 * @param {jQuery} $wrap The .bf-select wrapper element.
+		 * @param {jQuery} $wrap The .sf-select wrapper element.
 		 * @return {void}
 		 */
 		function bindSelectBehaviour( $wrap ) {
 			var $select     = $wrap.prev( 'select[data-shapeforms-select]' );
-			var $trigger    = $wrap.find( '.bf-select__trigger' );
-			var $panel      = $wrap.find( '.bf-select__panel' );
-			var $list       = $wrap.find( '.bf-select__list' );
-			var $search     = $wrap.find( '.bf-select__panel-search' );
+			var $trigger    = $wrap.find( '.sf-select__trigger' );
+			var $panel      = $wrap.find( '.sf-select__panel' );
+			var $list       = $wrap.find( '.sf-select__list' );
+			var $search     = $wrap.find( '.sf-select__panel-search' );
 			var isMultiple  = $wrap.data( 'multiple' ) === 1 || $wrap.data( 'multiple' ) === '1';
 			var isSearchable = $search.length > 0;
 
@@ -913,7 +913,7 @@ jQuery(
 			var activeIndex = -1;
 			var listId = $list.attr( 'id' );
 			if ( ! listId ) {
-				listId = 'bf-select-list-' + Math.floor( Math.random() * 1e9 );
+				listId = 'sf-select-list-' + Math.floor( Math.random() * 1e9 );
 				$list.attr( 'id', listId );
 			}
 
@@ -934,17 +934,17 @@ jQuery(
 			}
 
 			function renderTrigger() {
-				var arrow = '<span class="bf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
+				var arrow = '<span class="sf-select__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
 
 				if ( isMultiple ) {
 					if ( ! selected.length ) {
-						$trigger.html( '<span class="bf-select__placeholder">' + esc( placeholderText ) + '</span>' + arrow );
+						$trigger.html( '<span class="sf-select__placeholder">' + esc( placeholderText ) + '</span>' + arrow );
 					} else {
-						var html = '<span class="bf-select__tags">';
+						var html = '<span class="sf-select__tags">';
 						selected.forEach( function ( v ) {
 							var o = findOpt( v );
 							if ( o ) {
-								html += '<span class="bf-select__tag">' + esc( o.text ) + '<button type="button" class="bf-select__tag-x" data-val="' + esc( v ) + '" aria-label="Remove">&times;</button></span>';
+								html += '<span class="sf-select__tag">' + esc( o.text ) + '<button type="button" class="sf-select__tag-x" data-val="' + esc( v ) + '" aria-label="Remove">&times;</button></span>';
 							}
 						} );
 						html += '</span>' + arrow;
@@ -953,9 +953,9 @@ jQuery(
 				} else {
 					var o = selected.length ? findOpt( selected[ 0 ] ) : null;
 					if ( o ) {
-						$trigger.html( '<span class="bf-select__value">' + esc( o.text ) + '</span>' + arrow );
+						$trigger.html( '<span class="sf-select__value">' + esc( o.text ) + '</span>' + arrow );
 					} else {
-						$trigger.html( '<span class="bf-select__placeholder">' + esc( placeholderText ) + '</span>' + arrow );
+						$trigger.html( '<span class="sf-select__placeholder">' + esc( placeholderText ) + '</span>' + arrow );
 					}
 				}
 			}
@@ -968,19 +968,19 @@ jQuery(
 				options.forEach( function ( opt ) {
 					if ( q && opt.text.toLowerCase().indexOf( q ) === -1 ) return;
 					var active = selected.indexOf( opt.value ) !== -1;
-					html += '<div class="bf-select__option' + ( active ? ' is-active' : '' ) + '" id="' + listId + '-opt-' + visibleIdx + '" role="option" aria-selected="' + active + '" data-val="' + esc( opt.value ) + '">';
+					html += '<div class="sf-select__option' + ( active ? ' is-active' : '' ) + '" id="' + listId + '-opt-' + visibleIdx + '" role="option" aria-selected="' + active + '" data-val="' + esc( opt.value ) + '">';
 					visibleIdx++;
 					if ( isMultiple ) {
-						html += '<span class="bf-select__check">' + ( active ? checkSvg : '' ) + '</span>';
+						html += '<span class="sf-select__check">' + ( active ? checkSvg : '' ) + '</span>';
 					}
-					html += '<span class="bf-select__option-text">' + esc( opt.text ) + '</span>';
+					html += '<span class="sf-select__option-text">' + esc( opt.text ) + '</span>';
 					if ( ! isMultiple && active ) {
-						html += '<span class="bf-select__active-mark">' + checkSvg + '</span>';
+						html += '<span class="sf-select__active-mark">' + checkSvg + '</span>';
 					}
 					html += '</div>';
 				} );
 
-				$list.html( html || '<div class="bf-select__empty">No results found</div>' );
+				$list.html( html || '<div class="sf-select__empty">No results found</div>' );
 			}
 
 			function open() {
@@ -996,7 +996,7 @@ jQuery(
 			function close() {
 				$wrap.removeClass( 'is-open' );
 				$trigger.attr( 'aria-expanded', 'false' );
-				$list.find( '.bf-select__option' ).removeClass( 'is-keyboard-active' );
+				$list.find( '.sf-select__option' ).removeClass( 'is-keyboard-active' );
 				$trigger.removeAttr( 'aria-activedescendant' );
 				if ( isSearchable ) {
 					$search.removeAttr( 'aria-activedescendant' );
@@ -1007,7 +1007,7 @@ jQuery(
 			// Highlight option `idx` (clamped) for keyboard users and expose it via
 			// aria-activedescendant so screen readers announce the focused option.
 			function setActive( idx ) {
-				var $opts = $list.find( '.bf-select__option' );
+				var $opts = $list.find( '.sf-select__option' );
 				$opts.removeClass( 'is-keyboard-active' );
 				if ( ! $opts.length ) {
 					activeIndex = -1;
@@ -1033,7 +1033,7 @@ jQuery(
 			// Shared listbox keyboard handling for the trigger and the search input.
 			// Returns true when the key was handled (so callers can stop further work).
 			function navKeydown( e ) {
-				var $opts = $list.find( '.bf-select__option' );
+				var $opts = $list.find( '.sf-select__option' );
 				switch ( e.key ) {
 					case 'ArrowDown':
 						e.preventDefault();
@@ -1115,7 +1115,7 @@ jQuery(
 
 			// Events.
 			$trigger.on( 'click', function ( e ) {
-				if ( $( e.target ).closest( '.bf-select__tag-x' ).length ) return;
+				if ( $( e.target ).closest( '.sf-select__tag-x' ).length ) return;
 				$wrap.hasClass( 'is-open' ) ? close() : open();
 			} );
 
@@ -1128,7 +1128,7 @@ jQuery(
 				// Space there types instead of reaching this handler.)
 				if ( e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' ) {
 					e.preventDefault();
-					var $opts = $list.find( '.bf-select__option' );
+					var $opts = $list.find( '.sf-select__option' );
 					if ( ! $wrap.hasClass( 'is-open' ) ) {
 						open();
 						setActive( 0 );
@@ -1153,12 +1153,12 @@ jQuery(
 				} );
 			}
 
-			$trigger.on( 'click', '.bf-select__tag-x', function ( e ) {
+			$trigger.on( 'click', '.sf-select__tag-x', function ( e ) {
 				e.stopPropagation();
 				toggle( $( this ).data( 'val' ) + '' );
 			} );
 
-			$list.on( 'click', '.bf-select__option', function ( e ) {
+			$list.on( 'click', '.sf-select__option', function ( e ) {
 				// Stop the click reaching the global outside-click handler. toggle()
 				// re-renders the list, detaching this element, which would otherwise be
 				// read as an "outside" click and wrongly close the (multi-select) panel.
@@ -1191,16 +1191,16 @@ jQuery(
 		// per-instance $(document).on('click') that bindSelectBehaviour used to add,
 		// which leaked one handler per select). Closes every open select except the one
 		// the click landed inside — preserving the "only one open at a time" behaviour.
-		$( document ).on( 'click.bfSelectClose', function ( e ) {
-			var $inside = $( e.target ).closest( '.bf-select' );
-			$( '.bf-select.is-open' ).each( function () {
+		$( document ).on( 'click.sfSelectClose', function ( e ) {
+			var $inside = $( e.target ).closest( '.sf-select' );
+			$( '.sf-select.is-open' ).each( function () {
 				if ( this !== $inside[ 0 ] ) {
 					var $sel = $( this );
 					$sel.removeClass( 'is-open' );
-					$sel.find( '.bf-select__trigger' )
+					$sel.find( '.sf-select__trigger' )
 						.attr( 'aria-expanded', 'false' )
 						.removeAttr( 'aria-activedescendant' );
-					$sel.find( '.bf-select__option' ).removeClass( 'is-keyboard-active' );
+					$sel.find( '.sf-select__option' ).removeClass( 'is-keyboard-active' );
 				}
 			} );
 		} );
@@ -1226,18 +1226,18 @@ jQuery(
 			$( window ).on( 'elementor/frontend/init', bindElementor );
 		}
 
-		// Fallback: observe DOM for .bf-select added dynamically (Elementor/Gutenberg AJAX render).
+		// Fallback: observe DOM for .sf-select added dynamically (Elementor/Gutenberg AJAX render).
 		// Skip on builder page (no forms to init) and debounce to avoid performance issues.
 		if ( typeof MutationObserver !== 'undefined' && ! document.getElementById( 'shapeforms-builder-root' ) ) {
-			var bfObserverTimer = null;
-			var bfObserver = new MutationObserver( function () {
-				if ( bfObserverTimer ) return;
-				bfObserverTimer = setTimeout( function () {
-					bfObserverTimer = null;
+			var sfObserverTimer = null;
+			var sfObserver = new MutationObserver( function () {
+				if ( sfObserverTimer ) return;
+				sfObserverTimer = setTimeout( function () {
+					sfObserverTimer = null;
 					initShapeformsSelects();
 				}, 200 );
 			} );
-			bfObserver.observe( document.body, { childList: true, subtree: true } );
+			sfObserver.observe( document.body, { childList: true, subtree: true } );
 		}
 	}
 );

@@ -1713,12 +1713,12 @@ class ShapeForms_Lite_Admin {
 						   dropdown clips the native select off-screen, so hiding that
 						   would hide something already invisible and leave the visible
 						   one on the page. */
-						var aiProvider=document.querySelector("[data-bf-ai-provider]");
+						var aiProvider=document.querySelector("[data-sf-ai-provider]");
 						if(aiProvider){
-							var aiRows=document.querySelectorAll("[data-bf-ai-key-for],[data-bf-ai-model-for]");
+							var aiRows=document.querySelectorAll("[data-sf-ai-key-for],[data-sf-ai-model-for]");
 							function syncAiRows(){
 								for(var i=0;i<aiRows.length;i++){
-									var owner=aiRows[i].getAttribute("data-bf-ai-key-for")||aiRows[i].getAttribute("data-bf-ai-model-for");
+									var owner=aiRows[i].getAttribute("data-sf-ai-key-for")||aiRows[i].getAttribute("data-sf-ai-model-for");
 									aiRows[i].hidden=owner!==aiProvider.value;
 								}
 							}
@@ -3631,10 +3631,10 @@ class ShapeForms_Lite_Admin {
 								<div class="shapeforms-field-row">
 									<div class="shapeforms-field-label"><label for="shapeforms-ai-provider"><?php esc_html_e( 'Service', 'shapeforms' ); ?></label></div>
 									<div class="shapeforms-field-control">
-										<select id="shapeforms-ai-provider" name="shapeforms_ai_provider" data-shapeforms-select data-bf-ai-provider>
-											<?php foreach ( $ai_providers as $bf_slug => $bf_provider ) : ?>
-												<option value="<?php echo esc_attr( $bf_slug ); ?>" data-key-url="<?php echo esc_url( $bf_provider['key_url'] ); ?>" <?php selected( $ai_provider, $bf_slug ); ?>>
-													<?php echo esc_html( $bf_provider['label'] ); ?>
+										<select id="shapeforms-ai-provider" name="shapeforms_ai_provider" data-shapeforms-select data-sf-ai-provider>
+											<?php foreach ( $ai_providers as $sf_slug => $sf_provider ) : ?>
+												<option value="<?php echo esc_attr( $sf_slug ); ?>" data-key-url="<?php echo esc_url( $sf_provider['key_url'] ); ?>" <?php selected( $ai_provider, $sf_slug ); ?>>
+													<?php echo esc_html( $sf_provider['label'] ); ?>
 												</option>
 											<?php endforeach; ?>
 										</select>
@@ -3651,27 +3651,27 @@ class ShapeForms_Lite_Admin {
 								 * and the SMTP password do.
 								 */
 								?>
-								<?php foreach ( $ai_providers as $bf_slug => $bf_provider ) : ?>
-									<div class="shapeforms-field-row shapeforms-ai-key-field" data-bf-ai-key-for="<?php echo esc_attr( $bf_slug ); ?>"<?php echo $bf_slug === $ai_provider ? '' : ' hidden'; ?>>
+								<?php foreach ( $ai_providers as $sf_slug => $sf_provider ) : ?>
+									<div class="shapeforms-field-row shapeforms-ai-key-field" data-sf-ai-key-for="<?php echo esc_attr( $sf_slug ); ?>"<?php echo $sf_slug === $ai_provider ? '' : ' hidden'; ?>>
 										<div class="shapeforms-field-label">
-											<label for="shapeforms-ai-key-<?php echo esc_attr( sanitize_html_class( $bf_slug ) ); ?>"><?php esc_html_e( 'API key', 'shapeforms' ); ?></label>
+											<label for="shapeforms-ai-key-<?php echo esc_attr( sanitize_html_class( $sf_slug ) ); ?>"><?php esc_html_e( 'API key', 'shapeforms' ); ?></label>
 										</div>
 										<div class="shapeforms-field-control">
 											<input
 												type="password"
-												id="shapeforms-ai-key-<?php echo esc_attr( sanitize_html_class( $bf_slug ) ); ?>"
-												name="shapeforms_ai_api_key[<?php echo esc_attr( $bf_slug ); ?>]"
+												id="shapeforms-ai-key-<?php echo esc_attr( sanitize_html_class( $sf_slug ) ); ?>"
+												name="shapeforms_ai_api_key[<?php echo esc_attr( $sf_slug ); ?>]"
 												value=""
 												class="regular-text"
 												autocomplete="new-password"
 												spellcheck="false"
-												placeholder="<?php echo ! empty( $ai_keys[ $bf_slug ] ) ? esc_attr__( 'Saved — leave blank to keep current key', 'shapeforms' ) : esc_attr( $bf_provider['key_hint'] ); ?>"
+												placeholder="<?php echo ! empty( $ai_keys[ $sf_slug ] ) ? esc_attr__( 'Saved — leave blank to keep current key', 'shapeforms' ) : esc_attr( $sf_provider['key_hint'] ); ?>"
 											>
 											<p class="description">
-												<a href="<?php echo esc_url( $bf_provider['key_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+												<a href="<?php echo esc_url( $sf_provider['key_url'] ); ?>" target="_blank" rel="noopener noreferrer">
 													<?php
 													/* translators: %s: AI provider name, e.g. "OpenRouter". */
-													printf( esc_html__( 'Get a key from %s', 'shapeforms' ), esc_html( $bf_provider['label'] ) );
+													printf( esc_html__( 'Get a key from %s', 'shapeforms' ), esc_html( $sf_provider['label'] ) );
 													?>
 												</a>
 											</p>
@@ -3687,44 +3687,44 @@ class ShapeForms_Lite_Admin {
 								 * mostly a way to pick a worse one.
 								 */
 								?>
-								<?php foreach ( $ai_providers as $bf_slug => $bf_provider ) : ?>
+								<?php foreach ( $ai_providers as $sf_slug => $sf_provider ) : ?>
 									<?php
-									if ( ! ShapeForms_Lite_AI_Builder::has_model_picker( $bf_slug ) ) {
+									if ( ! ShapeForms_Lite_AI_Builder::has_model_picker( $sf_slug ) ) {
 										continue;
 									}
-									$bf_choices = ShapeForms_Lite_AI_Builder::model_choices( $bf_slug );
-									$bf_current = isset( $ai_models[ $bf_slug ] ) ? $ai_models[ $bf_slug ] : '';
-									$bf_default = $bf_provider['model'];
+									$sf_choices = ShapeForms_Lite_AI_Builder::model_choices( $sf_slug );
+									$sf_current = isset( $ai_models[ $sf_slug ] ) ? $ai_models[ $sf_slug ] : '';
+									$sf_default = $sf_provider['model'];
 
 									// A stored model absent from the catalogue — newly retired, or the
 									// list failed to load — is put back at the top, so that merely
 									// opening Settings and pressing Save cannot silently reset it.
-									$bf_known = array();
-									foreach ( $bf_choices as $bf_group ) {
-										$bf_known = array_merge( $bf_known, array_keys( $bf_group ) );
+									$sf_known = array();
+									foreach ( $sf_choices as $sf_group ) {
+										$sf_known = array_merge( $sf_known, array_keys( $sf_group ) );
 									}
-									if ( '' !== $bf_current && ! in_array( $bf_current, $bf_known, true ) ) {
-										$bf_choices = array_merge( array( __( 'Currently set', 'shapeforms' ) => array( $bf_current => $bf_current ) ), $bf_choices );
+									if ( '' !== $sf_current && ! in_array( $sf_current, $sf_known, true ) ) {
+										$sf_choices = array_merge( array( __( 'Currently set', 'shapeforms' ) => array( $sf_current => $sf_current ) ), $sf_choices );
 									}
 									?>
-									<div class="shapeforms-field-row shapeforms-ai-model-field" data-bf-ai-model-for="<?php echo esc_attr( $bf_slug ); ?>"<?php echo $bf_slug === $ai_provider ? '' : ' hidden'; ?>>
+									<div class="shapeforms-field-row shapeforms-ai-model-field" data-sf-ai-model-for="<?php echo esc_attr( $sf_slug ); ?>"<?php echo $sf_slug === $ai_provider ? '' : ' hidden'; ?>>
 										<div class="shapeforms-field-label">
-											<label for="shapeforms-ai-model-<?php echo esc_attr( sanitize_html_class( $bf_slug ) ); ?>"><?php esc_html_e( 'Model', 'shapeforms' ); ?></label>
+											<label for="shapeforms-ai-model-<?php echo esc_attr( sanitize_html_class( $sf_slug ) ); ?>"><?php esc_html_e( 'Model', 'shapeforms' ); ?></label>
 										</div>
 										<div class="shapeforms-field-control">
-											<?php if ( empty( $bf_choices ) ) : ?>
+											<?php if ( empty( $sf_choices ) ) : ?>
 												<?php // Catalogue unreachable — degrade to free text rather than to no way of setting a model at all. ?>
-												<input type="text" id="shapeforms-ai-model-<?php echo esc_attr( sanitize_html_class( $bf_slug ) ); ?>" name="shapeforms_ai_model[<?php echo esc_attr( $bf_slug ); ?>]" value="<?php echo esc_attr( $bf_current ); ?>" class="regular-text" placeholder="<?php echo esc_attr( $bf_default ); ?>" autocomplete="off" spellcheck="false">
+												<input type="text" id="shapeforms-ai-model-<?php echo esc_attr( sanitize_html_class( $sf_slug ) ); ?>" name="shapeforms_ai_model[<?php echo esc_attr( $sf_slug ); ?>]" value="<?php echo esc_attr( $sf_current ); ?>" class="regular-text" placeholder="<?php echo esc_attr( $sf_default ); ?>" autocomplete="off" spellcheck="false">
 											<?php else : ?>
-												<select id="shapeforms-ai-model-<?php echo esc_attr( sanitize_html_class( $bf_slug ) ); ?>" name="shapeforms_ai_model[<?php echo esc_attr( $bf_slug ); ?>]" data-shapeforms-select>
+												<select id="shapeforms-ai-model-<?php echo esc_attr( sanitize_html_class( $sf_slug ) ); ?>" name="shapeforms_ai_model[<?php echo esc_attr( $sf_slug ); ?>]" data-shapeforms-select>
 													<option value=""><?php
 														/* translators: %s: the provider's built-in default model id. */
-														printf( esc_html__( 'Default — %s', 'shapeforms' ), esc_html( $bf_default ) );
+														printf( esc_html__( 'Default — %s', 'shapeforms' ), esc_html( $sf_default ) );
 													?></option>
-													<?php foreach ( $bf_choices as $bf_vendor => $bf_group ) : ?>
-														<optgroup label="<?php echo esc_attr( $bf_vendor ); ?>">
-															<?php foreach ( $bf_group as $bf_value => $bf_label ) : ?>
-																<option value="<?php echo esc_attr( $bf_value ); ?>" <?php selected( $bf_current, $bf_value ); ?>><?php echo esc_html( $bf_label ); ?></option>
+													<?php foreach ( $sf_choices as $sf_vendor => $sf_group ) : ?>
+														<optgroup label="<?php echo esc_attr( $sf_vendor ); ?>">
+															<?php foreach ( $sf_group as $sf_value => $sf_label ) : ?>
+																<option value="<?php echo esc_attr( $sf_value ); ?>" <?php selected( $sf_current, $sf_value ); ?>><?php echo esc_html( $sf_label ); ?></option>
 															<?php endforeach; ?>
 														</optgroup>
 													<?php endforeach; ?>
@@ -4021,11 +4021,11 @@ class ShapeForms_Lite_Admin {
 			 * straight past that and ship inside an export someone might share.
 			 * Keeping them out of the array keeps them out of the export.
 			 */
-			$bf_ai_providers = ShapeForms_Lite_AI_Builder::providers();
+			$sf_ai_providers = ShapeForms_Lite_AI_Builder::providers();
 
-			$bf_ai_provider = isset( $_POST['shapeforms_ai_provider'] ) ? sanitize_key( wp_unslash( $_POST['shapeforms_ai_provider'] ) ) : '';
-			if ( '' !== $bf_ai_provider && array_key_exists( $bf_ai_provider, $bf_ai_providers ) ) {
-				update_option( 'shapeforms_lite_ai_provider', $bf_ai_provider, false );
+			$sf_ai_provider = isset( $_POST['shapeforms_ai_provider'] ) ? sanitize_key( wp_unslash( $_POST['shapeforms_ai_provider'] ) ) : '';
+			if ( '' !== $sf_ai_provider && array_key_exists( $sf_ai_provider, $sf_ai_providers ) ) {
+				update_option( 'shapeforms_lite_ai_provider', $sf_ai_provider, false );
 			}
 
 			/*
@@ -4036,49 +4036,49 @@ class ShapeForms_Lite_Admin {
 			 * wrong once silently wiped a stored key on an ordinary save.
 			 */
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each value is sanitized in the loop below.
-			$bf_posted_keys = isset( $_POST['shapeforms_ai_api_key'] ) && is_array( $_POST['shapeforms_ai_api_key'] ) ? wp_unslash( $_POST['shapeforms_ai_api_key'] ) : array();
-			$bf_stored_keys = ShapeForms_Lite_AI_Builder::api_keys();
+			$sf_posted_keys = isset( $_POST['shapeforms_ai_api_key'] ) && is_array( $_POST['shapeforms_ai_api_key'] ) ? wp_unslash( $_POST['shapeforms_ai_api_key'] ) : array();
+			$sf_stored_keys = ShapeForms_Lite_AI_Builder::api_keys();
 
-			foreach ( $bf_posted_keys as $bf_slug => $bf_value ) {
-				$bf_slug  = sanitize_key( (string) $bf_slug );
-				$bf_value = trim( sanitize_text_field( (string) $bf_value ) );
+			foreach ( $sf_posted_keys as $sf_slug => $sf_value ) {
+				$sf_slug  = sanitize_key( (string) $sf_slug );
+				$sf_value = trim( sanitize_text_field( (string) $sf_value ) );
 
-				if ( '' === $bf_value || ! array_key_exists( $bf_slug, $bf_ai_providers ) ) {
+				if ( '' === $sf_value || ! array_key_exists( $sf_slug, $sf_ai_providers ) ) {
 					continue;
 				}
 
-				$bf_stored_keys[ $bf_slug ] = $bf_value;
+				$sf_stored_keys[ $sf_slug ] = $sf_value;
 			}
 
-			update_option( 'shapeforms_lite_ai_api_keys', $bf_stored_keys, false );
+			update_option( 'shapeforms_lite_ai_api_keys', $sf_stored_keys, false );
 
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each value is sanitized in the loop below.
-			$bf_posted_models = isset( $_POST['shapeforms_ai_model'] ) && is_array( $_POST['shapeforms_ai_model'] ) ? wp_unslash( $_POST['shapeforms_ai_model'] ) : array();
-			$bf_stored_models = ShapeForms_Lite_AI_Builder::models();
+			$sf_posted_models = isset( $_POST['shapeforms_ai_model'] ) && is_array( $_POST['shapeforms_ai_model'] ) ? wp_unslash( $_POST['shapeforms_ai_model'] ) : array();
+			$sf_stored_models = ShapeForms_Lite_AI_Builder::models();
 
-			foreach ( $bf_posted_models as $bf_slug => $bf_value ) {
-				$bf_slug  = sanitize_key( (string) $bf_slug );
-				$bf_value = trim( sanitize_text_field( (string) $bf_value ) );
+			foreach ( $sf_posted_models as $sf_slug => $sf_value ) {
+				$sf_slug  = sanitize_key( (string) $sf_slug );
+				$sf_value = trim( sanitize_text_field( (string) $sf_value ) );
 
-				if ( ! array_key_exists( $bf_slug, $bf_ai_providers ) ) {
+				if ( ! array_key_exists( $sf_slug, $sf_ai_providers ) ) {
 					continue;
 				}
 
 				// An empty value here IS a deliberate choice — it is the "Default"
 				// entry in the picker — so unlike a key it clears the override.
-				if ( '' === $bf_value ) {
-					unset( $bf_stored_models[ $bf_slug ] );
+				if ( '' === $sf_value ) {
+					unset( $sf_stored_models[ $sf_slug ] );
 					continue;
 				}
 
 				// The character class the provider catalogues actually use; rolling
 				// aliases carry a tilde.
-				if ( preg_match( '#^[A-Za-z0-9._:/~-]{1,128}$#', $bf_value ) ) {
-					$bf_stored_models[ $bf_slug ] = $bf_value;
+				if ( preg_match( '#^[A-Za-z0-9._:/~-]{1,128}$#', $sf_value ) ) {
+					$sf_stored_models[ $sf_slug ] = $sf_value;
 				}
 			}
 
-			update_option( 'shapeforms_lite_ai_models', $bf_stored_models, false );
+			update_option( 'shapeforms_lite_ai_models', $sf_stored_models, false );
 		}
 		if ( 'smtp' === $active_tab ) {
 			$settings['smtp_enabled']    = ! empty( $_POST['shapeforms_smtp_enabled'] );
@@ -5784,14 +5784,14 @@ class ShapeForms_Lite_Admin {
 	 * Validates the nested per-device advanced style map from a decoded settings blob.
 	 *
 	 * Mirrors normalize_style_settings() in ajax-save.php: only ShapeForms-namespaced
-	 * custom properties (`--bf-*`) carrying values from the safe CSS grammar survive.
+	 * custom properties (`--sf-*`) carrying values from the safe CSS grammar survive.
 	 * The value was already sanitized on save; re-validating on the way back out means
 	 * a hand-edited or legacy settings_json can never feed unsafe tokens into the
 	 * builder preview or the localized payload. Without this the Style tab would boot
 	 * to its defaults on every reload because the allowlist above drops the key.
 	 *
 	 * @param array<string, mixed> $decoded Decoded settings_json.
-	 * @return array<string, array<string, string>> Per-device { '--bf-*' => value } map.
+	 * @return array<string, array<string, string>> Per-device { '--sf-*' => value } map.
 	 */
 	private function extract_style_from_record_settings( $decoded ) {
 		$out = array(
@@ -5810,7 +5810,7 @@ class ShapeForms_Lite_Admin {
 			}
 
 			foreach ( $decoded['style'][ $device ] as $css_var => $value ) {
-				if ( ! is_string( $css_var ) || ! preg_match( '/^--bf-[a-z0-9-]+$/', $css_var ) || ! is_string( $value ) ) {
+				if ( ! is_string( $css_var ) || ! preg_match( '/^--sf-[a-z0-9-]+$/', $css_var ) || ! is_string( $value ) ) {
 					continue;
 				}
 

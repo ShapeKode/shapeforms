@@ -243,7 +243,7 @@ class ShapeForms_Lite_Integrations_Page {
 			</div>
 
 			<!-- Integration grid -->
-			<div class="bf-int-grid">
+			<div class="sf-int-grid">
 				<?php foreach ( $type_defs as $type => $def ) :
 					if ( 'all' !== $active_tab && ( $def['category'] ?? 'newsletter' ) !== $active_tab ) {
 						continue;
@@ -289,39 +289,39 @@ class ShapeForms_Lite_Integrations_Page {
 
 					$is_on = $conn && 'active' === ( $conn['status'] ?? 'inactive' );
 				?>
-					<div class="bf-int-card<?php echo $is_on ? ' is-on' : ''; ?><?php echo $is_locked ? ' is-locked' : ''; ?>"
+					<div class="sf-int-card<?php echo $is_on ? ' is-on' : ''; ?><?php echo $is_locked ? ' is-locked' : ''; ?>"
 						 <?php if ( ! $is_static ) : ?>data-type="<?php echo esc_attr( $type ); ?>" data-conn-id="<?php echo esc_attr( $conn ? $conn['id'] : '' ); ?>"<?php endif; ?>
-						 style="--bf-svc-color:<?php echo esc_attr( $def['color'] ); ?>">
+						 style="--sf-svc-color:<?php echo esc_attr( $def['color'] ); ?>">
 
-						<div class="bf-int-card__icon" style="background:<?php echo esc_attr( $def['color'] ); ?>">
+						<div class="sf-int-card__icon" style="background:<?php echo esc_attr( $def['color'] ); ?>">
 							<span class="dashicons <?php echo esc_attr( $def['icon'] ); ?>" style="color:<?php echo esc_attr( $def['icon_color'] ); ?>"></span>
 						</div>
 
-						<span class="bf-int-card__name"><?php echo esc_html( $def['label'] ); ?></span>
-						<span class="bf-int-card__desc"><?php echo esc_html( $def['desc'] ?? '' ); ?></span>
+						<span class="sf-int-card__name"><?php echo esc_html( $def['label'] ); ?></span>
+						<span class="sf-int-card__desc"><?php echo esc_html( $def['desc'] ?? '' ); ?></span>
 
-						<div class="bf-int-card__actions">
+						<div class="sf-int-card__actions">
 							<?php if ( $is_locked ) : ?>
 								<?php if ( ! empty( $def['locked_url'] ) ) : ?>
-									<a class="bf-int-card__locked-badge" href="<?php echo esc_url( $def['locked_url'] ); ?>" title="<?php echo esc_attr( $lock_title ); ?>">
+									<a class="sf-int-card__locked-badge" href="<?php echo esc_url( $def['locked_url'] ); ?>" title="<?php echo esc_attr( $lock_title ); ?>">
 										<span class="dashicons dashicons-lock"></span>
 										<?php esc_html_e( 'Locked', 'shapeforms' ); ?>
 									</a>
 								<?php else : ?>
-									<span class="bf-int-card__locked-badge" title="<?php echo esc_attr( $lock_title ); ?>">
+									<span class="sf-int-card__locked-badge" title="<?php echo esc_attr( $lock_title ); ?>">
 										<span class="dashicons dashicons-lock"></span>
 										<?php esc_html_e( 'Locked', 'shapeforms' ); ?>
 									</span>
 								<?php endif; ?>
 							<?php elseif ( $is_static ) : ?>
-								<span class="bf-int-card__pro-note"><?php esc_html_e( 'Available in ShapeForms Pro', 'shapeforms' ); ?></span>
+								<span class="sf-int-card__pro-note"><?php esc_html_e( 'Available in ShapeForms Pro', 'shapeforms' ); ?></span>
 							<?php else : ?>
-								<label class="bf-int-toggle" title="<?php echo $is_on ? esc_attr__( 'Disable', 'shapeforms' ) : esc_attr__( 'Enable', 'shapeforms' ); ?>">
-									<input type="checkbox" class="bf-toggle-input" data-type="<?php echo esc_attr( $type ); ?>"<?php echo $is_on ? ' checked' : ''; ?>>
-									<span class="bf-int-toggle__track"></span>
+								<label class="sf-int-toggle" title="<?php echo $is_on ? esc_attr__( 'Disable', 'shapeforms' ) : esc_attr__( 'Enable', 'shapeforms' ); ?>">
+									<input type="checkbox" class="sf-toggle-input" data-type="<?php echo esc_attr( $type ); ?>"<?php echo $is_on ? ' checked' : ''; ?>>
+									<span class="sf-int-toggle__track"></span>
 								</label>
 
-								<button type="button" class="bf-int-card__settings bf-settings-btn" data-type="<?php echo esc_attr( $type ); ?>" title="<?php esc_attr_e( 'Settings', 'shapeforms' ); ?>">
+								<button type="button" class="sf-int-card__settings sf-settings-btn" data-type="<?php echo esc_attr( $type ); ?>" title="<?php esc_attr_e( 'Settings', 'shapeforms' ); ?>">
 									<span class="dashicons dashicons-admin-generic"></span>
 								</button>
 							<?php endif; ?>
@@ -331,20 +331,20 @@ class ShapeForms_Lite_Integrations_Page {
 			</div>
 
 			<!-- Modal -->
-			<div class="bf-conn-modal" id="bf-conn-modal" hidden>
-				<div class="bf-conn-modal__backdrop" id="bf-conn-modal-backdrop"></div>
-				<div class="bf-conn-modal__dialog" role="dialog" aria-modal="true">
-					<div class="bf-conn-modal__head">
-						<span class="bf-conn-modal__title" id="bf-conn-modal-title"></span>
-						<button type="button" class="bf-conn-modal__close" id="bf-conn-modal-close">&times;</button>
+			<div class="sf-conn-modal" id="sf-conn-modal" hidden>
+				<div class="sf-conn-modal__backdrop" id="sf-conn-modal-backdrop"></div>
+				<div class="sf-conn-modal__dialog" role="dialog" aria-modal="true">
+					<div class="sf-conn-modal__head">
+						<span class="sf-conn-modal__title" id="sf-conn-modal-title"></span>
+						<button type="button" class="sf-conn-modal__close" id="sf-conn-modal-close">&times;</button>
 					</div>
-					<div class="bf-conn-modal__body" id="bf-conn-modal-body"></div>
-					<div class="bf-conn-modal__foot">
-						<span class="bf-conn-modal__status" id="bf-conn-modal-status"></span>
-						<div class="bf-conn-modal__actions">
-							<button type="button" class="button" id="bf-conn-modal-cancel"><?php esc_html_e( 'Cancel', 'shapeforms' ); ?></button>
-							<button type="button" class="button button-secondary" id="bf-conn-test-btn"><?php esc_html_e( 'Test Connection', 'shapeforms' ); ?></button>
-							<button type="button" class="button button-primary" id="bf-conn-save-btn"><?php esc_html_e( 'Save', 'shapeforms' ); ?></button>
+					<div class="sf-conn-modal__body" id="sf-conn-modal-body"></div>
+					<div class="sf-conn-modal__foot">
+						<span class="sf-conn-modal__status" id="sf-conn-modal-status"></span>
+						<div class="sf-conn-modal__actions">
+							<button type="button" class="button" id="sf-conn-modal-cancel"><?php esc_html_e( 'Cancel', 'shapeforms' ); ?></button>
+							<button type="button" class="button button-secondary" id="sf-conn-test-btn"><?php esc_html_e( 'Test Connection', 'shapeforms' ); ?></button>
+							<button type="button" class="button button-primary" id="sf-conn-save-btn"><?php esc_html_e( 'Save', 'shapeforms' ); ?></button>
 						</div>
 					</div>
 				</div>

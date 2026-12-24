@@ -115,12 +115,12 @@
 				? $.extend( true, {}, formSettings.connection_field_map ) : {};
 		}
 
-		var html = '<div class="bf-assign-pane">';
+		var html = '<div class="sf-assign-pane">';
 
 		// ── No active connections ───────────────────────────────────────────
 		if ( ! globalConns.length ) {
 			html +=
-				'<div class="bf-assign-empty">' +
+				'<div class="sf-assign-empty">' +
 					'<span class="dashicons dashicons-randomize"></span>' +
 					'<p>No active integrations found.</p>' +
 					'<p style="font-size:12px;color:#94a3b8;margin-top:4px">Enable a connection on the Integrations page first, then come back to assign it to this form.</p>' +
@@ -133,7 +133,7 @@
 		}
 
 		// ── Connection list ─────────────────────────────────────────────────
-		html += '<div class="bf-assign-list">';
+		html += '<div class="sf-assign-list">';
 
 		globalConns.forEach( function ( conn ) {
 			// Locked (add-on-only) type: a teaser row that opens the upgrade dialog.
@@ -148,29 +148,29 @@
 			var map = fieldMap[ conn.id ] || {};
 
 			html +=
-				'<div class="bf-assign-item' + ( on ? ' is-on' : '' ) + '" data-conn-id="' + escHtml( conn.id ) + '">' +
+				'<div class="sf-assign-item' + ( on ? ' is-on' : '' ) + '" data-conn-id="' + escHtml( conn.id ) + '">' +
 
 					// Row: toggle + name/type + gear
-					'<div class="bf-assign-item__row">' +
-						'<label class="bf-int-toggle" title="' + ( on ? 'Disable' : 'Enable' ) + ' for this form">' +
-							'<input type="checkbox" class="bf-assign-toggle" data-conn-id="' + escHtml( conn.id ) + '"' + ( on ? ' checked' : '' ) + '>' +
-							'<span class="bf-int-toggle__track"></span>' +
+					'<div class="sf-assign-item__row">' +
+						'<label class="sf-int-toggle" title="' + ( on ? 'Disable' : 'Enable' ) + ' for this form">' +
+							'<input type="checkbox" class="sf-assign-toggle" data-conn-id="' + escHtml( conn.id ) + '"' + ( on ? ' checked' : '' ) + '>' +
+							'<span class="sf-int-toggle__track"></span>' +
 						'</label>' +
-						'<div class="bf-assign-item__info">' +
-							'<span class="bf-assign-item__name">' + escHtml( conn.name ) + '</span>' +
-							'<span class="bf-assign-item__type">' + escHtml( conn.type ) + '</span>' +
+						'<div class="sf-assign-item__info">' +
+							'<span class="sf-assign-item__name">' + escHtml( conn.name ) + '</span>' +
+							'<span class="sf-assign-item__type">' + escHtml( conn.type ) + '</span>' +
 						'</div>' +
 						( on
-							? '<button type="button" class="bf-assign-gear" data-conn-id="' + escHtml( conn.id ) + '" title="Field mapping">' +
+							? '<button type="button" class="sf-assign-gear" data-conn-id="' + escHtml( conn.id ) + '" title="Field mapping">' +
 								'<span class="dashicons dashicons-admin-generic"></span>' +
 							'</button>'
-							: '<span class="bf-assign-gear-placeholder"></span>'
+							: '<span class="sf-assign-gear-placeholder"></span>'
 						) +
 					'</div>' +
 
 					// Field mapping panel — hidden by default, toggled by gear
 					( on
-						? '<div class="bf-assign-map-panel" id="bf-map-' + escHtml( conn.id ) + '" hidden>' +
+						? '<div class="sf-assign-map-panel" id="sf-map-' + escHtml( conn.id ) + '" hidden>' +
 							renderMapFields( conn.id, map ) +
 						'</div>'
 						: '' ) +
@@ -178,19 +178,19 @@
 				'</div>';
 		} );
 
-		html += '</div>'; // .bf-assign-list
+		html += '</div>'; // .sf-assign-list
 
 		// ── Manage link ─────────────────────────────────────────────────────
 		if ( adminUrl ) {
 			html +=
-				'<div class="bf-assign-footer">' +
-					'<a href="' + escHtml( adminUrl ) + '" target="_blank" class="bf-assign-manage-link">' +
+				'<div class="sf-assign-footer">' +
+					'<a href="' + escHtml( adminUrl ) + '" target="_blank" class="sf-assign-manage-link">' +
 						'<span class="dashicons dashicons-external"></span> Manage Integrations' +
 					'</a>' +
 				'</div>';
 		}
 
-		html += '</div>'; // .bf-assign-pane
+		html += '</div>'; // .sf-assign-pane
 		return html;
 	}
 
@@ -198,36 +198,36 @@
 	// place of the toggle and an "Upgrade" pill in place of the gear. The whole row
 	// opens the integration upgrade dialog; there is no field-mapping panel.
 	function lockedRow( conn ) {
-		return '<div class="bf-assign-item is-locked" data-conn-id="' + escHtml( conn.id ) + '">' +
-			'<div class="bf-assign-item__row bf-assign-locked" role="button" tabindex="0"' +
+		return '<div class="sf-assign-item is-locked" data-conn-id="' + escHtml( conn.id ) + '">' +
+			'<div class="sf-assign-item__row sf-assign-locked" role="button" tabindex="0"' +
 				' aria-haspopup="dialog" title="' + escHtml( labels.integrationLocked || '' ) + '">' +
-				'<span class="bf-assign-lock"><span class="dashicons dashicons-lock"></span></span>' +
-				'<div class="bf-assign-item__info">' +
-					'<span class="bf-assign-item__name">' + escHtml( conn.name ) + '</span>' +
-					'<span class="bf-assign-item__type">' + escHtml( conn.type ) + '</span>' +
+				'<span class="sf-assign-lock"><span class="dashicons dashicons-lock"></span></span>' +
+				'<div class="sf-assign-item__info">' +
+					'<span class="sf-assign-item__name">' + escHtml( conn.name ) + '</span>' +
+					'<span class="sf-assign-item__type">' + escHtml( conn.type ) + '</span>' +
 				'</div>' +
-				'<span class="bf-assign-upgrade-pill">' + escHtml( labels.integrationUpgrade || 'Upgrade' ) + '</span>' +
+				'<span class="sf-assign-upgrade-pill">' + escHtml( labels.integrationUpgrade || 'Upgrade' ) + '</span>' +
 			'</div>' +
 		'</div>';
 	}
 
 	function renderMapFields( connId, map ) {
-		return '<div class="bf-assign-map__rows">' +
-			'<div class="bf-assign-map__row">' +
-				'<label class="bf-assign-map__label">Email <span class="bf-assign-map__req">*</span></label>' +
-				'<select class="bf-assign-map__select" data-conn-id="' + escHtml( connId ) + '" data-map-key="email">' +
+		return '<div class="sf-assign-map__rows">' +
+			'<div class="sf-assign-map__row">' +
+				'<label class="sf-assign-map__label">Email <span class="sf-assign-map__req">*</span></label>' +
+				'<select class="sf-assign-map__select" data-conn-id="' + escHtml( connId ) + '" data-map-key="email">' +
 					fieldOptions( map.email || '' ) +
 				'</select>' +
 			'</div>' +
-			'<div class="bf-assign-map__row">' +
-				'<label class="bf-assign-map__label">First Name</label>' +
-				'<select class="bf-assign-map__select" data-conn-id="' + escHtml( connId ) + '" data-map-key="fname">' +
+			'<div class="sf-assign-map__row">' +
+				'<label class="sf-assign-map__label">First Name</label>' +
+				'<select class="sf-assign-map__select" data-conn-id="' + escHtml( connId ) + '" data-map-key="fname">' +
 					fieldOptions( map.fname || '' ) +
 				'</select>' +
 			'</div>' +
-			'<div class="bf-assign-map__row">' +
-				'<label class="bf-assign-map__label">Last Name</label>' +
-				'<select class="bf-assign-map__select" data-conn-id="' + escHtml( connId ) + '" data-map-key="lname">' +
+			'<div class="sf-assign-map__row">' +
+				'<label class="sf-assign-map__label">Last Name</label>' +
+				'<select class="sf-assign-map__select" data-conn-id="' + escHtml( connId ) + '" data-map-key="lname">' +
 					fieldOptions( map.lname || '' ) +
 				'</select>' +
 			'</div>' +
@@ -254,7 +254,7 @@
 		$pane.html( renderPane( formSettings ) );
 
 		var count      = assignedCount();
-		var countBadge = count ? ' <span class="bf-int-count-badge">' + count + '</span>' : '';
+		var countBadge = count ? ' <span class="sf-int-count-badge">' + count + '</span>' : '';
 
 		$navSlot.append(
 			'<button type="button" class="bfs-stab-nav-item" data-stab="integrations" data-stab-order="80">' +
@@ -281,7 +281,7 @@
 	// A locked row opens the shared integration upgrade dialog. The dialog's own
 	// close controls (X, backdrop, Escape) are handled by the builder script, which
 	// owns every .shapeforms-upgrade-modal on the page.
-	$( document ).on( 'click keydown', '.bf-assign-locked', function ( e ) {
+	$( document ).on( 'click keydown', '.sf-assign-locked', function ( e ) {
 		if ( 'keydown' === e.type && 'Enter' !== e.key && ' ' !== e.key ) {
 			return;
 		}
@@ -291,7 +291,7 @@
 	} );
 
 	// Toggle connection on/off for this form.
-	$( document ).on( 'change', '.bf-assign-toggle', function () {
+	$( document ).on( 'change', '.sf-assign-toggle', function () {
 		var connId = String( $( this ).data( 'conn-id' ) );
 		var on     = $( this ).is( ':checked' );
 		var conn   = connById( connId );
@@ -304,49 +304,49 @@
 			assignedIds = assignedIds.filter( function ( id ) { return id !== connId; } );
 		}
 
-		var $item = $( '.bf-assign-item[data-conn-id="' + connId + '"]' );
+		var $item = $( '.sf-assign-item[data-conn-id="' + connId + '"]' );
 		$item.toggleClass( 'is-on', on );
 
 		// Swap gear button in/out.
-		var $row = $item.find( '.bf-assign-item__row' );
-		$row.find( '.bf-assign-gear, .bf-assign-gear-placeholder' ).remove();
+		var $row = $item.find( '.sf-assign-item__row' );
+		$row.find( '.sf-assign-gear, .sf-assign-gear-placeholder' ).remove();
 		if ( on ) {
 			$row.append(
-				'<button type="button" class="bf-assign-gear" data-conn-id="' + escHtml( connId ) + '" title="Field mapping">' +
+				'<button type="button" class="sf-assign-gear" data-conn-id="' + escHtml( connId ) + '" title="Field mapping">' +
 					'<span class="dashicons dashicons-admin-generic"></span>' +
 				'</button>'
 			);
 			// Add (hidden) map panel if not present.
-			if ( ! $item.find( '.bf-assign-map-panel' ).length ) {
+			if ( ! $item.find( '.sf-assign-map-panel' ).length ) {
 				$item.append(
-					'<div class="bf-assign-map-panel" id="bf-map-' + escHtml( connId ) + '" hidden>' +
+					'<div class="sf-assign-map-panel" id="sf-map-' + escHtml( connId ) + '" hidden>' +
 						renderMapFields( connId, fieldMap[ connId ] || {} ) +
 					'</div>'
 				);
 			}
 		} else {
-			$row.append( '<span class="bf-assign-gear-placeholder"></span>' );
-			$item.find( '.bf-assign-map-panel' ).remove();
+			$row.append( '<span class="sf-assign-gear-placeholder"></span>' );
+			$item.find( '.sf-assign-map-panel' ).remove();
 		}
 
 		// Update count badge.
 		var $label = $( '.bfs-stab-nav-item[data-stab="integrations"] .bfs-stab-nav-label' );
 		var count  = assignedCount();
-		$label.find( '.bf-int-count-badge' ).remove();
+		$label.find( '.sf-int-count-badge' ).remove();
 		if ( count ) {
-			$label.append( ' <span class="bf-int-count-badge">' + count + '</span>' );
+			$label.append( ' <span class="sf-int-count-badge">' + count + '</span>' );
 		}
 	} );
 
 	// Gear click — toggle this connection's map panel; close all others.
-	$( document ).on( 'click', '.bf-assign-gear', function () {
+	$( document ).on( 'click', '.sf-assign-gear', function () {
 		var connId  = String( $( this ).data( 'conn-id' ) );
-		var $panel  = $( '#bf-map-' + connId );
+		var $panel  = $( '#sf-map-' + connId );
 		var isOpen  = ! $panel.attr( 'hidden' );
 
 		// Close all panels first.
-		$( '.bf-assign-map-panel' ).attr( 'hidden', true );
-		$( '.bf-assign-gear' ).removeClass( 'is-active' );
+		$( '.sf-assign-map-panel' ).attr( 'hidden', true );
+		$( '.sf-assign-gear' ).removeClass( 'is-active' );
 
 		if ( ! isOpen ) {
 			$panel.removeAttr( 'hidden' );
@@ -355,7 +355,7 @@
 	} );
 
 	// Field mapping select change.
-	$( document ).on( 'change', '.bf-assign-map__select', function () {
+	$( document ).on( 'change', '.sf-assign-map__select', function () {
 		var connId = String( $( this ).data( 'conn-id' ) );
 		var key    = String( $( this ).data( 'map-key' ) );
 		if ( ! fieldMap[ connId ] ) fieldMap[ connId ] = {};

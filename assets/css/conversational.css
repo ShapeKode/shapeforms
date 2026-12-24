@@ -117,7 +117,7 @@
 
 .shapeforms-cv.is-ready .shapeforms-cv-screen .shapeforms-lite-form__control input,
 .shapeforms-cv.is-ready .shapeforms-cv-screen .shapeforms-lite-form__control textarea,
-.shapeforms-cv.is-ready .shapeforms-cv-screen .bf-select__trigger {
+.shapeforms-cv.is-ready .shapeforms-cv-screen .sf-select__trigger {
 	font-size: 1.125rem;
 	min-height: 44px;
 }
@@ -639,16 +639,16 @@
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	width: calc( 50% - var( --bf-col-gap, 10px ) );
+	width: calc( 50% - var( --sf-col-gap, 10px ) );
 	height: auto;
 }
 
 .shapeforms-cv.is-ready .shapeforms-cv-screen.shapeforms-lite-form__row--media-left > .shapeforms-lite-form__row-media {
-	left: var( --bf-col-gap, 10px );
+	left: var( --sf-col-gap, 10px );
 }
 
 .shapeforms-cv.is-ready .shapeforms-cv-screen.shapeforms-lite-form__row--media-right > .shapeforms-lite-form__row-media {
-	right: var( --bf-col-gap, 10px );
+	right: var( --sf-col-gap, 10px );
 }
 
 /* Full-bleed: the image sits behind the question. */
