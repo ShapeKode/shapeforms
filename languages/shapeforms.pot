@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ShapeForms - Drag & Drop Form Builder 1.0.0\n"
+"Project-Id-Version: ShapeForms 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shapeforms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,7 +15,19 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: shapeforms.php
-msgid "ShapeForms - Drag & Drop Form Builder"
+#: admin/class-shapeforms-lite-admin.php:109
+#: admin/class-shapeforms-lite-admin.php:110
+#: admin/class-shapeforms-lite-admin.php:2156
+#: admin/class-shapeforms-lite-admin.php:2552
+#: admin/class-shapeforms-lite-integrations-page.php:377
+#: includes/class-shapeforms-lite-email-handler.php:161
+#: includes/class-shapeforms-lite-email-handler.php:170
+#: includes/class-shapeforms-lite-email-handler.php:415
+#: public/class-shapeforms-lite-elementor-widget.php:52
+#: public/class-shapeforms-lite-elementor-widget.php:128
+#: assets/js/block-form.js:16
+#: assets/js/block-form.js:95
+msgid "ShapeForms"
 msgstr ""
 
 #. Description of the plugin
@@ -533,21 +545,6 @@ msgstr ""
 #: public/class-shapeforms-lite-shortcode.php:1433
 #: public/class-shapeforms-lite-shortcode.php:1480
 msgid "Submit"
-msgstr ""
-
-#: admin/class-shapeforms-lite-admin.php:109
-#: admin/class-shapeforms-lite-admin.php:110
-#: admin/class-shapeforms-lite-admin.php:2156
-#: admin/class-shapeforms-lite-admin.php:2552
-#: admin/class-shapeforms-lite-integrations-page.php:377
-#: includes/class-shapeforms-lite-email-handler.php:161
-#: includes/class-shapeforms-lite-email-handler.php:170
-#: includes/class-shapeforms-lite-email-handler.php:415
-#: public/class-shapeforms-lite-elementor-widget.php:52
-#: public/class-shapeforms-lite-elementor-widget.php:128
-#: assets/js/block-form.js:16
-#: assets/js/block-form.js:95
-msgid "ShapeForms"
 msgstr ""
 
 #: admin/class-shapeforms-lite-admin.php:122
